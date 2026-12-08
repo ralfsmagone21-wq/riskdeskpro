@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- RISKDESK PRO V13 — SECURE v2 DRAFT, NOT LIVE. Do not publish yet.
+     Plan unlock comes ONLY from Supabase: the signed-in user's row in the
+     subscriptions table (tier + status = 'active'), checked over the API.
+     There is NO URL-parameter unlock and NO locally stored plan in this file.
+     Supabase URL / anon key below are PLACEHOLDERS — paste your own values
+     from your Supabase dashboard. Never paste a service_role key here. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -86,16 +92,33 @@ footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted)
 footer p{margin-bottom:8px}
 .check{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
 .check input{margin-top:4px}
+
+.plan-badge{display:inline-block;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--muted)}
+.plan-badge.pro{border-color:var(--emerald);color:#6ee7b7}
+.plan-badge.elite{border-color:var(--purple);color:#c4b5fd}
+.tab.locked{opacity:.55}
+.tab.locked::after{content:" \00b7 Locked";font-size:11px}
+.lock-note{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:14px}
+.lock-note.show{display:block}
+.your-plan{display:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--emerald);color:#04120c}
+.your-plan.show{display:inline-block}
+.your-plan.elite{background:var(--purple);color:#fff}
+.acct-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.setup-note{display:none;margin:18px auto 0;max-width:720px;padding:12px 16px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:14px;text-align:left}
+.setup-note.show{display:block}
+.auth-status{margin-top:12px;font-size:14px;color:var(--muted)}
+.auth-status.error{color:#fca5a5}
+.auth-status.ok{color:#6ee7b7}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
-<div class="logo">RiskDesk <span>Pro</span> <span class="pill">V13</span></div>
+<div class="logo">RiskDesk <span>Pro</span> <span class="pill">V13</span> <span class="plan-badge" id="planBadge">Free plan</span></div>
 <nav class="navlinks">
-<a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#access">My access</a><a href="#auth">Sign in</a>
 </nav>
-<a class="btn btn-primary" href="#pricing">Get RiskDesk Pro</a>
+<a class="btn btn-primary" href="#pricing" id="headerCta">Get RiskDesk Pro</a>
 </div>
 </header>
 
@@ -107,6 +130,26 @@ footer p{margin-bottom:8px}
 <div class="cta">
 <a class="btn btn-primary" href="#risklab">Try the Risk Lab — free</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
+</div>
+<div class="setup-note" id="setupBanner"><b>Sign-in is not set up yet.</b> This draft needs a Supabase project URL and anon key (placeholders in the page code). Until those are filled in, everyone sees the Free plan and the sign-in form below will not work. No plan is unlocked from a link in this version.</div>
+</section>
+
+
+<section id="auth" class="wrap">
+<h2>Sign in</h2>
+<p class="sub">Sign in to unlock the plan you paid for. Your plan is checked against your account on the server — signing in on a new device restores the same plan. If you paid on Stripe with a different email, use the email you signed up with here, and make sure checkout passes your account to Stripe (see the v2 setup note).</p>
+<div class="card">
+<div class="row">
+<div><label class="label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div><label class="label" for="authPassword">Password</label><input id="authPassword" class="input" type="password" placeholder="Your RiskDesk password" autocomplete="current-password"></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="signInBtn" type="button">Sign in</button>
+<button class="btn" id="signUpBtn" type="button">Create account</button>
+<button class="btn btn-ghost" id="googleBtn" type="button">Continue with Google</button>
+</div>
+<p class="auth-status" id="authStatus">Not signed in. Free plan applies until you sign in with an active Pro or Elite subscription.</p>
+<p class="note" style="margin-top:8px">Google sign-in needs the Google provider enabled in Supabase Auth (Authentication &gt; Providers &gt; Google) with a redirect back to this site. If it is not enabled, the Google button will show an error from Supabase — that is the setup step, not a bug in this page.</p>
 </div>
 </section>
 
@@ -135,6 +178,7 @@ footer p{margin-bottom:8px}
 <button class="tab" data-tab="futures">Futures</button>
 <button class="tab" data-tab="ibkr">IBKR / Stocks</button>
 </div>
+<div class="lock-note" id="lockNote">This platform is included with <b>RiskDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <div class="card">
 <div class="tabpanel active" id="tab-mt">
 <h3>MT4 / MT5 — 38 brokers in the V13 design</h3>
@@ -245,8 +289,9 @@ footer p{margin-bottom:8px}
 </div>
 <div id="propResult" class="warn ok" style="margin-top:16px">Within your daily limit. Trade your plan — and stop if you hit it.</div>
 </div>
-<div class="card">
+<div class="card" id="tiltCard">
 <h3>Tilt check — answer honestly</h3>
+<div class="lock-note" id="tiltLockNote" style="margin:0 0 12px">The tilt check is part of full Prop Guard, included with <b>Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <p class="note" style="margin-bottom:12px">Tick any that are true right now. One tick is enough to pause.</p>
 <label class="check"><input type="checkbox" class="tilt"> I am trading to win back a loss.</label>
 <label class="check"><input type="checkbox" class="tilt"> I just broke my plan / moved a stop loss.</label>
@@ -254,6 +299,27 @@ footer p{margin-bottom:8px}
 <label class="check"><input type="checkbox" class="tilt"> I have already hit my daily loss limit.</label>
 <div id="tiltResult" class="warn ok">No tilt signals ticked. If that changes, step away.</div>
 </div>
+</div>
+</section>
+
+
+<section id="accounts" class="wrap">
+<h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
+<p class="sub">Trading accounts linked to your RiskDesk account. These come from the <span class="mono">mt_accounts</span> table in Supabase — they are not saved in this browser. Live equity sync needs the MetaApi edge function (<span class="mono">get-account-state</span>), which is not wired up in this draft, so accounts listed here show broker, platform and login only, with no live balance or equity.</p>
+<div class="card">
+<div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
+<div class="row" style="margin-top:14px">
+<div><label class="label" for="acctBroker">Broker</label><input id="acctBroker" class="input" type="text" placeholder="e.g. TradeQuo"></div>
+<div><label class="label" for="acctPlatform">Platform</label><input id="acctPlatform" class="input" type="text" placeholder="e.g. MT5"></div>
+</div>
+<div class="row" style="margin-top:14px">
+<div><label class="label" for="acctLogin">Account login / nickname</label><input id="acctLogin" class="input" type="text" placeholder="e.g. Main XAUUSD"></div>
+<div><label class="label" for="acctServer">Server (optional)</label><input id="acctServer" class="input" type="text" placeholder="e.g. TradeQuo-Server"></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
+</div>
+<p class="note" id="accountsNote" style="margin-top:12px">Free includes 1 account, Pro includes up to 5 accounts, and Elite includes unlimited accounts.</p>
 </div>
 </section>
 
@@ -287,25 +353,41 @@ footer p{margin-bottom:8px}
 <p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. Elite unlocks all platforms and unlimited accounts.</p>
 <div class="grid">
 <div class="price">
-<h3>RiskDesk — Free</h3>
+<h3>RiskDesk — Free <span class="your-plan" id="yourFree">Your plan</span></h3>
 <div class="amount">$0<small> / forever</small></div>
 <ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li></ul>
 <a class="btn btn-ghost" href="#risklab">Start free — try the Risk Lab</a>
 </div>
 <div class="price featured">
-<h3>RiskDesk Pro — $19</h3>
+<h3>RiskDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
 <div class="amount">$19<small> / month</small></div>
 <ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Account sync — when the backend is reconnected</li><li>Prop Guard + tilt protection</li></ul>
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
-<h3>RiskDesk Elite — $49</h3>
+<h3>RiskDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
 <div class="amount">$49<small> / month</small></div>
 <ul><li>Everything in Pro</li><li>Unlocks all platforms</li><li>Unlimited accounts</li><li>Priority for new platform support</li></ul>
 <a class="btn btn-purple" href="https://buy.stripe.com/8x28wP4LTdDt8QafY29k402">Get Elite — $49/month</a>
 </div>
 </div>
 <p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab above.</p>
+</section>
+
+
+<section id="access" class="wrap">
+<h2>My access</h2>
+<p class="sub">Your signed-in account and your plan, as checked on the server. Your plan follows your account to any device — it is not stored in this browser.</p>
+<div class="card">
+<p><b>Signed in as: <span id="accessEmail">Not signed in</span></b></p>
+<p style="margin-top:6px"><b>Current plan: <span id="accessPlan">Free</span></b> <span class="note" id="accessPlanNote">— checked from your Supabase subscription, not from a link.</span></p>
+<p class="note" id="accessSubNote" style="margin-top:6px"></p>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="manageBtn" type="button" disabled title="Manage / cancel is not wired up yet">Manage / cancel subscription</button>
+<button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
+</div>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled (since 2026-12-08), but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact RiskDesk support.</p>
+</div>
 </section>
 
 <section id="how" class="wrap">
@@ -324,6 +406,8 @@ footer p{margin-bottom:8px}
 <details><summary>Does it need my master password?</summary><p>No — the V13 design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
 <details><summary>Which brokers does it support?</summary><p>V13 was designed for 100+ brokers across the 7 platform tabs above. The brokers actually named in the export are listed in the Brokers section; the full original list was not recoverable, so it is not printed here.</p></details>
 <details><summary>How do I pay?</summary><p>Pro ($19/month) and Elite ($49/month) are paid through Stripe, using the checkout links in Pricing. The free plan costs nothing.</p></details>
+<details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and this site reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
+<details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
 <details><summary>Is the calculator live?</summary><p>No — on this rebuilt page the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the Supabase + MetaApi backend is reconnected.</p></details>
 <details><summary>Where is the project?</summary><p>On GitHub at <a href="https://github.com/ralfsmagone21-wq/riskdeskpro">github.com/ralfsmagone21-wq/riskdeskpro</a>.</p></details>
 </section>
@@ -337,9 +421,262 @@ footer p{margin-bottom:8px}
 </footer>
 
 <script>
-// Platform tabs
+// ============================================================
+// RiskDesk Pro V13 — SECURE v2 (DRAFT)
+// Plan unlock comes ONLY from Supabase, over the API:
+//   signed-in user -> subscriptions table -> tier + status.
+// A plan is applied ONLY when status === 'active'.
+// There is NO unlock from a URL, and NO plan stored in this
+// browser. The only thing stored locally is the Supabase auth
+// SESSION (access/refresh token) in sessionStorage, which is
+// standard Supabase Auth behaviour and is cleared on sign-out.
+// ============================================================
+
+// ---- 1. YOUR SUPABASE SETTINGS — PASTE YOUR OWN VALUES ----
+// Supabase dashboard > Project Settings > API.
+//   SUPABASE_URL: e.g. https://YOUR_PROJECT_REF.supabase.co
+//   SUPABASE_ANON_KEY: the "anon public" key ONLY.
+// NEVER paste a service_role key, a Stripe secret, a webhook
+// secret, a MetaApi token or any password into this file.
+var SUPABASE_URL = 'https://zvtjrjnadvajmambsgre.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_6iE3HQL_L5BgAnV9tXVSKg_aC1j1eIG';
+var SUPABASE_CONFIGURED = SUPABASE_URL.indexOf('YOUR_') !== 0
+  && SUPABASE_ANON_KEY.indexOf('YOUR_') !== 0
+  && SUPABASE_URL.indexOf('supabase.co') !== -1;
+
+// ---- 2. Auth session (sessionStorage only, plan is NOT stored) ----
+var SESSION_KEY = 'riskdesk_supabase_session';
+function loadSession(){
+  try{ return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
+}
+function saveSession(s){
+  try{ if(s){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } else { sessionStorage.removeItem(SESSION_KEY); } }catch(e){}
+}
+var SESSION = loadSession(); // {access_token, refresh_token, user:{id, email}}
+var CURRENT = { plan:'free', user:null, subscription:null };
+
+function supaHeaders(token){
+  var h = { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+  if(token){ h['Authorization'] = 'Bearer ' + token; }
+  return h;
+}
+function supa(path, options){
+  options = options || {};
+  options.headers = supaHeaders(options.token || (SESSION && SESSION.access_token));
+  return fetch(SUPABASE_URL + path, options).then(function(r){
+    return r.json().then(function(j){ return { ok:r.ok, status:r.status, body:j }; });
+  });
+}
+function authErrorText(res){
+  if(res && res.body && res.body.error_description) return res.body.error_description;
+  if(res && res.body && res.body.msg) return res.body.msg;
+  if(res && res.body && res.body.message) return res.body.message;
+  return 'Request failed (HTTP ' + (res ? res.status : '?') + ').';
+}
+
+// ---- 3. Sign in / sign up / Google / sign out ----
+function setAuthStatus(text, kind){
+  var el = document.getElementById('authStatus');
+  el.textContent = text;
+  el.className = 'auth-status' + (kind ? ' ' + kind : '');
+}
+document.getElementById('signInBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  var email = document.getElementById('authEmail').value.trim();
+  var password = document.getElementById('authPassword').value;
+  if(!email || !password){ setAuthStatus('Enter your email and password.', 'error'); return; }
+  setAuthStatus('Signing in…');
+  supa('/auth/v1/token?grant_type=password', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
+    .then(function(res){
+      if(!res.ok){ setAuthStatus('Sign-in failed: ' + authErrorText(res), 'error'); return; }
+      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+      saveSession(SESSION);
+      setAuthStatus('Signed in as ' + (SESSION.user && SESSION.user.email ? SESSION.user.email : email) + '. Checking your subscription…', 'ok');
+      refreshPlan();
+    })
+    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
+});
+document.getElementById('signUpBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  var email = document.getElementById('authEmail').value.trim();
+  var password = document.getElementById('authPassword').value;
+  if(!email || !password){ setAuthStatus('Enter an email and a password to create an account.', 'error'); return; }
+  if(password.length < 6){ setAuthStatus('Choose a password of at least 6 characters.', 'error'); return; }
+  setAuthStatus('Creating your account…');
+  supa('/auth/v1/signup', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
+    .then(function(res){
+      if(!res.ok){ setAuthStatus('Sign-up failed: ' + authErrorText(res), 'error'); return; }
+      if(res.body.access_token){
+        SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+        saveSession(SESSION);
+        setAuthStatus('Account created and signed in as ' + email + '. Checking your subscription…', 'ok');
+        refreshPlan();
+      } else {
+        setAuthStatus('Account created. Check your email to confirm it, then sign in.', 'ok');
+      }
+    })
+    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
+});
+document.getElementById('googleBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  // Supabase Google OAuth. This only works after the Google provider is
+  // enabled in Supabase (Authentication > Providers > Google) with a
+  // redirect URL back to this site. If it is not enabled, Supabase
+  // returns an error page — that is the setup step, not a page bug.
+  var redirect = window.location.origin + window.location.pathname;
+  window.location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+});
+document.getElementById('signOutBtn').addEventListener('click', function(){
+  if(SESSION && SESSION.access_token && SUPABASE_CONFIGURED){
+    supa('/auth/v1/logout', { method:'POST', body:JSON.stringify({}) }).catch(function(){});
+  }
+  SESSION = null; saveSession(null);
+  CURRENT = { plan:'free', user:null, subscription:null };
+  setAuthStatus('Signed out. Free plan applies.', '');
+  applyPlan();
+});
+
+// ---- 4. Plan: ONLY from the subscriptions table, ONLY if active ----
+function normaliseTier(t){
+  t = String(t || '').toLowerCase().trim();
+  return (t === 'pro' || t === 'elite') ? t : 'free';
+}
+function fetchPlan(){
+  if(!SESSION || !SESSION.user || !SESSION.user.id) return Promise.resolve('free');
+  var uid = encodeURIComponent(SESSION.user.id);
+  return supa('/rest/v1/subscriptions?user_id=eq.' + uid + '&select=tier,status,stripe_customer_id&order=created_at.desc&limit=1', { method:'GET' })
+    .then(function(res){
+      if(!res.ok) return 'free';
+      var row = res.body && res.body[0];
+      if(!row) return 'free';
+      if(String(row.status || '').toLowerCase() !== 'active') return 'free';
+      CURRENT.subscription = row;
+      return normaliseTier(row.tier);
+    })
+    .catch(function(){ return 'free'; });
+}
+function refreshPlan(){
+  if(!SESSION || !SESSION.user){
+    CURRENT = { plan:'free', user:null, subscription:null };
+    applyPlan();
+    return;
+  }
+  CURRENT.user = SESSION.user;
+  fetchPlan().then(function(plan){
+    CURRENT.plan = plan;
+    setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + plan.charAt(0).toUpperCase() + plan.slice(1) + ' (checked from your subscription).', 'ok');
+    applyPlan();
+    fetchAccounts();
+  });
+}
+
+// ---- 5. Gating: Free = Risk Lab + MT4/MT5 only ----
+var PLAN_LABEL = { free:'Free', pro:'Pro', elite:'Elite' };
+function applyPlan(){
+  var badge = document.getElementById('planBadge');
+  badge.textContent = CURRENT.plan === 'free' ? 'Free plan' : PLAN_LABEL[CURRENT.plan] + ' unlocked';
+  badge.className = 'plan-badge' + (CURRENT.plan === 'free' ? '' : ' ' + CURRENT.plan);
+  var cta = document.getElementById('headerCta');
+  if(CURRENT.plan === 'free'){ cta.textContent = 'Get RiskDesk Pro'; cta.href = '#pricing'; }
+  else { cta.textContent = 'Your plan: ' + PLAN_LABEL[CURRENT.plan]; cta.href = '#access'; }
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.classList.toggle('locked', CURRENT.plan === 'free' && b.dataset.tab !== 'mt');
+  });
+  document.getElementById('lockNote').classList.remove('show');
+  var tiltLocked = CURRENT.plan === 'free';
+  document.getElementById('tiltLockNote').classList.toggle('show', tiltLocked);
+  document.querySelectorAll('#tiltCard .tilt').forEach(function(c){ c.disabled = tiltLocked; });
+  if(tiltLocked){
+    document.getElementById('tiltResult').textContent = 'Tilt check is a Pro feature — upgrade to use it.';
+    document.getElementById('tiltResult').className = 'warn';
+  } else { tiltCheck(); }
+  ['free','pro','elite'].forEach(function(p){
+    var el = document.getElementById('your' + p.charAt(0).toUpperCase() + p.slice(1));
+    if(el) el.classList.toggle('show', CURRENT.plan === p);
+  });
+  document.getElementById('accessEmail').textContent = CURRENT.user && CURRENT.user.email ? CURRENT.user.email : 'Not signed in';
+  document.getElementById('accessPlan').textContent = PLAN_LABEL[CURRENT.plan] + (CURRENT.plan === 'free' ? ' (free)' : '');
+  var sub = CURRENT.subscription;
+  document.getElementById('accessSubNote').textContent = sub
+    ? ('Subscription status: ' + sub.status + (sub.stripe_customer_id ? ' — Stripe customer on file.' : ''))
+    : (CURRENT.user ? 'No active subscription found for this account — Free applies.' : 'Sign in to check your subscription.');
+  document.getElementById('setupBanner').classList.toggle('show', !SUPABASE_CONFIGURED);
+  renderAccounts();
+}
+
+// ---- 6. Accounts: from mt_accounts in Supabase, never invented ----
+var ACCOUNTS = [];
+function fetchAccounts(){
+  if(!SESSION || !SESSION.user){ ACCOUNTS = []; renderAccounts(); return; }
+  var uid = encodeURIComponent(SESSION.user.id);
+  supa('/rest/v1/mt_accounts?user_id=eq.' + uid + '&select=id,broker,platform,login,server,created_at&order=created_at.asc', { method:'GET' })
+    .then(function(res){ ACCOUNTS = (res.ok && Array.isArray(res.body)) ? res.body : []; renderAccounts(); })
+    .catch(function(){ ACCOUNTS = []; renderAccounts(); });
+}
+function renderAccounts(){
+  var wrap = document.getElementById('accountsList');
+  var pill = document.getElementById('accountsPill');
+  if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; return; }
+  pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
+  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — live equity sync needs the MetaApi edge function, which is not wired up in this draft.</p>'; return; }
+  wrap.innerHTML = '';
+  ACCOUNTS.forEach(function(a, i){
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+    var span = document.createElement('span');
+    span.className = 'mono';
+    span.textContent = (i+1) + '. ' + (a.broker || '') + ' — ' + (a.platform || '') + ' — ' + (a.login || '');
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-ghost'; btn.type = 'button'; btn.textContent = 'Remove';
+    btn.addEventListener('click', function(){
+      if(!a.id) return;
+      supa('/rest/v1/mt_accounts?id=eq.' + encodeURIComponent(a.id), { method:'DELETE' })
+        .then(function(){ fetchAccounts(); });
+    });
+    row.appendChild(span); row.appendChild(btn);
+    wrap.appendChild(row);
+  });
+}
+document.getElementById('addAccountBtn').addEventListener('click', function(){
+  var note = document.getElementById('accountsNote');
+  if(!CURRENT.user){ note.textContent = 'Sign in first to add an account.'; return; }
+  if(!SUPABASE_CONFIGURED){ note.textContent = 'Sign-in is not set up yet.'; return; }
+  var broker = document.getElementById('acctBroker').value.trim();
+  var platform = document.getElementById('acctPlatform').value.trim();
+  var login = document.getElementById('acctLogin').value.trim();
+  var server = document.getElementById('acctServer').value.trim();
+  if(!broker || !login){ note.textContent = 'Enter both a broker and an account login / nickname.'; return; }
+  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Upgrade to Pro to add more.'; return; }
+  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Upgrade to Elite for unlimited accounts.'; return; }
+  // Pro cap above is browser-only (owner-confirmed limit: 5, 2026-12-08).
+  // Enforce it server-side too before launch — a signed-in user could
+  // otherwise add accounts straight to the mt_accounts table.
+  supa('/rest/v1/mt_accounts', { method:'POST', body:JSON.stringify({ user_id:CURRENT.user.id, broker:broker, platform:platform || null, login:login, server:server || null }) })
+    .then(function(res){
+      if(!res.ok){ note.textContent = 'Could not save the account: ' + authErrorText(res); return; }
+      document.getElementById('acctBroker').value = '';
+      document.getElementById('acctPlatform').value = '';
+      document.getElementById('acctLogin').value = '';
+      document.getElementById('acctServer').value = '';
+      note.textContent = 'Account saved. Live equity sync is not wired up in this draft — this is the account record only.';
+      fetchAccounts();
+    })
+    .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
+});
+document.getElementById('manageBtn').addEventListener('click', function(){
+  document.getElementById('manageNote').textContent = 'Subscription management is not wired up yet — the Stripe Customer Portal is enabled, but this page cannot create a portal session for you yet. To cancel or change your plan, reply to your Stripe receipt email or contact RiskDesk support with the email you used at checkout.';
+});
+
+// ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
 document.querySelectorAll('.tab').forEach(function(btn){
   btn.addEventListener('click', function(){
+    if(CURRENT.plan === 'free' && btn.dataset.tab !== 'mt'){
+      document.getElementById('lockNote').classList.add('show');
+      var ln = document.getElementById('lockNote');
+      if(ln.scrollIntoView) ln.scrollIntoView({behavior:'smooth', block:'nearest'});
+      return;
+    }
+    document.getElementById('lockNote').classList.remove('show');
     document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});
     document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('active');});
     btn.classList.add('active');
@@ -406,6 +743,11 @@ function tiltCheck(){
 }
 document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('change', tiltCheck);});
 calculate();propCheck();tiltCheck();
+if(!SUPABASE_CONFIGURED){
+  setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', '');
+}
+applyPlan();
+if(SESSION && SESSION.user){ refreshPlan(); }
 </script>
 </body>
 </html>
