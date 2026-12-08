@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RISKDESK PRO V13 — SECURE v2, LIVE.
+<!-- GUARDDESK — SECURE v2, LIVE.
      Plan unlock comes ONLY from Supabase: the signed-in user's row in the
      subscriptions table (tier + status = 'active'), checked over the API.
      There is NO URL-parameter unlock and NO locally stored plan in this file.
@@ -9,9 +9,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RiskDesk Pro V13 — Risk Management for MT4, MT5 and More</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0e'/%3E%3Ctext x='50' y='80' text-anchor='middle' font-size='84' font-weight='900' font-family='Arial,sans-serif' fill='url(%23g)'%3ER%3C/text%3E%3C/svg%3E">
-<meta name="description" content="RiskDesk Pro V13 — trading risk management for MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures and IBKR. Risk Lab calculator, Prop Guard and tilt protection. Free, Pro $19/month, Elite $49/month.">
+<title>GuardDesk — Risk Management for MT4, MT5 and More</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0e'/%3E%3Ctext x='50' y='80' text-anchor='middle' font-size='84' font-weight='900' font-family='Arial,sans-serif' fill='url(%23g)'%3EG%3C/text%3E%3C/svg%3E">
+<meta name="description" content="GuardDesk — trading risk management for MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures and IBKR. Risk Lab calculator, Prop Guard and tilt protection. Free, Pro $19/month, Elite $49/month.">
 <style>
 :root{--bg:#0a0b0e;--bg2:#0f1116;--card:#15181f;--card2:#1d212b;--border:#2a2f3a;--text:#f2f4f7;--muted:#9aa3b2;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--blue:#3b82f6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -116,19 +116,19 @@ footer p{margin-bottom:8px}
 <body>
 <header>
 <div class="wrap nav">
-<div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="RiskDesk Pro logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">R</text></svg>RiskDesk <span>Pro</span> <span class="plan-badge" id="planBadge">Free plan</span></div>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg>Guard<span>Desk</span> <span class="plan-badge" id="planBadge">Free plan</span></div>
 <nav class="navlinks">
 <a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#access">My access</a><a href="#auth">Sign in</a>
 </nav>
-<a class="btn btn-primary" href="#pricing" id="headerCta">Get RiskDesk Pro</a>
+<a class="btn btn-primary" href="#pricing" id="headerCta">Get GuardDesk</a>
 </div>
 </header>
 
 <main>
 <section class="hero wrap">
-<div class="badge"><b>RiskDesk Pro V13</b> — 100+ brokers — MT4/MT5 — cTrader — DXtrade — Match-Trader — IBKR — Tradovate — Stripe ready — Prop Guard</div>
+<div class="badge"><b>GuardDesk</b> — 100+ brokers — MT4/MT5 — cTrader — DXtrade — Match-Trader — IBKR — Tradovate — Stripe ready — Prop Guard</div>
 <h1>Know your risk <em>before</em> you click buy or sell.</h1>
-<p class="lede">RiskDesk Pro is a trading risk-management tool for MT4, MT5 and other platforms. Size every trade by the risk you are willing to take, guard your daily loss, and stop trading when you are tilted — not after the damage is done.</p>
+<p class="lede">GuardDesk is a trading risk-management tool for MT4, MT5 and other platforms. Size every trade by the risk you are willing to take, guard your daily loss, and stop trading when you are tilted — not after the damage is done.</p>
 <div class="cta">
 <a class="btn btn-primary" href="#risklab">Try the Risk Lab — free</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
@@ -143,7 +143,7 @@ footer p{margin-bottom:8px}
 <div class="card">
 <div class="row">
 <div><label class="label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email"></div>
-<div><label class="label" for="authPassword">Password</label><input id="authPassword" class="input" type="password" placeholder="Your RiskDesk password" autocomplete="current-password"></div>
+<div><label class="label" for="authPassword">Password</label><input id="authPassword" class="input" type="password" placeholder="Your GuardDesk password" autocomplete="current-password"></div>
 </div>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn btn-primary" id="signInBtn" type="button">Sign in</button>
@@ -156,21 +156,21 @@ footer p{margin-bottom:8px}
 </section>
 
 <section id="what" class="wrap">
-<h2>What RiskDesk Pro does</h2>
+<h2>What GuardDesk does</h2>
 <p class="sub">Built for traders who use MetaTrader and prop-firm platforms, and who want risk to be a number they decide in advance — not a surprise after the trade.</p>
 <div class="grid">
-<div class="card feature"><h3>Risk-first position sizing</h3><p>Enter your symbol, risk % and stop loss. RiskDesk works out the lot size so a stopped-out trade costs what you planned — no guessing, no oversizing.</p></div>
+<div class="card feature"><h3>Risk-first position sizing</h3><p>Enter your symbol, risk % and stop loss. GuardDesk works out the lot size so a stopped-out trade costs what you planned — no guessing, no oversizing.</p></div>
 <div class="card feature"><h3>Works across platforms</h3><p>MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures (Tradovate / NinjaTrader / Rithmic) and IBKR/Stocks — switch platform in the tabs below.</p></div>
-<div class="card feature"><h3>Read-only account access</h3><p>The original V13 design connects with your investor password — read-only. It reads equity; it does not trade for you and does not need your master password.</p></div>
+<div class="card feature"><h3>Read-only account access</h3><p>The original GuardDesk design connects with your investor password — read-only. It reads equity; it does not trade for you and does not need your master password.</p></div>
 <div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. Hit it, and Prop Guard tells you to stop for the day — built for prop-firm rules, where one bad day can end a challenge.</p></div>
-<div class="card feature"><h3>Tilt protection</h3><p>After losses, revenge trading is the real risk. RiskDesk says “don’t trade when tilted” — and means it.</p></div>
-<div class="card feature"><h3>Supabase + MetaApi backend</h3><p>The V13 design uses Supabase (database, auth and edge functions) with MetaApi for account data. That backend is not yet reconnected on this rebuilt page — the calculator below runs locally as a demo.</p></div>
+<div class="card feature"><h3>Tilt protection</h3><p>After losses, revenge trading is the real risk. GuardDesk says “don’t trade when tilted” — and means it.</p></div>
+<div class="card feature"><h3>Supabase + MetaApi backend</h3><p>The GuardDesk design uses Supabase (database, auth and edge functions) with MetaApi for account data. That backend is not yet reconnected on this rebuilt page — the calculator below runs locally as a demo.</p></div>
 </div>
 </section>
 
 <section id="platforms" class="wrap">
-<h2>7 platform tabs — one RiskDesk</h2>
-<p class="sub">V13 was built so it works for everyone, not just MT5 on TradeQuo. Choose a platform to see how it connects in the V13 design.</p>
+<h2>7 platform tabs — one GuardDesk</h2>
+<p class="sub">GuardDesk was built so it works for everyone, not just MT5 on TradeQuo. Choose a platform to see how it connects in the GuardDesk design.</p>
 <div class="tabs" role="tablist">
 <button class="tab active" data-tab="mt">MT4 / MT5</button>
 <button class="tab" data-tab="ctrader">cTrader</button>
@@ -180,49 +180,49 @@ footer p{margin-bottom:8px}
 <button class="tab" data-tab="futures">Futures</button>
 <button class="tab" data-tab="ibkr">IBKR / Stocks</button>
 </div>
-<div class="lock-note" id="lockNote">This platform is included with <b>RiskDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
+<div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <div class="card">
 <div class="tabpanel active" id="tab-mt">
-<h3>MT4 / MT5 — 38 brokers in the V13 design</h3>
+<h3>MT4 / MT5 — 38 brokers in the GuardDesk design</h3>
 <p>Your existing flow: broker search (for example TradeQuo), server (for example TradeQuo-Server), MT5/MT4 toggle, login plus investor password — read-only.</p>
 <ul><li>Investor password is enough — MetaApi only reads equity.</li><li>Same approach works for MT4 and MT5 accounts.</li><li>Risk Lab: XAUUSD, equity base, risk % and stop loss — same calculator, all platforms.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ctrader">
-<h3>cTrader — 30+ brokers in the V13 design</h3>
-<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader were named in the V13 build notes. This alone was meant to double the traders RiskDesk could serve.</p>
+<h3>cTrader — 30+ brokers in the GuardDesk design</h3>
+<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader were named in the GuardDesk build notes. This alone was meant to double the traders GuardDesk could serve.</p>
 <ul><li>Connect via cTrader Open API.</li><li>Same Risk Lab and Prop Guard as MT4/MT5.</li></ul>
 </div>
 <div class="tabpanel" id="tab-dxtrade">
 <h3>DXtrade</h3>
-<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. In the V13 design the fields are email, password and platform URL (for example ftmo.dxtrade).</p>
+<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. In the GuardDesk design the fields are email, password and platform URL (for example ftmo.dxtrade).</p>
 <ul><li>Built for the prop firms that moved off MT.</li><li>Daily-loss guard applies here too.</li></ul>
 </div>
 <div class="tabpanel" id="tab-match">
 <h3>Match-Trader / Match-Trade</h3>
-<p>Used by MyForexFunds and many prop firms. In the V13 design: login plus server URL.</p>
+<p>Used by MyForexFunds and many prop firms. In the GuardDesk design: login plus server URL.</p>
 <ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard and tilt block for every platform.</li></ul>
 </div>
 <div class="tabpanel" id="tab-tv">
 <h3>TradingView</h3>
-<p>For TradingView brokers, plus webhook equity sync in the V13 design.</p>
+<p>For TradingView brokers, plus webhook equity sync in the GuardDesk design.</p>
 <ul><li>Use the Risk Lab alongside your TradingView charts.</li><li>Equity sync via webhook — planned, not live on this rebuilt page.</li></ul>
 </div>
 <div class="tabpanel" id="tab-futures">
 <h3>Futures — Tradovate / NinjaTrader / Rithmic</h3>
-<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader, were the market V13 was built to reach.</p>
+<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader, were the market GuardDesk was built to reach.</p>
 <ul><li>Tradovate, NinjaTrader and Rithmic in one tab.</li><li>Same lot-size logic, adapted to futures symbols.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ibkr">
 <h3>IBKR / Stocks</h3>
-<p>Interactive Brokers gateway in the V13 design — for stock traders who want the same risk sizing and daily-loss guard.</p>
-<ul><li>IBKR gateway connection — planned in V13, not live on this rebuilt page.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
+<p>Interactive Brokers gateway in the GuardDesk design — for stock traders who want the same risk sizing and daily-loss guard.</p>
+<ul><li>IBKR gateway connection — planned in GuardDesk, not live on this rebuilt page.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
 </div>
 </div>
 </section>
 
 <section id="risklab" class="wrap">
 <h2>Risk Lab — lot-size calculator</h2>
-<p class="sub">Recovered from the Risk Lab v4 calculator (2 Sep 2026) and rebuilt into V13. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots.</p>
+<p class="sub">Recovered from the Risk Lab v4 calculator (2 Sep 2026) and rebuilt into GuardDesk. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots.</p>
 <div class="card">
 <div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker, Supabase or MetaApi. Your numbers stay in your browser.</div>
 <div class="row">
@@ -307,7 +307,7 @@ footer p{margin-bottom:8px}
 
 <section id="accounts" class="wrap">
 <h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
-<p class="sub">Trading accounts linked to your RiskDesk account. These come from the <span class="mono">mt_accounts</span> table in Supabase — they are not saved in this browser. Live equity sync needs the MetaApi edge function (<span class="mono">get-account-state</span>), which is not wired up in this draft, so accounts listed here show broker, platform and login only, with no live balance or equity.</p>
+<p class="sub">Trading accounts linked to your GuardDesk account. These come from the <span class="mono">mt_accounts</span> table in Supabase — they are not saved in this browser. Live equity sync needs the MetaApi edge function (<span class="mono">get-account-state</span>), which is not wired up on this page, so accounts listed here show broker, platform and login only, with no live balance or equity.</p>
 <div class="card">
 <div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
 <div class="row" style="margin-top:14px">
@@ -326,23 +326,23 @@ footer p{margin-bottom:8px}
 </section>
 
 <section id="brokers" class="wrap">
-<h2>Brokers — 100+ supported in V13</h2>
-<p class="sub">The full 100+ broker list from the original V13 was not recoverable from the Meta AI export, so it is not invented here. The brokers and prop firms below are the ones actually named in Ralfs’s export chats. The “100+ brokers” headline is the V13 claim from those chats.</p>
+<h2>Brokers — 100+ supported in GuardDesk</h2>
+<p class="sub">The full 100+ broker list from the original GuardDesk was not recoverable from the Meta AI export, so it is not invented here. The brokers and prop firms below are the ones actually named in Ralfs’s export chats. The “100+ brokers” headline is the GuardDesk claim from those chats.</p>
 <div class="card">
 <h3>Named in the export</h3>
 <div class="brokers" style="margin-top:12px">
 <span>TradeQuo</span><span>QuoMarkets</span><span>Exness</span><span>FTMO</span><span>The5ers</span><span>FundedNext</span><span>IC Markets</span><span>Pepperstone</span><span>XM</span><span>Vantage</span><span>Axi</span><span>The Funded Trader</span><span>SurgeTrader</span><span>MyForexFunds</span><span>Apex</span><span>Topstep</span><span>Take Profit Trader</span><span>Interactive Brokers (IBKR)</span><span>Binance</span>
 </div>
-<p class="note" style="margin-top:14px">Platforms named in the export: MT4, MT5, cTrader, DXtrade, Match-Trader, TradingView, Tradovate, NinjaTrader, Rithmic and IBKR. If your broker is not listed above, the V13 design still aimed to cover it via its platform tab — check with us before buying.</p>
+<p class="note" style="margin-top:14px">Platforms named in the export: MT4, MT5, cTrader, DXtrade, Match-Trader, TradingView, Tradovate, NinjaTrader, Rithmic and IBKR. If your broker is not listed above, the GuardDesk design still aimed to cover it via its platform tab — check with us before buying.</p>
 </div>
 </section>
 
 <section id="compare" class="wrap">
 <h2>Why traders switch</h2>
-<p class="sub">Comparison from the V13 build notes (mid-2026). Prices for other tools are as stated in those notes — check them before you rely on them.</p>
+<p class="sub">Comparison from the GuardDesk build notes (mid-2026). Prices for other tools are as stated in those notes — check them before you rely on them.</p>
 <div class="card" style="overflow-x:auto">
 <table>
-<tr><th>Tool</th><th>What it costs / caps</th><th>RiskDesk Pro V13</th></tr>
+<tr><th>Tool</th><th>What it costs / caps</th><th>GuardDesk</th></tr>
 <tr><td>Edgewonk</td><td>$197/year, no app, 60-minute FTP delay</td><td>Real-time design, app-style single page, free plan</td></tr>
 <tr><td>TraderSync</td><td>Pro $29/month, caps 5 accounts, 5 AI messages/day</td><td>Unlimited accounts on Elite</td></tr>
 <tr><td>TradeZella</td><td>$35 / $59 / $99, no free plan, credits capped</td><td>Free plan, plus tilt prevention — a “don’t trade” warning, not just a journal</td></tr>
@@ -355,19 +355,19 @@ footer p{margin-bottom:8px}
 <p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. Elite unlocks all platforms and unlimited accounts.</p>
 <div class="grid">
 <div class="price">
-<h3>RiskDesk — Free <span class="your-plan" id="yourFree">Your plan</span></h3>
+<h3>GuardDesk Free <span class="your-plan" id="yourFree">Your plan</span></h3>
 <div class="amount">$0<small> / forever</small></div>
 <ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li></ul>
 <a class="btn btn-ghost" href="#risklab">Start free — try the Risk Lab</a>
 </div>
 <div class="price featured">
-<h3>RiskDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
+<h3>GuardDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
 <div class="amount">$19<small> / month</small></div>
 <ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Account sync — when the backend is reconnected</li><li>Prop Guard + tilt protection</li></ul>
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
-<h3>RiskDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
+<h3>GuardDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
 <div class="amount">$49<small> / month</small></div>
 <ul><li>Everything in Pro</li><li>Unlocks all platforms</li><li>Unlimited accounts</li><li>Priority for new platform support</li></ul>
 <a class="btn btn-purple" href="https://buy.stripe.com/8x28wP4LTdDt8QafY29k402">Get Elite — $49/month</a>
@@ -388,7 +388,7 @@ footer p{margin-bottom:8px}
 <button class="btn" id="manageBtn" type="button" disabled title="Manage / cancel is not wired up yet">Manage / cancel subscription</button>
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
-<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled (since 2026-12-08), but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact RiskDesk support.</p>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled (since 2026-12-08), but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
 </div>
 </section>
 
@@ -399,14 +399,14 @@ footer p{margin-bottom:8px}
 <div class="card feature"><h3>2. Size the trade</h3><p>Use the Risk Lab: symbol, risk %, stop loss. It gives you the lot size for that risk.</p></div>
 <div class="card feature"><h3>3. Set your guard</h3><p>Set a daily loss limit in Prop Guard before you trade, and check yourself for tilt.</p></div>
 </div>
-<p class="note" style="margin-top:16px">Honest note: this rebuilt page is a landing page plus a demo calculator. Live account sync (Supabase + MetaApi, investor-password read-only) was part of the original V13 design and is not yet reconnected here. Do not treat the demo balance as a live account.</p>
+<p class="note" style="margin-top:16px">Honest note: this rebuilt page is a landing page plus a demo calculator. Live account sync (Supabase + MetaApi, investor-password read-only) was part of the original GuardDesk design and is not yet reconnected here. Do not treat the demo balance as a live account.</p>
 </section>
 
 <section id="faq" class="wrap faq">
 <h2>FAQ</h2>
-<details><summary>Is RiskDesk Pro a trading bot? Will it trade for me?</summary><p>No. RiskDesk Pro is a risk-management tool. It helps you size trades and guard your daily loss. It does not place trades for you.</p></details>
-<details><summary>Does it need my master password?</summary><p>No — the V13 design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
-<details><summary>Which brokers does it support?</summary><p>V13 was designed for 100+ brokers across the 7 platform tabs above. The brokers actually named in the export are listed in the Brokers section; the full original list was not recoverable, so it is not printed here.</p></details>
+<details><summary>Is GuardDesk a trading bot? Will it trade for me?</summary><p>No. GuardDesk is a risk-management tool. It helps you size trades and guard your daily loss. It does not place trades for you.</p></details>
+<details><summary>Does it need my master password?</summary><p>No — the GuardDesk design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
+<details><summary>Which brokers does it support?</summary><p>GuardDesk was designed for 100+ brokers across the 7 platform tabs above. The brokers actually named in the export are listed in the Brokers section; the full original list was not recoverable, so it is not printed here.</p></details>
 <details><summary>How do I pay?</summary><p>Pro ($19/month) and Elite ($49/month) are paid through Stripe, using the checkout links in Pricing. The free plan costs nothing.</p></details>
 <details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and this site reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
 <details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
@@ -417,14 +417,14 @@ footer p{margin-bottom:8px}
 
 <footer>
 <div class="wrap">
-<p>Trading involves risk. RiskDesk Pro does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
-<p>© 2026 RiskDesk Pro — RiskDesk Consulting. Payments via Stripe.</p>
+<p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
+<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe.</p>
 </div>
 </footer>
 
 <script>
 // ============================================================
-// RiskDesk Pro V13 — SECURE v2 (DRAFT)
+// GuardDesk — SECURE v2, LIVE
 // Plan unlock comes ONLY from Supabase, over the API:
 //   signed-in user -> subscriptions table -> tier + status.
 // A plan is applied ONLY when status === 'active'.
@@ -579,7 +579,7 @@ function applyPlan(){
   badge.textContent = CURRENT.plan === 'free' ? 'Free plan' : PLAN_LABEL[CURRENT.plan] + ' unlocked';
   badge.className = 'plan-badge' + (CURRENT.plan === 'free' ? '' : ' ' + CURRENT.plan);
   var cta = document.getElementById('headerCta');
-  if(CURRENT.plan === 'free'){ cta.textContent = 'Get RiskDesk Pro'; cta.href = '#pricing'; }
+  if(CURRENT.plan === 'free'){ cta.textContent = 'Get GuardDesk'; cta.href = '#pricing'; }
   else { cta.textContent = 'Your plan: ' + PLAN_LABEL[CURRENT.plan]; cta.href = '#access'; }
   document.querySelectorAll('.tab').forEach(function(b){
     b.classList.toggle('locked', CURRENT.plan === 'free' && b.dataset.tab !== 'mt');
@@ -666,7 +666,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
 });
 document.getElementById('manageBtn').addEventListener('click', function(){
-  document.getElementById('manageNote').textContent = 'Subscription management is not wired up yet — the Stripe Customer Portal is enabled, but this page cannot create a portal session for you yet. To cancel or change your plan, reply to your Stripe receipt email or contact RiskDesk support with the email you used at checkout.';
+  document.getElementById('manageNote').textContent = 'Subscription management is not wired up yet — the Stripe Customer Portal is enabled, but this page cannot create a portal session for you yet. To cancel or change your plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
 });
 
 // ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
