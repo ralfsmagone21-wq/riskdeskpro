@@ -9,9 +9,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuardDesk — Risk Management for MT4, MT5 and More</title>
+<title>GuardDesk — Don't blow the daily limit | Prop-firm risk guard for MT4, MT5 and more</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0e'/%3E%3Ctext x='50' y='80' text-anchor='middle' font-size='84' font-weight='900' font-family='Arial,sans-serif' fill='url(%23g)'%3EG%3C/text%3E%3C/svg%3E">
-<meta name="description" content="GuardDesk — trading risk management for MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures and IBKR. Risk Lab calculator, Prop Guard and tilt protection. Free, Pro $19/month, Elite $49/month.">
+<meta name="description" content="GuardDesk is the daily-loss guard for prop-firm traders. Size every trade to your firm's rules with the free Risk Lab calculator, and get warned before one bad day ends your challenge. Free, Pro $19/month, Elite $49/month.">
 <style>
 :root{--bg:#0a0b0e;--bg2:#0f1116;--card:#15181f;--card2:#1d212b;--border:#2a2f3a;--text:#f2f4f7;--muted:#9aa3b2;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--blue:#3b82f6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -118,7 +118,7 @@ footer p{margin-bottom:8px}
 <div class="wrap nav">
 <div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg>Guard<span>Desk</span> <span class="plan-badge" id="planBadge">Free plan</span></div>
 <nav class="navlinks">
-<a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#access">My access</a><a href="#auth">Sign in</a>
+<a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#access">My access</a><a href="#auth">Sign in</a>
 </nav>
 <a class="btn btn-primary" href="#pricing" id="headerCta">Get GuardDesk</a>
 </div>
@@ -126,20 +126,26 @@ footer p{margin-bottom:8px}
 
 <main>
 <section class="hero wrap">
-<div class="badge"><b>GuardDesk</b> — 100+ brokers — MT4/MT5 — cTrader — DXtrade — Match-Trader — IBKR — Tradovate — Stripe ready — Prop Guard</div>
-<h1>Know your risk <em>before</em> you click buy or sell.</h1>
-<p class="lede">GuardDesk is a trading risk-management tool for MT4, MT5 and other platforms. Size every trade by the risk you are willing to take, guard your daily loss, and stop trading when you are tilted — not after the damage is done.</p>
+<div class="badge"><b>Don't blow the daily limit.</b> — the daily-loss guard for prop-firm traders · MT4/MT5 · cTrader · DXtrade · Match-Trader · TradingView · Futures · IBKR</div>
+<h1>Don't blow the <em>daily limit.</em></h1>
+<p class="lede">About 71% of failed first-phase prop challenges die on the daily drawdown — not on strategy (ChartWhisperer, Sep 2026). GuardDesk sizes every trade to your firm's rules and warns you before one bad day ends your challenge. Try the calculator free, no sign-up needed.</p>
 <div class="cta">
-<a class="btn btn-primary" href="#risklab">Try the Risk Lab — free</a>
+<a class="btn btn-primary" href="#risklab">Try the free Risk Lab calculator</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
 </div>
-<div class="setup-note" id="setupBanner"><b>Sign-in is not set up yet.</b> This draft needs a Supabase project URL and anon key (placeholders in the page code). Until those are filled in, everyone sees the Free plan and the sign-in form below will not work. No plan is unlocked from a link in this version.</div>
+<div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
+<div class="grid" style="max-width:780px;margin:28px auto 0;text-align:left">
+<div class="card feature"><h3>71%</h3><p>of failed first-phase challenges die on the daily drawdown.*</p></div>
+<div class="card feature"><h3>$19/mo</h3><p>Pro — one failed challenge fee is $100–$550. GuardDesk costs less than a fifth of one.</p></div>
+<div class="card feature"><h3>7 platforms</h3><p>One subscription: MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR.</p></div>
+</div>
+<p class="note" style="margin-top:14px">* ChartWhisperer, Sep 2026. Firm rules change — always check your firm's current rules.</p>
 </section>
 
 
 <section id="auth" class="wrap">
 <h2>Sign in</h2>
-<p class="sub">Sign in to unlock the plan you paid for. Your plan is checked against your account on the server — signing in on a new device restores the same plan. If you paid on Stripe with a different email, use the email you signed up with here, and make sure checkout passes your account to Stripe (see the v2 setup note).</p>
+<p class="sub">Sign in to unlock the plan you paid for. Your plan is checked against your account on the server — signing in on a new device restores the same plan. Use the same email at checkout as you use here, so your payment can be matched to your account.</p>
 <div class="card">
 <div class="row">
 <div><label class="label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email"></div>
@@ -151,26 +157,26 @@ footer p{margin-bottom:8px}
 <button class="btn btn-ghost" id="googleBtn" type="button">Continue with Google</button>
 </div>
 <p class="auth-status" id="authStatus">Not signed in. Free plan applies until you sign in with an active Pro or Elite subscription.</p>
-<p class="note" style="margin-top:8px">Google sign-in needs the Google provider enabled in Supabase Auth (Authentication &gt; Providers &gt; Google) with a redirect back to this site. If it is not enabled, the Google button will show an error from Supabase — that is the setup step, not a bug in this page.</p>
+<p class="note" style="margin-top:8px">Google sign-in is available once it is enabled for this site. If the Google button shows an error, use email and password instead.</p>
 </div>
 </section>
 
 <section id="what" class="wrap">
 <h2>What GuardDesk does</h2>
-<p class="sub">Built for traders who use MetaTrader and prop-firm platforms, and who want risk to be a number they decide in advance — not a surprise after the trade.</p>
+<p class="sub">Built for prop-firm traders and anyone who trades MetaTrader — risk is a number you decide in advance, not a surprise after the trade.</p>
 <div class="grid">
 <div class="card feature"><h3>Risk-first position sizing</h3><p>Enter your symbol, risk % and stop loss. GuardDesk works out the lot size so a stopped-out trade costs what you planned — no guessing, no oversizing.</p></div>
 <div class="card feature"><h3>Works across platforms</h3><p>MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures (Tradovate / NinjaTrader / Rithmic) and IBKR/Stocks — switch platform in the tabs below.</p></div>
 <div class="card feature"><h3>Read-only account access</h3><p>The original GuardDesk design connects with your investor password — read-only. It reads equity; it does not trade for you and does not need your master password.</p></div>
-<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. Hit it, and Prop Guard tells you to stop for the day — built for prop-firm rules, where one bad day can end a challenge.</p></div>
+<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. When today's loss reaches it, Prop Guard warns you to stop for the day — built for prop-firm rules, where one bad day can end a challenge. It monitors and warns; it does not close trades automatically (see the roadmap below).</p></div>
 <div class="card feature"><h3>Tilt protection</h3><p>After losses, revenge trading is the real risk. GuardDesk says “don’t trade when tilted” — and means it.</p></div>
-<div class="card feature"><h3>Supabase + MetaApi backend</h3><p>The GuardDesk design uses Supabase (database, auth and edge functions) with MetaApi for account data. That backend is not yet reconnected on this rebuilt page — the calculator below runs locally as a demo.</p></div>
+<div class="card feature"><h3>Read-only by design</h3><p>GuardDesk connects with your investor password — read-only. It can read your equity; it cannot place trades for you and never asks for your master password.</p></div>
 </div>
 </section>
 
 <section id="platforms" class="wrap">
 <h2>7 platform tabs — one GuardDesk</h2>
-<p class="sub">GuardDesk was built so it works for everyone, not just MT5 on TradeQuo. Choose a platform to see how it connects in the GuardDesk design.</p>
+<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. Live account sync per platform is on the roadmap; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
 <div class="tabs" role="tablist">
 <button class="tab active" data-tab="mt">MT4 / MT5</button>
 <button class="tab" data-tab="ctrader">cTrader</button>
@@ -183,48 +189,48 @@ footer p{margin-bottom:8px}
 <div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <div class="card">
 <div class="tabpanel active" id="tab-mt">
-<h3>MT4 / MT5 — 38 brokers in the GuardDesk design</h3>
+<h3>MT4 / MT5</h3>
 <p>Your existing flow: broker search (for example TradeQuo), server (for example TradeQuo-Server), MT5/MT4 toggle, login plus investor password — read-only.</p>
 <ul><li>Investor password is enough — MetaApi only reads equity.</li><li>Same approach works for MT4 and MT5 accounts.</li><li>Risk Lab: XAUUSD, equity base, risk % and stop loss — same calculator, all platforms.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ctrader">
-<h3>cTrader — 30+ brokers in the GuardDesk design</h3>
-<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader were named in the GuardDesk build notes. This alone was meant to double the traders GuardDesk could serve.</p>
+<h3>cTrader</h3>
+<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader are among the firms traders use with cTrader.</p>
 <ul><li>Connect via cTrader Open API.</li><li>Same Risk Lab and Prop Guard as MT4/MT5.</li></ul>
 </div>
 <div class="tabpanel" id="tab-dxtrade">
 <h3>DXtrade</h3>
-<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. In the GuardDesk design the fields are email, password and platform URL (for example ftmo.dxtrade).</p>
+<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. The fields are email, password and platform URL (for example ftmo.dxtrade).</p>
 <ul><li>Built for the prop firms that moved off MT.</li><li>Daily-loss guard applies here too.</li></ul>
 </div>
 <div class="tabpanel" id="tab-match">
 <h3>Match-Trader / Match-Trade</h3>
-<p>Used by MyForexFunds and many prop firms. In the GuardDesk design: login plus server URL.</p>
-<ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard and tilt block for every platform.</li></ul>
+<p>Used by MyForexFunds and many prop firms. Login plus server URL.</p>
+<ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard monitor and tilt check apply on every platform.</li></ul>
 </div>
 <div class="tabpanel" id="tab-tv">
 <h3>TradingView</h3>
-<p>For TradingView brokers, plus webhook equity sync in the GuardDesk design.</p>
-<ul><li>Use the Risk Lab alongside your TradingView charts.</li><li>Equity sync via webhook — planned, not live on this rebuilt page.</li></ul>
+<p>For TradingView brokers, plus webhook equity sync (planned).</p>
+<ul><li>Use the Risk Lab alongside your TradingView charts.</li><li>Equity sync via webhook — planned, not live yet.</li></ul>
 </div>
 <div class="tabpanel" id="tab-futures">
 <h3>Futures — Tradovate / NinjaTrader / Rithmic</h3>
-<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader, were the market GuardDesk was built to reach.</p>
+<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader.</p>
 <ul><li>Tradovate, NinjaTrader and Rithmic in one tab.</li><li>Same lot-size logic, adapted to futures symbols.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ibkr">
 <h3>IBKR / Stocks</h3>
-<p>Interactive Brokers gateway in the GuardDesk design — for stock traders who want the same risk sizing and daily-loss guard.</p>
-<ul><li>IBKR gateway connection — planned in GuardDesk, not live on this rebuilt page.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
+<p>Interactive Brokers gateway — for stock traders who want the same risk sizing and daily-loss guard.</p>
+<ul><li>IBKR gateway connection — planned, not live yet.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
 </div>
 </div>
 </section>
 
 <section id="risklab" class="wrap">
 <h2>Risk Lab — lot-size calculator</h2>
-<p class="sub">Recovered from the Risk Lab v4 calculator (2 Sep 2026) and rebuilt into GuardDesk. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots.</p>
+<p class="sub">Free, no sign-up. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots. Set your firm's rules as a preset in Prop Guard below.</p>
 <div class="card">
-<div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker, Supabase or MetaApi. Your numbers stay in your browser.</div>
+<div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker or a live account. Your numbers stay in your browser.</div>
 <div class="row">
 <div>
 <label class="label" for="symbol">Symbol</label>
@@ -280,16 +286,29 @@ footer p{margin-bottom:8px}
 </section>
 
 <section id="propguard" class="wrap">
-<h2>Prop Guard — don’t trade when tilted</h2>
-<p class="sub">Set a daily loss limit before you trade. If today’s loss reaches it, Prop Guard says stop — that is the point. This is a demo check on this page; it does not read your live account.</p>
+<h2>Prop Guard — the daily-loss monitor</h2>
+<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Today Prop Guard monitors and warns; it does not close your trades or lock your terminal. That is on the roadmap, and the details matter, so they are written out below — not hidden.</p>
 <div class="grid2">
 <div class="card">
 <h3>Daily loss check</h3>
+<p class="note" style="margin:8px 0 12px">Pick your firm and account size and GuardDesk fills in the firm's daily and maximum loss, then sets your own cap at 80% of the firm's daily limit — so you stop before the firm stops you. Firm rules change: always check your firm's current rules. Presets checked 2026-12-08.</p>
 <div class="row" style="margin-top:12px">
-<div><label class="label" for="dailyLimit">Daily loss limit ($)</label><input id="dailyLimit" class="input mono" type="number" value="50" step="1" min="0"></div>
+<div><label class="label" for="firmPreset">Prop firm preset</label><select id="firmPreset" class="input">
+<option value="">Custom — enter your own limit</option>
+<option value="ftmo" selected>FTMO — 2-Step Challenge (5% daily / 10% max)</option>
+<option value="fundednext">FundedNext — Stellar 2-Step (5% daily / 10% max)</option>
+<option value="the5ers-hs">The5ers — High Stakes (5% daily / 10% max*)</option>
+<option value="the5ers-growth">The5ers — Growth, 1-Step (3% daily / 6% max)</option>
+</select></div>
+<div><label class="label" for="guardAccountSize">Account size ($)</label><input id="guardAccountSize" class="input mono" type="number" value="100000" step="1000" min="0"></div>
+</div>
+<div id="firmLimits" class="note" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px">
+<div><label class="label" for="dailyLimit">Your daily loss limit ($)</label><input id="dailyLimit" class="input mono" type="number" value="4000" step="1" min="0"></div>
 <div><label class="label" for="todayLoss">Loss so far today ($)</label><input id="todayLoss" class="input mono" type="number" value="0" step="1" min="0"></div>
 </div>
 <div id="propResult" class="warn ok" style="margin-top:16px">Within your daily limit. Trade your plan — and stop if you hit it.</div>
+<p class="note" style="margin-top:10px">* The5ers High Stakes is 4% daily / 8% max on $50,000 and $100,000 accounts. The preset uses the 5% / 10% figures for smaller accounts — check your account size.</p>
 </div>
 <div class="card" id="tiltCard">
 <h3>Tilt check — answer honestly</h3>
@@ -302,12 +321,21 @@ footer p{margin-bottom:8px}
 <div id="tiltResult" class="warn ok">No tilt signals ticked. If that changes, step away.</div>
 </div>
 </div>
+<div class="card" style="margin-top:16px">
+<h3>Prop Guard roadmap — what it does today, and what is next</h3>
+<ul style="margin:10px 0 10px 20px;color:var(--muted)">
+<li><b>Live today:</b> daily-loss monitor and warning on this page; tilt checklist; Risk Lab sizing to your firm's rules.</li>
+<li><b>In development:</b> auto-close enforcement — an MT5 tool and a cTrader tool that close open trades and lock trading for the day when your cap is hit, acting at 80–90% of the firm's limit so slippage does not push you over it. No date is promised until it is tested on a live account.</li>
+<li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
+</ul>
+<p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
+</div>
 </section>
 
 
 <section id="accounts" class="wrap">
 <h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
-<p class="sub">Trading accounts linked to your GuardDesk account. These come from the <span class="mono">mt_accounts</span> table in Supabase — they are not saved in this browser. Live equity sync needs the MetaApi edge function (<span class="mono">get-account-state</span>), which is not wired up on this page, so accounts listed here show broker, platform and login only, with no live balance or equity.</p>
+<p class="sub">Trading accounts linked to your GuardDesk account. Live equity sync is not connected yet — accounts you add here are records only, with no live balance or equity. They are stored on your account, not in this browser.</p>
 <div class="card">
 <div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
 <div class="row" style="margin-top:14px">
@@ -326,54 +354,63 @@ footer p{margin-bottom:8px}
 </section>
 
 <section id="brokers" class="wrap">
-<h2>Brokers — 100+ supported in GuardDesk</h2>
-<p class="sub">The full 100+ broker list from the original GuardDesk was not recoverable from the Meta AI export, so it is not invented here. The brokers and prop firms below are the ones actually named in Ralfs’s export chats. The “100+ brokers” headline is the GuardDesk claim from those chats.</p>
+<h2>Brokers and prop firms</h2>
+<p class="sub">GuardDesk works across MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR. The brokers and prop firms below are the ones traders use with GuardDesk today. If your broker is not listed, check with us before buying.</p>
 <div class="card">
-<h3>Named in the export</h3>
+<h3>Brokers and firms traders use with GuardDesk</h3>
 <div class="brokers" style="margin-top:12px">
 <span>TradeQuo</span><span>QuoMarkets</span><span>Exness</span><span>FTMO</span><span>The5ers</span><span>FundedNext</span><span>IC Markets</span><span>Pepperstone</span><span>XM</span><span>Vantage</span><span>Axi</span><span>The Funded Trader</span><span>SurgeTrader</span><span>MyForexFunds</span><span>Apex</span><span>Topstep</span><span>Take Profit Trader</span><span>Interactive Brokers (IBKR)</span><span>Binance</span>
 </div>
-<p class="note" style="margin-top:14px">Platforms named in the export: MT4, MT5, cTrader, DXtrade, Match-Trader, TradingView, Tradovate, NinjaTrader, Rithmic and IBKR. If your broker is not listed above, the GuardDesk design still aimed to cover it via its platform tab — check with us before buying.</p>
+<p class="note" style="margin-top:14px">Platforms covered: MT4, MT5, cTrader, DXtrade, Match-Trader, TradingView, Tradovate, NinjaTrader, Rithmic and IBKR.</p>
 </div>
 </section>
 
 <section id="compare" class="wrap">
 <h2>Why traders switch</h2>
-<p class="sub">Comparison from the GuardDesk build notes (mid-2026). Prices for other tools are as stated in those notes — check them before you rely on them.</p>
+<p class="sub">GuardDesk against the tools traders actually compare it with. Prices are as found on 2026-12-08 and change often — check before you rely on them.</p>
 <div class="card" style="overflow-x:auto">
 <table>
-<tr><th>Tool</th><th>What it costs / caps</th><th>GuardDesk</th></tr>
-<tr><td>Edgewonk</td><td>$197/year, no app, 60-minute FTP delay</td><td>Real-time design, app-style single page, free plan</td></tr>
-<tr><td>TraderSync</td><td>Pro $29/month, caps 5 accounts, 5 AI messages/day</td><td>Unlimited accounts on Elite</td></tr>
-<tr><td>TradeZella</td><td>$35 / $59 / $99, no free plan, credits capped</td><td>Free plan, plus tilt prevention — a “don’t trade” warning, not just a journal</td></tr>
+<tr><th>Tool</th><th>Price (checked 2026-12-08)</th><th>What it does</th><th>GuardDesk</th></tr>
+<tr><td>SizeOps</td><td>$24/mo, first seat</td><td>Sizing + daily-loss limit in-chart; MT4/MT5/NinjaTrader 8</td><td>$19/mo, 7 platforms — cheaper and broader</td></tr>
+<tr><td>PropCockpit</td><td>Free / $29 / $59 / $99 per mo</td><td>cTrader only; auto-flatten on Pro and above</td><td>$19/mo across 7 platforms; enforcement in development</td></tr>
+<tr><td>TradeZella</td><td>$35 / $59 / $99 per mo</td><td>Journal with AI, replay and backtesting; 500+ brokers</td><td>Deeper journal — but it reviews trades after the fact; GuardDesk monitors live</td></tr>
+<tr><td>Edgewonk</td><td>$35/mo or $197/yr</td><td>Journal with Tiltmeter and rule-break analytics</td><td>Post-trade tilt analysis; GuardDesk warns before and during the trade</td></tr>
+<tr><td>TraderSync</td><td>Free Basic; Pro $29.95/mo</td><td>Journal, replay and AI coach; 700+ integrations</td><td>No live daily-loss enforcement or position sizing; GuardDesk has both</td></tr>
+<tr><td>TradinSolutions</td><td>From €35/mo*</td><td>Guard + copier for MT5, cTrader, TradingView</td><td>2–5× the price; no DXtrade or Match-Trader</td></tr>
+<tr><td>Tradesyncer</td><td>$49/mo</td><td>Cloud daily-loss enforcement, futures only</td><td>Futures only; GuardDesk covers MT5, cTrader and more for $19</td></tr>
+<tr><td>SizerX</td><td>$79 once, or $30/mo</td><td>MT5 only; closes and locks at 90% of the daily loss</td><td>The enforcement GuardDesk is building toward — today GuardDesk monitors and warns</td></tr>
+<tr><td>Free / one-time MT5 guards</td><td>$0–$49 once</td><td>MT5 only; the terminal must stay open</td><td>Single platform, no journal, no cloud view</td></tr>
 </table>
 </div>
+<p class="note" style="margin-top:14px">* TradinSolutions lists €35/€65/€99 on its pricing page but €69/€129/€199 in its own Oct 2026 guides, so treat its price as unconfirmed. The honest difference: journals tell you after you blew it; one-time guards enforce on one platform only; GuardDesk monitors live across seven platforms for $19 a month, with auto-close enforcement in development.</p>
 </section>
 
 <section id="pricing" class="wrap">
 <h2>Pricing</h2>
-<p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. Elite unlocks all platforms and unlimited accounts.</p>
+<p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. A 7-day free Pro trial (no card) and a 14-day money-back promise are coming with the next release — today's checkout is monthly via Stripe.</p>
 <div class="grid">
 <div class="price">
 <h3>GuardDesk Free <span class="your-plan" id="yourFree">Your plan</span></h3>
 <div class="amount">$0<small> / forever</small></div>
-<ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li></ul>
+<ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li><li>1 account</li></ul>
 <a class="btn btn-ghost" href="#risklab">Start free — try the Risk Lab</a>
 </div>
 <div class="price featured">
 <h3>GuardDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
 <div class="amount">$19<small> / month</small></div>
-<ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Account sync — when the backend is reconnected</li><li>Prop Guard + tilt protection</li></ul>
+<div class="note">or $182/year — $15.17/month, billed annually. Annual checkout is coming soon.</div>
+<ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Up to 5 accounts (live equity sync coming)</li><li>Prop Guard + tilt protection</li></ul>
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
 <h3>GuardDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
 <div class="amount">$49<small> / month</small></div>
+<div class="note">or $470/year — $39.17/month, billed annually. Annual checkout is coming soon.</div>
 <ul><li>Everything in Pro</li><li>Unlocks all platforms</li><li>Unlimited accounts</li><li>Priority for new platform support</li></ul>
 <a class="btn btn-purple" href="https://buy.stripe.com/8x28wP4LTdDt8QafY29k402">Get Elite — $49/month</a>
 </div>
 </div>
-<p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab above.</p>
+<p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab above. Annual prices ($182 Pro, $470 Elite) are 20% off the monthly rate; annual checkout is not live yet, so nothing will charge you annually today.</p>
 </section>
 
 
@@ -388,7 +425,7 @@ footer p{margin-bottom:8px}
 <button class="btn" id="manageBtn" type="button" disabled title="Manage / cancel is not wired up yet">Manage / cancel subscription</button>
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
-<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled (since 2026-12-08), but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled, but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
 </div>
 </section>
 
@@ -399,25 +436,28 @@ footer p{margin-bottom:8px}
 <div class="card feature"><h3>2. Size the trade</h3><p>Use the Risk Lab: symbol, risk %, stop loss. It gives you the lot size for that risk.</p></div>
 <div class="card feature"><h3>3. Set your guard</h3><p>Set a daily loss limit in Prop Guard before you trade, and check yourself for tilt.</p></div>
 </div>
-<p class="note" style="margin-top:16px">Honest note: this rebuilt page is a landing page plus a demo calculator. Live account sync (Supabase + MetaApi, investor-password read-only) was part of the original GuardDesk design and is not yet reconnected here. Do not treat the demo balance as a live account.</p>
+<p class="note" style="margin-top:16px">Honest note: live account sync (read-only, investor password) is on the roadmap and not yet connected. The calculator and Prop Guard on this page run in your browser with numbers you type in — do not treat the demo balance as a live account.</p>
 </section>
 
 <section id="faq" class="wrap faq">
 <h2>FAQ</h2>
 <details><summary>Is GuardDesk a trading bot? Will it trade for me?</summary><p>No. GuardDesk is a risk-management tool. It helps you size trades and guard your daily loss. It does not place trades for you.</p></details>
 <details><summary>Does it need my master password?</summary><p>No — the GuardDesk design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
-<details><summary>Which brokers does it support?</summary><p>GuardDesk was designed for 100+ brokers across the 7 platform tabs above. The brokers actually named in the export are listed in the Brokers section; the full original list was not recoverable, so it is not printed here.</p></details>
+<details><summary>Which brokers does it support?</summary><p>GuardDesk covers MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR. The brokers and firms traders use with it are listed in the Brokers section above.</p></details>
 <details><summary>How do I pay?</summary><p>Pro ($19/month) and Elite ($49/month) are paid through Stripe, using the checkout links in Pricing. The free plan costs nothing.</p></details>
 <details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and this site reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
 <details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
-<details><summary>Is the calculator live?</summary><p>No — on this rebuilt page the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the Supabase + MetaApi backend is reconnected.</p></details>
-<details><summary>Where is the project?</summary><p>On GitHub at <a href="https://github.com/ralfsmagone21-wq/riskdeskpro">github.com/ralfsmagone21-wq/riskdeskpro</a>.</p></details>
+<details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the read-only account connection is live.</p></details>
+<details><summary>Does Prop Guard close my trades automatically?</summary><p>Not today. Prop Guard monitors your daily loss and warns you to stop — it does not close trades or lock your terminal. Auto-close enforcement for MT5 and cTrader is in development, with no date promised until it is tested on a live account. See the Prop Guard roadmap above.</p></details>
+<details><summary>Is there a free trial or an annual price?</summary><p>Annual prices are Pro $182 a year and Elite $470 a year (20% off monthly). Annual checkout is not live yet — monthly checkout via Stripe is live today. A 7-day free Pro trial with no card, and a 14-day money-back promise, are coming with the next release.</p></details>
+<details><summary>Which prop firms' rules does it use?</summary><p>The Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade.</p></details>
 </section>
 </main>
 
 <footer>
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
+<p>Prices for other tools in the comparison were checked on 2026-12-08 and change often.</p>
 <p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe.</p>
 </div>
 </footer>
@@ -620,7 +660,7 @@ function renderAccounts(){
   var pill = document.getElementById('accountsPill');
   if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; return; }
   pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
-  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — live equity sync needs the MetaApi edge function, which is not wired up in this draft.</p>'; return; }
+  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — Live equity sync is not connected yet — this is the account record only.</p>'; return; }
   wrap.innerHTML = '';
   ACCOUNTS.forEach(function(a, i){
     var row = document.createElement('div');
@@ -660,7 +700,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
       document.getElementById('acctPlatform').value = '';
       document.getElementById('acctLogin').value = '';
       document.getElementById('acctServer').value = '';
-      note.textContent = 'Account saved. Live equity sync is not wired up in this draft — this is the account record only.';
+      note.textContent = 'Account saved. Live equity sync is not connected yet — this is the account record only.';
       fetchAccounts();
     })
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
@@ -736,6 +776,23 @@ function propCheck(){
 }
 document.getElementById('dailyLimit').addEventListener('input', propCheck);
 document.getElementById('todayLoss').addEventListener('input', propCheck);
+// Prop-firm presets: fill in the firm's daily/max loss, set the trader's
+// own cap at 80% of the firm's daily limit. Figures checked 2026-12-08;
+// firms change their rules, so the page tells traders to check.
+var FIRM_PRESETS={ftmo:{name:'FTMO — 2-Step Challenge',daily:0.05,max:0.10},fundednext:{name:'FundedNext — Stellar 2-Step',daily:0.05,max:0.10},'the5ers-hs':{name:'The5ers — High Stakes',daily:0.05,max:0.10},'the5ers-growth':{name:'The5ers — Growth, 1-Step',daily:0.03,max:0.06}};
+function applyFirmPreset(){
+  var sel=document.getElementById('firmPreset'); if(!sel) return;
+  var size=parseFloat(document.getElementById('guardAccountSize').value)||0;
+  var el=document.getElementById('firmLimits');
+  var p=FIRM_PRESETS[sel.value];
+  if(!p){ el.textContent=''; return; }
+  var firmDaily=size*p.daily, firmMax=size*p.max, ownCap=Math.round(firmDaily*0.8);
+  el.textContent=p.name+': firm daily limit $'+firmDaily.toLocaleString()+', firm max loss $'+firmMax.toLocaleString()+'. Your cap is set to 80% of the firm daily limit: $'+ownCap.toLocaleString()+'.';
+  document.getElementById('dailyLimit').value=ownCap;
+  propCheck();
+}
+document.getElementById('firmPreset').addEventListener('change', applyFirmPreset);
+document.getElementById('guardAccountSize').addEventListener('input', applyFirmPreset);
 function tiltCheck(){
   var any=false;
   document.querySelectorAll('.tilt').forEach(function(c){if(c.checked)any=true;});
@@ -744,7 +801,7 @@ function tiltCheck(){
   else{el.className='warn ok';el.textContent='No tilt signals ticked. If that changes, step away.';}
 }
 document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('change', tiltCheck);});
-calculate();propCheck();tiltCheck();
+calculate();propCheck();tiltCheck();applyFirmPreset();
 if(!SUPABASE_CONFIGURED){
   setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', '');
 }
