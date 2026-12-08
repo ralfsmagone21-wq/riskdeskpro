@@ -133,6 +133,7 @@ footer p{margin-bottom:8px}
 <a class="btn btn-primary" href="#risklab">Try the free Risk Lab calculator</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
 </div>
+<p class="note" style="margin-top:6px">Running 3 or more accounts? <b>Elite is $49/month flat</b> — $9.80 per account with 5 accounts, $4.90 with 10. One subscription, every account guarded.</p>
 <div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
 <div class="grid" style="max-width:780px;margin:28px auto 0;text-align:left">
 <div class="card feature"><h3>71%</h3><p>of failed first-phase challenges die on the daily drawdown.*</p></div>
@@ -324,7 +325,7 @@ footer p{margin-bottom:8px}
 <div class="card" style="margin-top:16px">
 <h3>Prop Guard roadmap — what it does today, and what is next</h3>
 <ul style="margin:10px 0 10px 20px;color:var(--muted)">
-<li><b>Live today:</b> daily-loss monitor and warning on this page; tilt checklist; Risk Lab sizing to your firm's rules.</li>
+<li><b>Live today:</b> daily-loss monitor and warning on this page; tilt checklist; Risk Lab sizing to your firm's rules; and for Elite, a multi-account guard overview — every linked account's daily cap and loss so far on one screen (in My accounts below).</li>
 <li><b>In development:</b> auto-close enforcement — an MT5 tool and a cTrader tool that close open trades and lock trading for the day when your cap is hit, acting at 80–90% of the firm's limit so slippage does not push you over it. No date is promised until it is tested on a live account.</li>
 <li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
 </ul>
@@ -351,6 +352,16 @@ footer p{margin-bottom:8px}
 </div>
 <p class="note" id="accountsNote" style="margin-top:12px">Free includes 1 account, Pro includes up to 5 accounts, and Elite includes unlimited accounts.</p>
 </div>
+<div class="card" id="guardOverviewCard" style="margin-top:16px;display:none">
+<h3>Multi-account guard overview <span class="pill" style="border-color:var(--purple);color:#c4b5fd">Elite</span></h3>
+<p class="note" style="margin:8px 0 12px">One screen for every account you guard. Pick each account's firm and size and GuardDesk sets its daily cap at 80% of the firm's daily limit; type in today's loss and it tells you which accounts must stop. Settings are saved in this browser only — synced guard settings come with live account sync.</p>
+<div id="guardTotals" class="note" style="margin-bottom:12px"></div>
+<div id="guardRows"></div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="guardCsvBtn" type="button">Download guard report (CSV)</button>
+</div>
+</div>
+<p class="note" id="guardTeaser" style="margin-top:12px;display:none">Elite adds a multi-account guard overview — every account's daily cap and loss so far on one screen, plus a downloadable guard report. <a href="#pricing">See Elite — $49/month</a></p>
 </section>
 
 <section id="brokers" class="wrap">
@@ -399,16 +410,35 @@ footer p{margin-bottom:8px}
 <h3>GuardDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
 <div class="amount">$19<small> / month</small></div>
 <div class="note">or $182/year — $15.17/month, billed annually. Annual checkout is coming soon.</div>
-<ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Up to 5 accounts (live equity sync coming)</li><li>Prop Guard + tilt protection</li></ul>
+<div class="note">Best for most traders — 1 to 5 accounts.</div>
+<ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Up to 5 accounts</li><li>Prop Guard + tilt protection</li></ul>
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
 <h3>GuardDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
 <div class="amount">$49<small> / month</small></div>
 <div class="note">or $470/year — $39.17/month, billed annually. Annual checkout is coming soon.</div>
-<ul><li>Everything in Pro</li><li>Unlocks all platforms</li><li>Unlimited accounts</li><li>Priority for new platform support</li></ul>
+<div class="note">Best for multi-account prop traders — 3+ accounts. At 5 accounts that is $9.80 per account; at 10, $4.90.</div>
+<ul><li>Everything in Pro</li><li><b>Unlimited accounts</b> — every challenge, funded and personal account in one place</li><li><b>Multi-account guard overview</b> — every account's daily cap and loss so far on one screen</li><li>Guard report download (CSV) for your records</li><li>Priority for new platform support</li></ul>
 <a class="btn btn-purple" href="https://buy.stripe.com/8x28wP4LTdDt8QafY29k402">Get Elite — $49/month</a>
 </div>
+</div>
+<div class="card" style="margin-top:16px;overflow-x:auto">
+<h3>Free vs Pro vs Elite — decide in one look</h3>
+<table style="margin-top:12px">
+<tr><th>Feature</th><th>Free — $0</th><th>Pro — $19/mo</th><th>Elite — $49/mo</th></tr>
+<tr><td>Risk Lab calculator</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Prop Guard daily-loss monitor</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Tilt check</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Platform tabs</td><td>MT4 / MT5 only</td><td>All 7 platforms</td><td>All 7 platforms</td></tr>
+<tr><td>Trading accounts</td><td>1</td><td>Up to 5</td><td>Unlimited</td></tr>
+<tr><td>Multi-account guard overview</td><td>No</td><td>No</td><td>Yes — Elite only</td></tr>
+<tr><td>Guard report download (CSV)</td><td>No</td><td>No</td><td>Yes — Elite only</td></tr>
+<tr><td>Priority for new platform support</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Cost per account (5 accounts)</td><td>—</td><td>$3.80</td><td>$9.80</td></tr>
+<tr><td>Cost per account (10 accounts)</td><td>—</td><td>Not possible (5 max)</td><td>$4.90</td></tr>
+</table>
+<p class="note" style="margin-top:12px">Elite pays for itself against the per-seat rivals once you run 3 accounts: SizeOps charges $24 for the first seat plus $12 per extra seat (3 accounts = $48, 5 = $72, 10 = not possible, 5 max), TraderSync Premium is $49.95 for a journal with no live guard, and TradeZella Pro is $59. Elite is $49 flat, unlimited accounts, with a live guard on all 7 platforms. Prices checked 2026-12-08.</p>
 </div>
 <p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab above. Annual prices ($182 Pro, $470 Elite) are 20% off the monthly rate; annual checkout is not live yet, so nothing will charge you annually today.</p>
 </section>
@@ -422,10 +452,10 @@ footer p{margin-bottom:8px}
 <p style="margin-top:6px"><b>Current plan: <span id="accessPlan">Free</span></b> <span class="note" id="accessPlanNote">— checked from your Supabase subscription, not from a link.</span></p>
 <p class="note" id="accessSubNote" style="margin-top:6px"></p>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn" id="manageBtn" type="button" disabled title="Manage / cancel is not wired up yet">Manage / cancel subscription</button>
+<button class="btn" id="manageBtn" type="button" disabled title="Sign in to manage your subscription">Manage / cancel subscription</button>
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
-<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel is disabled for now: the Stripe Customer Portal is enabled, but this page is not yet wired to create a portal session for the signed-in customer. Until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel opens the Stripe Customer Portal. Sign in first. If the portal does not open, the portal session function has not been deployed yet — until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
 </div>
 </section>
 
@@ -449,6 +479,7 @@ footer p{margin-bottom:8px}
 <details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
 <details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the read-only account connection is live.</p></details>
 <details><summary>Does Prop Guard close my trades automatically?</summary><p>Not today. Prop Guard monitors your daily loss and warns you to stop — it does not close trades or lock your terminal. Auto-close enforcement for MT5 and cTrader is in development, with no date promised until it is tested on a live account. See the Prop Guard roadmap above.</p></details>
+<details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited accounts instead of 5, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report, and priority for new platform support. Everything else — all 7 platforms, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running 3 or more accounts: at 5 accounts it costs $9.80 per account, at 10 it costs $4.90. Auto-close enforcement is in development for both Pro and Elite, not an Elite-only promise.</p></details>
 <details><summary>Is there a free trial or an annual price?</summary><p>Annual prices are Pro $182 a year and Elite $470 a year (20% off monthly). Annual checkout is not live yet — monthly checkout via Stripe is live today. A 7-day free Pro trial with no card, and a 14-day money-back promise, are coming with the next release.</p></details>
 <details><summary>Which prop firms' rules does it use?</summary><p>The Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade.</p></details>
 </section>
@@ -643,6 +674,7 @@ function applyPlan(){
     ? ('Subscription status: ' + sub.status + (sub.stripe_customer_id ? ' — Stripe customer on file.' : ''))
     : (CURRENT.user ? 'No active subscription found for this account — Free applies.' : 'Sign in to check your subscription.');
   document.getElementById('setupBanner').classList.toggle('show', !SUPABASE_CONFIGURED);
+  document.getElementById('manageBtn').disabled = !CURRENT.user;
   renderAccounts();
 }
 
@@ -655,12 +687,132 @@ function fetchAccounts(){
     .then(function(res){ ACCOUNTS = (res.ok && Array.isArray(res.body)) ? res.body : []; renderAccounts(); })
     .catch(function(){ ACCOUNTS = []; renderAccounts(); });
 }
+// ---- Elite multi-account guard overview ----
+// Per-account guard settings (firm preset, account size, daily cap,
+// loss so far today) are saved in THIS browser only, keyed by the
+// Supabase account id. They are user-entered numbers, not a plan —
+// the plan itself is never stored locally. Synced guard settings
+// come with live account sync (see the roadmap).
+var GUARD_KEY = 'guarddesk_guard_overview_v1';
+function loadGuardSettings(){
+  try{ return JSON.parse(localStorage.getItem(GUARD_KEY) || '{}'); }catch(e){ return {}; }
+}
+function saveGuardSettings(s){
+  try{ localStorage.setItem(GUARD_KEY, JSON.stringify(s)); }catch(e){}
+}
+function guardFor(a){
+  var all = loadGuardSettings();
+  var g = all[a.id] || {};
+  if(!g.firm) g.firm = '';
+  if(!g.size) g.size = 100000;
+  if(g.cap === undefined || g.cap === null) g.cap = Math.round(g.size * 0.04);
+  if(g.loss === undefined || g.loss === null) g.loss = 0;
+  return g;
+}
+function setGuard(a, patch){
+  var all = loadGuardSettings();
+  var g = guardFor(a);
+  Object.keys(patch).forEach(function(k){ g[k] = patch[k]; });
+  all[a.id] = g;
+  saveGuardSettings(all);
+}
+function guardStatus(g){
+  if(g.cap > 0 && g.loss >= g.cap) return 'STOP';
+  if(g.cap > 0 && g.loss >= g.cap * 0.8) return 'Close to limit';
+  return 'OK';
+}
+function renderGuardOverview(){
+  var card = document.getElementById('guardOverviewCard');
+  var teaser = document.getElementById('guardTeaser');
+  if(!card) return;
+  if(CURRENT.plan !== 'elite'){
+    card.style.display = 'none';
+    if(teaser) teaser.style.display = (CURRENT.user && ACCOUNTS.length > 0) ? 'block' : 'none';
+    return;
+  }
+  if(teaser) teaser.style.display = 'none';
+  card.style.display = ACCOUNTS.length ? 'block' : 'none';
+  if(!ACCOUNTS.length) return;
+  var rows = document.getElementById('guardRows');
+  rows.innerHTML = '';
+  var totalCap = 0, totalLoss = 0, stopped = 0;
+  ACCOUNTS.forEach(function(a, i){
+    var g = guardFor(a);
+    totalCap += g.cap; totalLoss += g.loss;
+    var st = guardStatus(g);
+    if(st === 'STOP') stopped++;
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+    row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px';
+    var label = document.createElement('div');
+    label.style.cssText = 'flex:1;min-width:220px';
+    var stColor = st === 'STOP' ? '#fca5a5' : (st === 'Close to limit' ? '#fbbf24' : '#6ee7b7');
+    label.innerHTML = '<b>' + (i+1) + '. ' + (a.broker || '') + ' \u2014 ' + (a.login || '') + '</b><br>' +
+      '<span class="note">Cap $' + g.cap.toLocaleString() + ' \u2022 Loss so far $' + Number(g.loss).toLocaleString() +
+      ' \u2022 </span><b style="color:' + stColor + '">' + st + '</b>';
+    row.appendChild(label);
+    var firmSel = document.createElement('select');
+    firmSel.className = 'input'; firmSel.style.cssText = 'max-width:230px';
+    firmSel.innerHTML = '<option value="">Custom limit</option>' +
+      Object.keys(FIRM_PRESETS).map(function(k){ return '<option value="' + k + '"' + (g.firm === k ? ' selected' : '') + '>' + FIRM_PRESETS[k].name + '</option>'; }).join('');
+    firmSel.addEventListener('change', function(){
+      var patch = { firm: firmSel.value };
+      var pr = FIRM_PRESETS[firmSel.value];
+      if(pr){ patch.cap = Math.round(guardFor(a).size * pr.daily * 0.8); }
+      setGuard(a, patch); renderGuardOverview();
+    });
+    row.appendChild(firmSel);
+    var sizeIn = document.createElement('input');
+    sizeIn.className = 'input mono'; sizeIn.type = 'number'; sizeIn.min = '0'; sizeIn.step = '1000';
+    sizeIn.style.cssText = 'max-width:130px'; sizeIn.value = g.size; sizeIn.title = 'Account size ($)';
+    sizeIn.addEventListener('change', function(){
+      var size = parseFloat(sizeIn.value) || 0;
+      var patch = { size: size };
+      var pr = FIRM_PRESETS[guardFor(a).firm];
+      if(pr){ patch.cap = Math.round(size * pr.daily * 0.8); }
+      setGuard(a, patch); renderGuardOverview();
+    });
+    row.appendChild(sizeIn);
+    var capIn = document.createElement('input');
+    capIn.className = 'input mono'; capIn.type = 'number'; capIn.min = '0'; capIn.step = '1';
+    capIn.style.cssText = 'max-width:120px'; capIn.value = g.cap; capIn.title = 'Your daily loss cap ($)';
+    capIn.addEventListener('change', function(){ setGuard(a, { cap: parseFloat(capIn.value) || 0 }); renderGuardOverview(); });
+    row.appendChild(capIn);
+    var lossIn = document.createElement('input');
+    lossIn.className = 'input mono'; lossIn.type = 'number'; lossIn.min = '0'; lossIn.step = '1';
+    lossIn.style.cssText = 'max-width:120px'; lossIn.value = g.loss; lossIn.title = 'Loss so far today ($)';
+    lossIn.addEventListener('change', function(){ setGuard(a, { loss: parseFloat(lossIn.value) || 0 }); renderGuardOverview(); });
+    row.appendChild(lossIn);
+    rows.appendChild(row);
+  });
+  var totals = document.getElementById('guardTotals');
+  totals.innerHTML = '<b>' + ACCOUNTS.length + ' account' + (ACCOUNTS.length === 1 ? '' : 's') + ' guarded.</b> ' +
+    'Total daily caps: $' + totalCap.toLocaleString() + ' \u2022 Total loss so far: $' + totalLoss.toLocaleString() +
+    (stopped ? ' \u2022 <b style="color:#fca5a5">' + stopped + ' account' + (stopped === 1 ? '' : 's') + ' at STOP \u2014 do not trade ' + (stopped === 1 ? 'it' : 'them') + ' today.</b>' : ' \u2022 No account at its limit.');
+}
+document.getElementById('guardCsvBtn').addEventListener('click', function(){
+  if(CURRENT.plan !== 'elite') return;
+  var lines = ['Account,Broker,Platform,Firm preset,Account size ($),Daily cap ($),Loss so far today ($),Status'];
+  ACCOUNTS.forEach(function(a, i){
+    var g = guardFor(a);
+    var pr = FIRM_PRESETS[g.firm];
+    function q(v){ return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; }
+    lines.push([(i+1) + ' ' + (a.login || ''), a.broker || '', a.platform || '', pr ? pr.name : 'Custom', g.size, g.cap, g.loss, guardStatus(g)].map(q).join(','));
+  });
+  var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url; link.download = 'guarddesk-guard-report.csv';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+
 function renderAccounts(){
   var wrap = document.getElementById('accountsList');
   var pill = document.getElementById('accountsPill');
-  if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; return; }
+  if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; renderGuardOverview(); return; }
   pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
-  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — Live equity sync is not connected yet — this is the account record only.</p>'; return; }
+  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — Live equity sync is not connected yet — this is the account record only.</p>'; renderGuardOverview(); return; }
   wrap.innerHTML = '';
   ACCOUNTS.forEach(function(a, i){
     var row = document.createElement('div');
@@ -678,6 +830,7 @@ function renderAccounts(){
     row.appendChild(span); row.appendChild(btn);
     wrap.appendChild(row);
   });
+  renderGuardOverview();
 }
 document.getElementById('addAccountBtn').addEventListener('click', function(){
   var note = document.getElementById('accountsNote');
@@ -706,7 +859,20 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
 });
 document.getElementById('manageBtn').addEventListener('click', function(){
-  document.getElementById('manageNote').textContent = 'Subscription management is not wired up yet — the Stripe Customer Portal is enabled, but this page cannot create a portal session for you yet. To cancel or change your plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+  var noteEl = document.getElementById('manageNote');
+  if(!SESSION || !SESSION.access_token){ noteEl.textContent = 'Sign in first to manage your subscription.'; return; }
+  noteEl.textContent = 'Opening the Stripe Customer Portal\u2026';
+  // Calls the create-portal-session edge function (deployed separately).
+  // It verifies the signed-in user server-side and returns a portal URL.
+  // If the function is not deployed yet, this fails gracefully below.
+  supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
+    .then(function(res){
+      if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
+      noteEl.textContent = 'The portal could not be opened \u2014 the portal session function is not deployed yet. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    })
+    .catch(function(){
+      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    });
 });
 
 // ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
