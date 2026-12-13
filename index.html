@@ -288,7 +288,7 @@ footer p{margin-bottom:8px}
 
 <section id="propguard" class="wrap">
 <h2>Prop Guard — the daily-loss monitor</h2>
-<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Today Prop Guard monitors and warns; it does not close your trades or lock your terminal. That is on the roadmap, and the details matter, so they are written out below — not hidden.</p>
+<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Prop Guard monitors and warns; it never closes your trades or locks your terminal — your account stays fully under your control. Automatic trade logging from your connected MT4/MT5 account is on the roadmap, and the details are written out below — not hidden.</p>
 <div class="grid2">
 <div class="card">
 <h3>Daily loss check</h3>
@@ -326,7 +326,7 @@ footer p{margin-bottom:8px}
 <h3>Prop Guard roadmap — what it does today, and what is next</h3>
 <ul style="margin:10px 0 10px 20px;color:var(--muted)">
 <li><b>Live today:</b> daily-loss monitor and warning on this page; tilt checklist; Risk Lab sizing to your firm's rules; and for Elite, a multi-account guard overview — every linked account's daily cap and loss so far on one screen (in My accounts below).</li>
-<li><b>In development:</b> auto-close enforcement — an MT5 tool and a cTrader tool that close open trades and lock trading for the day when your cap is hit, acting at 80–90% of the firm's limit so slippage does not push you over it. No date is promised until it is tested on a live account.</li>
+<li><b>In development:</b> automatic trade logging — connect your MT4/MT5 account (read-only investor password) and every trade appears in GuardDesk automatically: floating or closed, profit/loss, pips and stats, with your daily cap tracked from live equity instead of typed-in numbers. GuardDesk never places or closes trades. No date is promised until it is tested on a live account.</li>
 <li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
 </ul>
 <p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
@@ -393,7 +393,7 @@ footer p{margin-bottom:8px}
 <tr><td>Free / one-time MT5 guards</td><td>$0–$49 once</td><td>MT5 only; the terminal must stay open</td><td>Single platform, no journal, no cloud view</td></tr>
 </table>
 </div>
-<p class="note" style="margin-top:14px">* TradinSolutions lists €35/€65/€99 on its pricing page but €69/€129/€199 in its own Oct 2026 guides, so treat its price as unconfirmed. The honest difference: journals tell you after you blew it; one-time guards enforce on one platform only; GuardDesk monitors live across seven platforms for $19 a month, with auto-close enforcement in development.</p>
+<p class="note" style="margin-top:14px">* TradinSolutions lists €35/€65/€99 on its pricing page but €69/€129/€199 in its own Oct 2026 guides, so treat its price as unconfirmed. The honest difference: journals tell you after you blew it; one-time guards enforce on one platform only; GuardDesk monitors across seven platforms for $19 a month, with automatic MT4/MT5 trade logging in development.</p>
 </section>
 
 <section id="pricing" class="wrap">
@@ -478,8 +478,8 @@ footer p{margin-bottom:8px}
 <details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and this site reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
 <details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
 <details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the read-only account connection is live.</p></details>
-<details><summary>Does Prop Guard close my trades automatically?</summary><p>Not today. Prop Guard monitors your daily loss and warns you to stop — it does not close trades or lock your terminal. Auto-close enforcement for MT5 and cTrader is in development, with no date promised until it is tested on a live account. See the Prop Guard roadmap above.</p></details>
-<details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited accounts instead of 5, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report, and priority for new platform support. Everything else — all 7 platforms, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running 3 or more accounts: at 5 accounts it costs $9.80 per account, at 10 it costs $4.90. Auto-close enforcement is in development for both Pro and Elite, not an Elite-only promise.</p></details>
+<details><summary>Does Prop Guard close my trades automatically?</summary><p>No — by design. Prop Guard monitors your daily loss and warns you to stop; it never places or closes trades and never locks your terminal. What is in development is automatic trade logging: connect MT4/MT5 read-only and your trades, profit/loss and pips appear in GuardDesk on their own. No date is promised until it is tested on a live account.</p></details>
+<details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited accounts instead of 5, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report, and priority for new platform support. Everything else — all 7 platforms, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running 3 or more accounts: at 5 accounts it costs $9.80 per account, at 10 it costs $4.90. Automatic trade logging is in development for both Pro and Elite, not an Elite-only promise.</p></details>
 <details><summary>Is there a free trial or an annual price?</summary><p>Annual prices are Pro $182 a year and Elite $470 a year (20% off monthly). Annual checkout is not live yet — monthly checkout via Stripe is live today. A 7-day free Pro trial with no card, and a 14-day money-back promise, are coming with the next release.</p></details>
 <details><summary>Which prop firms' rules does it use?</summary><p>The Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade.</p></details>
 </section>
