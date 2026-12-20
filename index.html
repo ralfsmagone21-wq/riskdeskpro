@@ -1,10 +1,5 @@
 <!DOCTYPE html>
-<!-- GUARDDESK — PREMIUM DESIGN DRAFT (not live). Based on secure v2.
-     Plan unlock comes ONLY from Supabase: the signed-in user's row in the
-     subscriptions table (tier + status = 'active'), checked over the API.
-     There is NO URL-parameter unlock and NO locally stored plan in this file.
-     Only the public Supabase URL and publishable key are in this file.
-     Never paste a service_role key here. -->
+<!-- GuardDesk. Plan unlock comes only from Supabase subscriptions (active status). Only public Supabase URL/publishable key in browser code. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -190,30 +185,35 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:820px){.hero{padding:64px 0 40px}section{padding:48px 0}.tabs{border-radius:20px}.navlinks{display:none}}
 </style>
+<style>
+.wordmark{white-space:nowrap}
+.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app-hero{padding:44px 0 8px}
+.app-hero h1{font-size:clamp(34px,5vw,52px)}
+@media(max-width:820px){.navlinks{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.navlinks a{white-space:nowrap}.header-actions .btn{padding:10px 16px}}
+</style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
-<div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg>Guard<span>Desk</span> <span class="plan-badge" id="planBadge">Free plan</span></div>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg><span class="wordmark">Guard<span>Desk</span></span></div>
 <nav class="navlinks">
-<a href="#platforms">Platforms</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#brokers">Brokers</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#access">My access</a><a href="#auth">Sign in</a>
+<a href="#what">Features</a><a href="#platforms">Platforms</a><a href="#brokers">Brokers</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
 </nav>
-<a class="btn btn-primary" href="#pricing" id="headerCta">Get GuardDesk</a>
+<div class="header-actions"><a class="btn btn-ghost" href="app.html#auth" id="signInCta">Sign in</a><a class="btn btn-primary" href="app.html" id="openAppCta">Open GuardDesk</a></div>
 </div>
 </header>
-
 <main>
 <section class="hero wrap">
 <div class="badge"><b>Don't blow the daily limit.</b> — the daily-loss guard for prop-firm traders · MT4/MT5 · cTrader · DXtrade · Match-Trader · TradingView · Futures · IBKR</div>
 <h1>Don't blow the <em>daily limit.</em></h1>
-<p class="lede">About 71% of failed first-phase prop challenges die on the daily drawdown — not on strategy (ChartWhisperer, Sep 2026). GuardDesk sizes every trade to your firm's rules and warns you before one bad day ends your challenge. Try the calculator free, no sign-up needed.</p>
+<p class="lede">About 71% of failed first-phase prop challenges die on the daily drawdown — not on strategy (ChartWhisperer, Sep 2026). GuardDesk sizes every trade to your firm's rules and warns you before one bad day ends your challenge. Try the calculator free in the app, no sign-up needed.</p>
 <div class="cta">
-<a class="btn btn-primary" href="#risklab">Try the free Risk Lab calculator</a>
+<a class="btn btn-primary" href="app.html#risklab">Try the free Risk Lab calculator</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
 </div>
 <div class="trust-strip"><span><b>Read-only</b> by design</span><span><b>Never</b> closes your trades</span><span>Payments via <b>Stripe</b></span><span>Free calculator — <b>no sign-up</b></span></div>
 <p class="note" style="margin-top:6px">Running 3 or more accounts? <b>Elite is $49/month flat</b> — $9.80 per account with 5 accounts, $4.90 with 10. One subscription, every account guarded.</p>
-<div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
 <div class="grid" style="max-width:780px;margin:28px auto 0;text-align:left">
 <div class="card feature"><h3>71%</h3><p>of failed first-phase challenges die on the daily drawdown.*</p></div>
 <div class="card feature"><h3>$19/mo</h3><p>Pro — one failed challenge fee is $100–$550. GuardDesk costs less than a fifth of one.</p></div>
@@ -222,225 +222,31 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <p class="note" style="margin-top:14px">* ChartWhisperer, Sep 2026. Firm rules change — always check your firm's current rules.</p>
 </section>
 
-
-<section id="auth" class="wrap">
-<h2>Sign in</h2>
-<p class="sub">Sign in to unlock the plan you paid for. Your plan is checked against your account on the server — signing in on a new device restores the same plan. Use the same email at checkout as you use here, so your payment can be matched to your account.</p>
-<div class="card">
-<div class="row">
-<div><label class="label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email"></div>
-<div><label class="label" for="authPassword">Password</label><input id="authPassword" class="input" type="password" placeholder="Your GuardDesk password" autocomplete="current-password"></div>
-</div>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn btn-primary" id="signInBtn" type="button">Sign in</button>
-<button class="btn" id="signUpBtn" type="button">Create account</button>
-<button class="btn btn-ghost" id="googleBtn" type="button">Continue with Google</button>
-</div>
-<p class="auth-status" id="authStatus">Not signed in. Free plan applies until you sign in with an active Pro or Elite subscription.</p>
-<p class="note" style="margin-top:8px">Google sign-in is available once it is enabled for this site. If the Google button shows an error, use email and password instead.</p>
-</div>
-</section>
-
 <section id="what" class="wrap">
 <h2>What GuardDesk does</h2>
 <p class="sub">Built for prop-firm traders and anyone who trades MetaTrader — risk is a number you decide in advance, not a surprise after the trade.</p>
 <div class="grid">
 <div class="card feature"><h3>Risk-first position sizing</h3><p>Enter your symbol, risk % and stop loss. GuardDesk works out the lot size so a stopped-out trade costs what you planned — no guessing, no oversizing.</p></div>
-<div class="card feature"><h3>Works across platforms</h3><p>MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures (Tradovate / NinjaTrader / Rithmic) and IBKR/Stocks — switch platform in the tabs below.</p></div>
+<div class="card feature"><h3>Works across platforms</h3><p>MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures (Tradovate / NinjaTrader / Rithmic) and IBKR/Stocks — switch platform in the app.</p></div>
 <div class="card feature"><h3>Read-only account access</h3><p>The original GuardDesk design connects with your investor password — read-only. It reads equity; it does not trade for you and does not need your master password.</p></div>
-<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. When today's loss reaches it, Prop Guard warns you to stop for the day — built for prop-firm rules, where one bad day can end a challenge. It monitors and warns; it does not close trades automatically (see the roadmap below).</p></div>
+<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. When today's loss reaches it, Prop Guard warns you to stop for the day — built for prop-firm rules, where one bad day can end a challenge. It monitors and warns; it does not close trades automatically (see the FAQ below).</p></div>
 <div class="card feature"><h3>Tilt protection</h3><p>After losses, revenge trading is the real risk. GuardDesk says “don’t trade when tilted” — and means it.</p></div>
 <div class="card feature"><h3>Read-only by design</h3><p>GuardDesk connects with your investor password — read-only. It can read your equity; it cannot place trades for you and never asks for your master password.</p></div>
 </div>
 </section>
 
 <section id="platforms" class="wrap">
-<h2>7 platform tabs — one GuardDesk</h2>
-<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. Live account sync per platform is on the roadmap; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
-<div class="tabs" role="tablist">
-<button class="tab active" data-tab="mt">MT4 / MT5</button>
-<button class="tab" data-tab="ctrader">cTrader</button>
-<button class="tab" data-tab="dxtrade">DXtrade</button>
-<button class="tab" data-tab="match">Match-Trader</button>
-<button class="tab" data-tab="tv">TradingView</button>
-<button class="tab" data-tab="futures">Futures</button>
-<button class="tab" data-tab="ibkr">IBKR / Stocks</button>
+<h2>7 platforms — one GuardDesk</h2>
+<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Live account sync per platform is on the roadmap; the Risk Lab calculator and the Prop Guard monitor work the same across platforms today. Customer live sync is in testing and not enabled for customer accounts yet.</p>
+<div class="grid">
+<div class="card feature"><h3>MT4 / MT5</h3><p>Read-only investor-password design. Risk Lab sizing with XAUUSD, equity base, risk % and stop loss.</p></div>
+<div class="card feature"><h3>cTrader</h3><p>Spotware Open API route, with the same Risk Lab and Prop Guard.</p></div>
+<div class="card feature"><h3>DXtrade</h3><p>For firms on DXtrade, with the daily-loss guard applying the same way.</p></div>
+<div class="card feature"><h3>Match-Trader</h3><p>Prop Guard monitor and tilt check apply on Match-Trader too.</p></div>
+<div class="card feature"><h3>TradingView</h3><p>Use Risk Lab alongside your charts. Webhook equity sync is planned, not live yet.</p></div>
+<div class="card feature"><h3>Futures &amp; IBKR</h3><p>Tradovate, NinjaTrader, Rithmic and IBKR/Stocks sizing and daily-loss guard. Gateway connections are planned, not live yet.</p></div>
 </div>
-<div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
-<div class="card">
-<div class="tabpanel active" id="tab-mt">
-<h3>MT4 / MT5</h3>
-<p>Your existing flow: broker search (for example TradeQuo), server (for example TradeQuo-Server), MT5/MT4 toggle, login plus investor password — read-only.</p>
-<ul><li>Investor password is enough — MetaApi only reads equity.</li><li>Same approach works for MT4 and MT5 accounts.</li><li>Risk Lab: XAUUSD, equity base, risk % and stop loss — same calculator, all platforms.</li></ul>
-</div>
-<div class="tabpanel" id="tab-ctrader">
-<h3>cTrader</h3>
-<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader are among the firms traders use with cTrader.</p>
-<ul><li>Connect via cTrader Open API.</li><li>Same Risk Lab and Prop Guard as MT4/MT5.</li></ul>
-</div>
-<div class="tabpanel" id="tab-dxtrade">
-<h3>DXtrade</h3>
-<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. The fields are email, password and platform URL (for example ftmo.dxtrade).</p>
-<ul><li>Built for the prop firms that moved off MT.</li><li>Daily-loss guard applies here too.</li></ul>
-</div>
-<div class="tabpanel" id="tab-match">
-<h3>Match-Trader / Match-Trade</h3>
-<p>Used by MyForexFunds and many prop firms. Login plus server URL.</p>
-<ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard monitor and tilt check apply on every platform.</li></ul>
-</div>
-<div class="tabpanel" id="tab-tv">
-<h3>TradingView</h3>
-<p>For TradingView brokers, plus webhook equity sync (planned).</p>
-<ul><li>Use the Risk Lab alongside your TradingView charts.</li><li>Equity sync via webhook — planned, not live yet.</li></ul>
-</div>
-<div class="tabpanel" id="tab-futures">
-<h3>Futures — Tradovate / NinjaTrader / Rithmic</h3>
-<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader.</p>
-<ul><li>Tradovate, NinjaTrader and Rithmic in one tab.</li><li>Same lot-size logic, adapted to futures symbols.</li></ul>
-</div>
-<div class="tabpanel" id="tab-ibkr">
-<h3>IBKR / Stocks</h3>
-<p>Interactive Brokers gateway — for stock traders who want the same risk sizing and daily-loss guard.</p>
-<ul><li>IBKR gateway connection — planned, not live yet.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
-</div>
-</div>
-</section>
-
-<section id="risklab" class="wrap">
-<h2>Risk Lab — lot-size calculator</h2>
-<p class="sub">Free, no sign-up. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots. Set your firm's rules as a preset in Prop Guard below.</p>
-<div class="card">
-<div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker or a live account. Your numbers stay in your browser.</div>
-<div class="row">
-<div>
-<label class="label" for="symbol">Symbol</label>
-<select id="symbol" class="input mono">
-<option value="XAUUSD" selected>XAUUSD — Gold</option>
-<option value="EURUSD">EURUSD</option>
-<option value="GBPUSD">GBPUSD</option>
-<option value="USDJPY">USDJPY</option>
-</select>
-<div class="note" id="specSource" style="margin-top:6px"></div>
-</div>
-<div>
-<label class="label" for="riskPct">Risk % per trade</label>
-<input id="riskPct" class="input mono" type="number" value="1" step="0.1" min="0" max="100">
-</div>
-</div>
-<div class="row" style="margin-top:16px">
-<div>
-<label class="label" for="slPips">Stop loss (pips)</label>
-<input id="slPips" class="input mono" type="number" value="80" step="1" min="1">
-</div>
-<div>
-<label class="label" for="baseInput">Balance / equity (demo — type your own)</label>
-<input id="baseInput" class="input mono" type="number" value="200" step="1" min="0">
-</div>
-</div>
-<div class="row" style="margin-top:16px">
-<div>
-<label class="label">Base to use</label>
-<div class="toggle" id="toggle">
-<button data-v="balance">Balance</button>
-<button data-v="equity" class="active">Equity</button>
-</div>
-</div>
-<div>
-<label class="label">Demo account state</label>
-<div class="card" style="padding:12px 14px"><span class="mono" id="liveBox">Balance: $200.00 • Equity: $200.00 (demo)</span></div>
-</div>
-</div>
-</div>
-<div class="card" style="border-color:#10b981;margin-top:16px">
-<div class="label" style="color:var(--emerald)">Calculated lot</div>
-<div class="result mono" id="lotResult">0.0025</div>
-<div class="note" id="lotSub">Display 4 decimals when &lt; 0.01 — never 0.00</div>
-<div id="warnBox" style="display:none" class="warn"></div>
-<div id="marginGuard" style="display:none" class="warn error">Account in margin call — cannot calculate (equity at or below zero).</div>
-<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px" class="mono">
-<div><div class="label">Risk amount</div><div id="riskAmt">$2.00</div></div>
-<div><div class="label">Pip value / lot</div><div id="pipVal">$10.00</div></div>
-<div><div class="label">Base used</div><div id="baseUsed">equity $200.00</div></div>
-</div>
-</div>
-</section>
-
-<section id="propguard" class="wrap">
-<h2>Prop Guard — the daily-loss monitor</h2>
-<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Prop Guard monitors and warns; it never closes your trades or locks your terminal — your account stays fully under your control. Automatic trade logging from your connected MT4/MT5 account is on the roadmap, and the details are written out below — not hidden.</p>
-<div class="grid2">
-<div class="card">
-<h3>Daily loss check</h3>
-<p class="note" style="margin:8px 0 12px">Pick your firm and account size and GuardDesk fills in the firm's daily and maximum loss, then sets your own cap at 80% of the firm's daily limit — so you stop before the firm stops you. Firm rules change: always check your firm's current rules. Presets checked 2026-12-08.</p>
-<div class="row" style="margin-top:12px">
-<div><label class="label" for="firmPreset">Prop firm preset</label><select id="firmPreset" class="input">
-<option value="">Custom — enter your own limit</option>
-<option value="ftmo" selected>FTMO — 2-Step Challenge (5% daily / 10% max)</option>
-<option value="fundednext">FundedNext — Stellar 2-Step (5% daily / 10% max)</option>
-<option value="the5ers-hs">The5ers — High Stakes (5% daily / 10% max*)</option>
-<option value="the5ers-growth">The5ers — Growth, 1-Step (3% daily / 6% max)</option>
-</select></div>
-<div><label class="label" for="guardAccountSize">Account size ($)</label><input id="guardAccountSize" class="input mono" type="number" value="100000" step="1000" min="0"></div>
-</div>
-<div id="firmLimits" class="note" style="margin-top:12px"></div>
-<div class="row" style="margin-top:12px">
-<div><label class="label" for="dailyLimit">Your daily loss limit ($)</label><input id="dailyLimit" class="input mono" type="number" value="4000" step="1" min="0"></div>
-<div><label class="label" for="todayLoss">Loss so far today ($)</label><input id="todayLoss" class="input mono" type="number" value="0" step="1" min="0"></div>
-</div>
-<div id="propResult" class="warn ok" style="margin-top:16px">Within your daily limit. Trade your plan — and stop if you hit it.</div>
-<p class="note" style="margin-top:10px">* The5ers High Stakes is 4% daily / 8% max on $50,000 and $100,000 accounts. The preset uses the 5% / 10% figures for smaller accounts — check your account size.</p>
-</div>
-<div class="card" id="tiltCard">
-<h3>Tilt check — answer honestly</h3>
-<div class="lock-note" id="tiltLockNote" style="margin:0 0 12px">The tilt check is part of full Prop Guard, included with <b>Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
-<p class="note" style="margin-bottom:12px">Tick any that are true right now. One tick is enough to pause.</p>
-<label class="check"><input type="checkbox" class="tilt"> I am trading to win back a loss.</label>
-<label class="check"><input type="checkbox" class="tilt"> I just broke my plan / moved a stop loss.</label>
-<label class="check"><input type="checkbox" class="tilt"> I feel angry, rushed or tired.</label>
-<label class="check"><input type="checkbox" class="tilt"> I have already hit my daily loss limit.</label>
-<div id="tiltResult" class="warn ok">No tilt signals ticked. If that changes, step away.</div>
-</div>
-</div>
-<div class="card" style="margin-top:16px">
-<h3>Prop Guard roadmap — what it does today, and what is next</h3>
-<ul style="margin:10px 0 10px 20px;color:var(--muted)">
-<li><b>Live today:</b> daily-loss monitor and warning on this page; tilt checklist; Risk Lab sizing to your firm's rules; and for Elite, a multi-account guard overview — every linked account's daily cap and loss so far on one screen (in My accounts below).</li>
-<li><b>In development:</b> automatic trade logging — connect your MT4/MT5 account (read-only investor password) and every trade appears in GuardDesk automatically: floating or closed, profit/loss, pips and stats, with your daily cap tracked from live equity instead of typed-in numbers. GuardDesk never places or closes trades. No date is promised until it is tested on a live account.</li>
-<li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
-</ul>
-<p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
-</div>
-</section>
-
-
-<section id="accounts" class="wrap">
-<h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
-<p class="sub">Trading accounts linked to your GuardDesk account. Live sync is in testing on the owner’s account and is not enabled for customer accounts yet — accounts you add here are records only until sync is enabled for your account, with no live balance or equity shown here. They are stored on your account, not in this browser.</p>
-<div class="card">
-<div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
-<div class="row" style="margin-top:14px">
-<div><label class="label" for="acctBroker">Broker</label><input id="acctBroker" class="input" type="text" placeholder="e.g. TradeQuo"></div>
-<div><label class="label" for="acctPlatform">Platform</label><input id="acctPlatform" class="input" type="text" placeholder="e.g. MT5"></div>
-</div>
-<div class="row" style="margin-top:14px">
-<div><label class="label" for="acctLogin">Account login / nickname</label><input id="acctLogin" class="input" type="text" placeholder="e.g. Main XAUUSD"></div>
-<div><label class="label" for="acctServer">Server (optional)</label><input id="acctServer" class="input" type="text" placeholder="e.g. TradeQuo-Server"></div>
-</div>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
-</div>
-<p class="note" id="accountsNote" style="margin-top:12px">Free includes 1 account, Pro includes up to 5 accounts, and Elite includes unlimited accounts.</p>
-</div>
-<div class="card" id="guardOverviewCard" style="margin-top:16px;display:none">
-<h3>Multi-account guard overview <span class="pill" style="border-color:var(--purple);color:#c4b5fd">Elite</span></h3>
-<p class="note" style="margin:8px 0 12px">One screen for every account you guard. Pick each account's firm and size and GuardDesk sets its daily cap at 80% of the firm's daily limit; type in today's loss and it tells you which accounts must stop. Settings are saved in this browser only — synced guard settings come with live account sync.</p>
-<div id="guardTotals" class="note" style="margin-bottom:12px"></div>
-<div id="guardRows"></div>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn" id="guardCsvBtn" type="button">Download guard report (CSV)</button>
-</div>
-</div>
-<p class="note" id="guardTeaser" style="margin-top:12px;display:none">Elite adds a multi-account guard overview — every account's daily cap and loss so far on one screen, plus a downloadable guard report. <a href="#pricing">See Elite — $49/month</a></p>
+<div class="cta" style="justify-content:flex-start;margin-top:24px"><a class="btn btn-primary" href="app.html#platforms">Open the platform tabs in GuardDesk</a></div>
 </section>
 
 <section id="brokers" class="wrap">
@@ -480,13 +286,13 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. A 7-day free Pro trial (no card) and a 14-day money-back promise are coming with the next release — today's checkout is monthly via Stripe.</p>
 <div class="grid">
 <div class="price">
-<h3>GuardDesk Free <span class="your-plan" id="yourFree">Your plan</span></h3>
+<h3>GuardDesk Free</h3>
 <div class="amount">$0<small> / forever</small></div>
 <ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li><li>1 account</li></ul>
-<a class="btn btn-ghost" href="#risklab">Start free — try the Risk Lab</a>
+<a class="btn btn-ghost" href="app.html#risklab">Start free — try the Risk Lab</a>
 </div>
 <div class="price featured">
-<h3>GuardDesk Pro — $19 <span class="your-plan" id="yourPro">Your plan</span></h3>
+<h3>GuardDesk Pro — $19</h3>
 <div class="amount">$19<small> / month</small></div>
 <div class="note">or $182/year — $15.17/month, billed annually. Annual checkout is coming soon.</div>
 <div class="note">Best for most traders — 1 to 5 accounts.</div>
@@ -494,7 +300,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
-<h3>GuardDesk Elite — $49 <span class="your-plan elite" id="yourElite">Your plan</span></h3>
+<h3>GuardDesk Elite — $49</h3>
 <div class="amount">$49<small> / month</small></div>
 <div class="note">or $470/year — $39.17/month, billed annually. Annual checkout is coming soon.</div>
 <div class="note">Best for multi-account prop traders — 3+ accounts. At 5 accounts that is $9.80 per account; at 10, $4.90.</div>
@@ -519,54 +325,17 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 </table>
 <p class="note" style="margin-top:12px">Elite pays for itself against the per-seat rivals once you run 3 accounts: SizeOps charges $24 for the first seat plus $12 per extra seat (3 accounts = $48, 5 = $72, 10 = not possible, 5 max), TraderSync Premium is $49.95 for a journal with no live guard, and TradeZella Pro is $59. Elite is $49 flat, unlimited accounts, with a daily-loss guard on all 7 platforms. Prices checked 2026-12-08.</p>
 </div>
-<p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab above. Annual prices ($182 Pro, $470 Elite) are 20% off the monthly rate; annual checkout is not live yet, so nothing will charge you annually today.</p>
-</section>
-
-
-<section id="access" class="wrap">
-<h2>My access</h2>
-<p class="sub">Your signed-in account and your plan, as checked on the server. Your plan follows your account to any device — it is not stored in this browser.</p>
-<div class="card">
-<p><b>Signed in as: <span id="accessEmail">Not signed in</span></b></p>
-<p style="margin-top:6px"><b>Current plan: <span id="accessPlan">Free</span></b> <span class="note" id="accessPlanNote">— checked from your Supabase subscription, not from a link.</span></p>
-<p class="note" id="accessSubNote" style="margin-top:6px"></p>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn" id="manageBtn" type="button" disabled title="Sign in to manage your subscription">Manage / cancel subscription</button>
-<button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
-</div>
-<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel opens the Stripe Customer Portal. Sign in first. If the portal does not open, the portal session function has not been deployed yet — until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
-</div>
-<div class="card" id="liveSyncCard" style="margin-top:16px">
-<h3>Live account sync — testing <span class="pill">Testing</span></h3>
-<p class="note" style="margin:8px 0 12px">Read-only live sync is being tested on the owner’s account. It is not a public live feature yet: customer account records above stay records only until sync is enabled for your account. GuardDesk never places or closes trades.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn btn-primary" id="liveSyncBtn" type="button">Load live account</button>
-</div>
-<p class="note" id="liveSyncNote" style="margin-top:12px">Sign in first to load the live account test.</p>
-<p class="note" id="liveSyncMeta" style="margin-top:6px"></p>
-<div id="liveSyncStats" style="display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
-<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Balance</div><div class="mono" id="liveBalance" style="font-size:22px;font-weight:800">—</div></div>
-<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Equity</div><div class="mono" id="liveEquity" style="font-size:22px;font-weight:800">—</div></div>
-<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Free margin</div><div class="mono" id="liveFreeMargin" style="font-size:22px;font-weight:800">—</div></div>
-<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Open positions</div><div class="mono" id="liveOpenCount" style="font-size:22px;font-weight:800">—</div></div>
-</div>
-<div id="liveSyncDetails" style="display:none;margin-top:18px">
-<h3 style="font-size:16px">Open positions</h3>
-<div id="livePositionsList"><p class="note">No open positions loaded.</p></div>
-<h3 style="font-size:16px;margin-top:18px">Recent closed trades</h3>
-<div id="liveClosedList"><p class="note">No closed trades loaded.</p></div>
-</div>
-</div>
+<p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab in the app. Annual prices ($182 Pro, $470 Elite) are 20% off the monthly rate; annual checkout is not live yet, so nothing will charge you annually today.</p>
 </section>
 
 <section id="how" class="wrap">
 <h2>How it works</h2>
 <div class="grid">
-<div class="card feature"><h3>1. Pick your platform</h3><p>Choose MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures or IBKR in the tabs above.</p></div>
+<div class="card feature"><h3>1. Pick your platform</h3><p>Open GuardDesk and choose MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures or IBKR.</p></div>
 <div class="card feature"><h3>2. Size the trade</h3><p>Use the Risk Lab: symbol, risk %, stop loss. It gives you the lot size for that risk.</p></div>
 <div class="card feature"><h3>3. Set your guard</h3><p>Set a daily loss limit in Prop Guard before you trade, and check yourself for tilt.</p></div>
 </div>
-<p class="note" style="margin-top:16px">Honest note: live account sync (read-only, investor password) is on the roadmap and not yet connected. The calculator and Prop Guard on this page run in your browser with numbers you type in — do not treat the demo balance as a live account.</p>
+<p class="note" style="margin-top:16px">Honest note: customer live account sync (read-only, investor password) is in testing and not enabled for customer accounts yet. The calculator and Prop Guard in the app run in your browser with numbers you type in — do not treat the demo balance as a live account.</p>
 </section>
 
 <section id="faq" class="wrap faq">
@@ -575,16 +344,15 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <details><summary>Does it need my master password?</summary><p>No — the GuardDesk design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
 <details><summary>Which brokers does it support?</summary><p>GuardDesk covers MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR. The brokers and firms traders use with it are listed in the Brokers section above.</p></details>
 <details><summary>How do I pay?</summary><p>Pro ($19/month) and Elite ($49/month) are paid through Stripe, using the checkout links in Pricing. The free plan costs nothing.</p></details>
-<details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and this site reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
-<details><summary>How do I sign in?</summary><p>Use the Sign in section near the top of the page with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
-<details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Live sync is a next step, once the read-only account connection is live.</p></details>
+<details><summary>How does my plan unlock after I pay?</summary><p>Sign in with the same account you use on this site. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and the app reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
+<details><summary>How do I sign in?</summary><p>Open GuardDesk and use the Sign in section at the top of the app with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
+<details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Customer live sync is in testing and not enabled for customer accounts yet.</p></details>
 <details><summary>Does Prop Guard close my trades automatically?</summary><p>No — by design. Prop Guard monitors your daily loss and warns you to stop; it never places or closes trades and never locks your terminal. What is in development is automatic trade logging: connect MT4/MT5 read-only and your trades, profit/loss and pips appear in GuardDesk on their own. No date is promised until it is tested on a live account.</p></details>
 <details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited accounts instead of 5, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report, and priority for new platform support. Everything else — all 7 platforms, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running 3 or more accounts: at 5 accounts it costs $9.80 per account, at 10 it costs $4.90. Automatic trade logging is in development for both Pro and Elite, not an Elite-only promise.</p></details>
 <details><summary>Is there a free trial or an annual price?</summary><p>Annual prices are Pro $182 a year and Elite $470 a year (20% off monthly). Annual checkout is not live yet — monthly checkout via Stripe is live today. A 7-day free Pro trial with no card, and a 14-day money-back promise, are coming with the next release.</p></details>
 <details><summary>Which prop firms' rules does it use?</summary><p>The Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade.</p></details>
 </section>
 </main>
-
 <footer>
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
@@ -592,645 +360,21 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe.</p>
 </div>
 </footer>
-
 <script>
-// ============================================================
-// GuardDesk — SECURE v2, LIVE
-// Plan unlock comes ONLY from Supabase, over the API:
-//   signed-in user -> subscriptions table -> tier + status.
-// A plan is applied ONLY when status === 'active'.
-// There is NO unlock from a URL, and NO plan stored in this
-// browser. The only thing stored locally is the Supabase auth
-// SESSION (access/refresh token) in sessionStorage, which is
-// standard Supabase Auth behaviour and is cleared on sign-out.
-// ============================================================
-
-// ---- 1. YOUR SUPABASE SETTINGS — PASTE YOUR OWN VALUES ----
-// Supabase dashboard > Project Settings > API.
-//   SUPABASE_URL: e.g. https://YOUR_PROJECT_REF.supabase.co
-//   SUPABASE_ANON_KEY: the "anon public" key ONLY.
-// NEVER paste a service_role key, a Stripe secret, a webhook
-// secret, a MetaApi token or any password into this file.
-var SUPABASE_URL = 'https://zvtjrjnadvajmambsgre.supabase.co';
-var SUPABASE_ANON_KEY = 'sb_publishable_6iE3HQL_L5BgAnV9tXVSKg_aC1j1eIG';
-var SUPABASE_CONFIGURED = SUPABASE_URL.indexOf('YOUR_') !== 0
-  && SUPABASE_ANON_KEY.indexOf('YOUR_') !== 0
-  && SUPABASE_URL.indexOf('supabase.co') !== -1;
-
-// ---- 2. Auth session (sessionStorage only, plan is NOT stored) ----
-var SESSION_KEY = 'riskdesk_supabase_session';
-function loadSession(){
-  try{ return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
-}
-function saveSession(s){
-  try{ if(s){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } else { sessionStorage.removeItem(SESSION_KEY); } }catch(e){}
-}
-var SESSION = loadSession(); // {access_token, refresh_token, user:{id, email}}
-var CURRENT = { plan:'free', user:null, subscription:null };
-
-function supaHeaders(token){
-  var h = { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
-  if(token){ h['Authorization'] = 'Bearer ' + token; }
-  return h;
-}
-function supa(path, options){
-  options = options || {};
-  options.headers = supaHeaders(options.token || (SESSION && SESSION.access_token));
-  return fetch(SUPABASE_URL + path, options).then(function(r){
-    return r.text().then(function(txt){ var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){} return { ok:r.ok, status:r.status, body:j }; });
-  });
-}
-function authErrorText(res){
-  if(res && res.body && res.body.error_description) return res.body.error_description;
-  if(res && res.body && res.body.msg) return res.body.msg;
-  if(res && res.body && res.body.message) return res.body.message;
-  return 'Request failed (HTTP ' + (res ? res.status : '?') + ').';
-}
-
-// ---- 3. Sign in / sign up / Google / sign out ----
-function setAuthStatus(text, kind){
-  var el = document.getElementById('authStatus');
-  el.textContent = text;
-  el.className = 'auth-status' + (kind ? ' ' + kind : '');
-}
-document.getElementById('signInBtn').addEventListener('click', function(){
-  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
-  var email = document.getElementById('authEmail').value.trim();
-  var password = document.getElementById('authPassword').value;
-  if(!email || !password){ setAuthStatus('Enter your email and password.', 'error'); return; }
-  setAuthStatus('Signing in…');
-  supa('/auth/v1/token?grant_type=password', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
-    .then(function(res){
-      if(!res.ok){ setAuthStatus('Sign-in failed: ' + authErrorText(res), 'error'); return; }
-      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
-      saveSession(SESSION);
-      setAuthStatus('Signed in as ' + (SESSION.user && SESSION.user.email ? SESSION.user.email : email) + '. Checking your subscription…', 'ok');
-      refreshPlan();
-    })
-    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
-});
-document.getElementById('signUpBtn').addEventListener('click', function(){
-  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
-  var email = document.getElementById('authEmail').value.trim();
-  var password = document.getElementById('authPassword').value;
-  if(!email || !password){ setAuthStatus('Enter an email and a password to create an account.', 'error'); return; }
-  if(password.length < 6){ setAuthStatus('Choose a password of at least 6 characters.', 'error'); return; }
-  setAuthStatus('Creating your account…');
-  supa('/auth/v1/signup', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
-    .then(function(res){
-      if(!res.ok){ setAuthStatus('Sign-up failed: ' + authErrorText(res), 'error'); return; }
-      if(res.body.access_token){
-        SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
-        saveSession(SESSION);
-        setAuthStatus('Account created and signed in as ' + email + '. Checking your subscription…', 'ok');
-        refreshPlan();
-      } else {
-        setAuthStatus('Account created. Check your email to confirm it, then sign in.', 'ok');
-      }
-    })
-    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
-});
-document.getElementById('googleBtn').addEventListener('click', function(){
-  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
-  // Supabase Google OAuth. This only works after the Google provider is
-  // enabled in Supabase (Authentication > Providers > Google) with a
-  // redirect URL back to this site. If it is not enabled, Supabase
-  // returns an error page — that is the setup step, not a page bug.
-  var redirect = window.location.origin + window.location.pathname;
-  window.location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
-});
-document.getElementById('signOutBtn').addEventListener('click', function(){
-  if(SESSION && SESSION.access_token && SUPABASE_CONFIGURED){
-    supa('/auth/v1/logout', { method:'POST', body:JSON.stringify({}) }).catch(function(){});
-  }
-  SESSION = null; saveSession(null);
-  CURRENT = { plan:'free', user:null, subscription:null };
-  setAuthStatus('Signed out. Free plan applies.', '');
-  applyPlan();
-});
-
-// ---- 4. Plan: ONLY from the subscriptions table, ONLY if active ----
-function normaliseTier(t){
-  t = String(t || '').toLowerCase().trim();
-  return (t === 'pro' || t === 'elite') ? t : 'free';
-}
-function fetchPlan(){
-  if(!SESSION || !SESSION.user || !SESSION.user.id) return Promise.resolve('free');
-  var uid = encodeURIComponent(SESSION.user.id);
-  return supa('/rest/v1/subscriptions?user_id=eq.' + uid + '&select=tier,status,stripe_customer_id&order=created_at.desc&limit=1', { method:'GET' })
-    .then(function(res){
-      if(!res.ok) return 'free';
-      var row = res.body && res.body[0];
-      if(!row) return 'free';
-      if(String(row.status || '').toLowerCase() !== 'active') return 'free';
-      CURRENT.subscription = row;
-      return normaliseTier(row.tier);
-    })
-    .catch(function(){ return 'free'; });
-}
-function refreshPlan(){
-  if(!SESSION || !SESSION.user){
-    CURRENT = { plan:'free', user:null, subscription:null };
-    applyPlan();
-    return;
-  }
-  CURRENT.user = SESSION.user;
-  fetchPlan().then(function(plan){
-    CURRENT.plan = plan;
-    setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + plan.charAt(0).toUpperCase() + plan.slice(1) + ' (checked from your subscription).', 'ok');
-    applyPlan();
-    fetchAccounts();
-  });
-}
-
-// ---- 5. Gating: Free = Risk Lab + MT4/MT5 only ----
-var PLAN_LABEL = { free:'Free', pro:'Pro', elite:'Elite' };
-function applyPlan(){
-  var badge = document.getElementById('planBadge');
-  badge.textContent = CURRENT.plan === 'free' ? 'Free plan' : PLAN_LABEL[CURRENT.plan] + ' unlocked';
-  badge.className = 'plan-badge' + (CURRENT.plan === 'free' ? '' : ' ' + CURRENT.plan);
-  var cta = document.getElementById('headerCta');
-  if(CURRENT.plan === 'free'){ cta.textContent = 'Get GuardDesk'; cta.href = '#pricing'; }
-  else { cta.textContent = 'Your plan: ' + PLAN_LABEL[CURRENT.plan]; cta.href = '#access'; }
-  document.querySelectorAll('.tab').forEach(function(b){
-    b.classList.toggle('locked', CURRENT.plan === 'free' && b.dataset.tab !== 'mt');
-  });
-  document.getElementById('lockNote').classList.remove('show');
-  var tiltLocked = CURRENT.plan === 'free';
-  document.getElementById('tiltLockNote').classList.toggle('show', tiltLocked);
-  document.querySelectorAll('#tiltCard .tilt').forEach(function(c){ c.disabled = tiltLocked; });
-  if(tiltLocked){
-    document.getElementById('tiltResult').textContent = 'Tilt check is a Pro feature — upgrade to use it.';
-    document.getElementById('tiltResult').className = 'warn';
-  } else { tiltCheck(); }
-  ['free','pro','elite'].forEach(function(p){
-    var el = document.getElementById('your' + p.charAt(0).toUpperCase() + p.slice(1));
-    if(el) el.classList.toggle('show', CURRENT.plan === p);
-  });
-  document.getElementById('accessEmail').textContent = CURRENT.user && CURRENT.user.email ? CURRENT.user.email : 'Not signed in';
-  document.getElementById('accessPlan').textContent = PLAN_LABEL[CURRENT.plan] + (CURRENT.plan === 'free' ? ' (free)' : '');
-  var sub = CURRENT.subscription;
-  document.getElementById('accessSubNote').textContent = sub
-    ? ('Subscription status: ' + sub.status + (sub.stripe_customer_id ? ' — Stripe customer on file.' : ''))
-    : (CURRENT.user ? 'No active subscription found for this account — Free applies.' : 'Sign in to check your subscription.');
-  document.getElementById('setupBanner').classList.toggle('show', !SUPABASE_CONFIGURED);
-  document.getElementById('manageBtn').disabled = !CURRENT.user;
-  renderLiveSyncAuthState();
-  renderAccounts();
-}
-
-// ---- 6. Accounts: from mt_accounts in Supabase, never invented ----
-var ACCOUNTS = [];
-function fetchAccounts(){
-  if(!SESSION || !SESSION.user){ ACCOUNTS = []; renderAccounts(); return; }
-  var uid = encodeURIComponent(SESSION.user.id);
-  supa('/rest/v1/mt_accounts?user_id=eq.' + uid + '&select=id,broker,platform,login,server,created_at&order=created_at.asc', { method:'GET' })
-    .then(function(res){ ACCOUNTS = (res.ok && Array.isArray(res.body)) ? res.body : []; renderAccounts(); })
-    .catch(function(){ ACCOUNTS = []; renderAccounts(); });
-}
-// ---- Elite multi-account guard overview ----
-// Per-account guard settings (firm preset, account size, daily cap,
-// loss so far today) are saved in THIS browser only, keyed by the
-// Supabase account id. They are user-entered numbers, not a plan —
-// the plan itself is never stored locally. Synced guard settings
-// come with live account sync (see the roadmap).
-var GUARD_KEY = 'guarddesk_guard_overview_v1';
-function loadGuardSettings(){
-  try{ return JSON.parse(localStorage.getItem(GUARD_KEY) || '{}'); }catch(e){ return {}; }
-}
-function saveGuardSettings(s){
-  try{ localStorage.setItem(GUARD_KEY, JSON.stringify(s)); }catch(e){}
-}
-function guardFor(a){
-  var all = loadGuardSettings();
-  var g = all[a.id] || {};
-  if(!g.firm) g.firm = '';
-  if(!g.size) g.size = 100000;
-  if(g.cap === undefined || g.cap === null) g.cap = Math.round(g.size * 0.04);
-  if(g.loss === undefined || g.loss === null) g.loss = 0;
-  return g;
-}
-function setGuard(a, patch){
-  var all = loadGuardSettings();
-  var g = guardFor(a);
-  Object.keys(patch).forEach(function(k){ g[k] = patch[k]; });
-  all[a.id] = g;
-  saveGuardSettings(all);
-}
-function guardStatus(g){
-  if(g.cap > 0 && g.loss >= g.cap) return 'STOP';
-  if(g.cap > 0 && g.loss >= g.cap * 0.8) return 'Close to limit';
-  return 'OK';
-}
-function renderGuardOverview(){
-  var card = document.getElementById('guardOverviewCard');
-  var teaser = document.getElementById('guardTeaser');
-  if(!card) return;
-  if(CURRENT.plan !== 'elite'){
-    card.style.display = 'none';
-    if(teaser) teaser.style.display = (CURRENT.user && ACCOUNTS.length > 0) ? 'block' : 'none';
-    return;
-  }
-  if(teaser) teaser.style.display = 'none';
-  card.style.display = ACCOUNTS.length ? 'block' : 'none';
-  if(!ACCOUNTS.length) return;
-  var rows = document.getElementById('guardRows');
-  rows.innerHTML = '';
-  var totalCap = 0, totalLoss = 0, stopped = 0;
-  ACCOUNTS.forEach(function(a, i){
-    var g = guardFor(a);
-    totalCap += g.cap; totalLoss += g.loss;
-    var st = guardStatus(g);
-    if(st === 'STOP') stopped++;
-    var row = document.createElement('div');
-    row.className = 'acct-row';
-    row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px';
-    var label = document.createElement('div');
-    label.style.cssText = 'flex:1;min-width:220px';
-    var stColor = st === 'STOP' ? '#fca5a5' : (st === 'Close to limit' ? '#fbbf24' : '#6ee7b7');
-    label.innerHTML = '<b>' + (i+1) + '. ' + (a.broker || '') + ' \u2014 ' + (a.login || '') + '</b><br>' +
-      '<span class="note">Cap $' + g.cap.toLocaleString() + ' \u2022 Loss so far $' + Number(g.loss).toLocaleString() +
-      ' \u2022 </span><b style="color:' + stColor + '">' + st + '</b>';
-    row.appendChild(label);
-    var firmSel = document.createElement('select');
-    firmSel.className = 'input'; firmSel.style.cssText = 'max-width:230px';
-    firmSel.innerHTML = '<option value="">Custom limit</option>' +
-      Object.keys(FIRM_PRESETS).map(function(k){ return '<option value="' + k + '"' + (g.firm === k ? ' selected' : '') + '>' + FIRM_PRESETS[k].name + '</option>'; }).join('');
-    firmSel.addEventListener('change', function(){
-      var patch = { firm: firmSel.value };
-      var pr = FIRM_PRESETS[firmSel.value];
-      if(pr){ patch.cap = Math.round(guardFor(a).size * pr.daily * 0.8); }
-      setGuard(a, patch); renderGuardOverview();
-    });
-    row.appendChild(firmSel);
-    var sizeIn = document.createElement('input');
-    sizeIn.className = 'input mono'; sizeIn.type = 'number'; sizeIn.min = '0'; sizeIn.step = '1000';
-    sizeIn.style.cssText = 'max-width:130px'; sizeIn.value = g.size; sizeIn.title = 'Account size ($)';
-    sizeIn.addEventListener('change', function(){
-      var size = parseFloat(sizeIn.value) || 0;
-      var patch = { size: size };
-      var pr = FIRM_PRESETS[guardFor(a).firm];
-      if(pr){ patch.cap = Math.round(size * pr.daily * 0.8); }
-      setGuard(a, patch); renderGuardOverview();
-    });
-    row.appendChild(sizeIn);
-    var capIn = document.createElement('input');
-    capIn.className = 'input mono'; capIn.type = 'number'; capIn.min = '0'; capIn.step = '1';
-    capIn.style.cssText = 'max-width:120px'; capIn.value = g.cap; capIn.title = 'Your daily loss cap ($)';
-    capIn.addEventListener('change', function(){ setGuard(a, { cap: parseFloat(capIn.value) || 0 }); renderGuardOverview(); });
-    row.appendChild(capIn);
-    var lossIn = document.createElement('input');
-    lossIn.className = 'input mono'; lossIn.type = 'number'; lossIn.min = '0'; lossIn.step = '1';
-    lossIn.style.cssText = 'max-width:120px'; lossIn.value = g.loss; lossIn.title = 'Loss so far today ($)';
-    lossIn.addEventListener('change', function(){ setGuard(a, { loss: parseFloat(lossIn.value) || 0 }); renderGuardOverview(); });
-    row.appendChild(lossIn);
-    rows.appendChild(row);
-  });
-  var totals = document.getElementById('guardTotals');
-  totals.innerHTML = '<b>' + ACCOUNTS.length + ' account' + (ACCOUNTS.length === 1 ? '' : 's') + ' guarded.</b> ' +
-    'Total daily caps: $' + totalCap.toLocaleString() + ' \u2022 Total loss so far: $' + totalLoss.toLocaleString() +
-    (stopped ? ' \u2022 <b style="color:#fca5a5">' + stopped + ' account' + (stopped === 1 ? '' : 's') + ' at STOP \u2014 do not trade ' + (stopped === 1 ? 'it' : 'them') + ' today.</b>' : ' \u2022 No account at its limit.');
-}
-document.getElementById('guardCsvBtn').addEventListener('click', function(){
-  if(CURRENT.plan !== 'elite') return;
-  var lines = ['Account,Broker,Platform,Firm preset,Account size ($),Daily cap ($),Loss so far today ($),Status'];
-  ACCOUNTS.forEach(function(a, i){
-    var g = guardFor(a);
-    var pr = FIRM_PRESETS[g.firm];
-    function q(v){ return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; }
-    lines.push([(i+1) + ' ' + (a.login || ''), a.broker || '', a.platform || '', pr ? pr.name : 'Custom', g.size, g.cap, g.loss, guardStatus(g)].map(q).join(','));
-  });
-  var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-  var url = URL.createObjectURL(blob);
-  var link = document.createElement('a');
-  link.href = url; link.download = 'guarddesk-guard-report.csv';
-  document.body.appendChild(link); link.click(); link.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-});
-
-function renderAccounts(){
-  var wrap = document.getElementById('accountsList');
-  var pill = document.getElementById('accountsPill');
-  if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; renderGuardOverview(); return; }
-  pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
-  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — live sync is in testing and not enabled for customer accounts yet, so this is the account record only.</p>'; renderGuardOverview(); return; }
-  wrap.innerHTML = '';
-  ACCOUNTS.forEach(function(a, i){
-    var row = document.createElement('div');
-    row.className = 'acct-row';
-    var span = document.createElement('span');
-    span.className = 'mono';
-    span.textContent = (i+1) + '. ' + (a.broker || '') + ' — ' + (a.platform || '') + ' — ' + (a.login || '');
-    var btn = document.createElement('button');
-    btn.className = 'btn btn-ghost'; btn.type = 'button'; btn.textContent = 'Remove';
-    btn.addEventListener('click', function(){
-      if(!a.id) return;
-      supa('/rest/v1/mt_accounts?id=eq.' + encodeURIComponent(a.id), { method:'DELETE' })
-        .then(function(){ fetchAccounts(); });
-    });
-    row.appendChild(span); row.appendChild(btn);
-    wrap.appendChild(row);
-  });
-  renderGuardOverview();
-}
-document.getElementById('addAccountBtn').addEventListener('click', function(){
-  var note = document.getElementById('accountsNote');
-  if(!CURRENT.user){ note.textContent = 'Sign in first to add an account.'; return; }
-  if(!SUPABASE_CONFIGURED){ note.textContent = 'Sign-in is not set up yet.'; return; }
-  var broker = document.getElementById('acctBroker').value.trim();
-  var platform = document.getElementById('acctPlatform').value.trim();
-  var login = document.getElementById('acctLogin').value.trim();
-  var server = document.getElementById('acctServer').value.trim();
-  if(!broker || !login){ note.textContent = 'Enter both a broker and an account login / nickname.'; return; }
-  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Upgrade to Pro to add more.'; return; }
-  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Upgrade to Elite for unlimited accounts.'; return; }
-  // Pro cap above is browser-only (owner-confirmed limit: 5, 2026-12-08).
-  // Enforce it server-side too before launch — a signed-in user could
-  // otherwise add accounts straight to the mt_accounts table.
-  supa('/rest/v1/mt_accounts', { method:'POST', body:JSON.stringify({ user_id:CURRENT.user.id, broker:broker, platform:platform || null, login:login, server:server || null }) })
-    .then(function(res){
-      if(!res.ok){ note.textContent = 'Could not save the account: ' + authErrorText(res); return; }
-      document.getElementById('acctBroker').value = '';
-      document.getElementById('acctPlatform').value = '';
-      document.getElementById('acctLogin').value = '';
-      document.getElementById('acctServer').value = '';
-      note.textContent = 'Account saved. Live sync is in testing and not enabled for customer accounts yet — this is the account record only.';
-      fetchAccounts();
-    })
-    .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
-});
-document.getElementById('manageBtn').addEventListener('click', function(){
-  var noteEl = document.getElementById('manageNote');
-  if(!SESSION || !SESSION.access_token){ noteEl.textContent = 'Sign in first to manage your subscription.'; return; }
-  noteEl.textContent = 'Opening the Stripe Customer Portal\u2026';
-  // Calls the create-portal-session edge function (deployed separately).
-  // It verifies the signed-in user server-side and returns a portal URL.
-  // If the function is not deployed yet, this fails gracefully below.
-  supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
-    .then(function(res){
-      if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
-      noteEl.textContent = 'The portal could not be opened \u2014 the portal session function is not deployed yet. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
-    })
-    .catch(function(){
-      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
-    });
-});
-
-
-// ---- Live account sync proof (testing, allowlisted server-side) ----
-// The browser only calls the Supabase edge function with the signed-in
-// user's token. No MetaApi token, password or account id is in this page.
-function liveMoney(value, currency){
-  var n = Number(value);
-  if(!isFinite(n)) return '—';
-  var prefix = (!currency || currency === 'USD') ? '$' : (currency + ' ');
-  return (n < 0 ? '-' : '') + prefix + Math.abs(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
-}
-function liveNum(value, digits){
-  var n = Number(value);
-  return isFinite(n) ? n.toLocaleString(undefined, {minimumFractionDigits:digits, maximumFractionDigits:digits}) : '—';
-}
-function liveTime(value){
-  if(!value) return '—';
-  var d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleString();
-}
-function liveRow(title, detail, right, rightColor){
-  var row = document.createElement('div');
-  row.className = 'acct-row';
-  row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;justify-content:space-between';
-  var left = document.createElement('div');
-  left.style.cssText = 'flex:1;min-width:220px';
-  var b = document.createElement('b');
-  b.textContent = title;
-  var span = document.createElement('span');
-  span.className = 'note';
-  span.textContent = detail;
-  left.appendChild(b);
-  left.appendChild(document.createElement('br'));
-  left.appendChild(span);
-  row.appendChild(left);
-  if(right !== undefined && right !== null){
-    var r = document.createElement('b');
-    r.className = 'mono';
-    r.textContent = right;
-    if(rightColor) r.style.color = rightColor;
-    row.appendChild(r);
-  }
-  return row;
-}
-function clearLiveSyncData(){
-  var stats = document.getElementById('liveSyncStats');
-  var details = document.getElementById('liveSyncDetails');
-  if(stats) stats.style.display = 'none';
-  if(details) details.style.display = 'none';
-  var meta = document.getElementById('liveSyncMeta');
-  if(meta) meta.textContent = '';
-}
-function renderLiveSyncAuthState(){
-  var note = document.getElementById('liveSyncNote');
-  if(!note) return;
-  if(!CURRENT.user){
-    clearLiveSyncData();
-    note.textContent = 'Sign in first to load the live account test.';
-  } else if(note.textContent.indexOf('Sign in first') === 0){
-    note.textContent = 'Signed in. Load the live account test when the account is deployed and connected.';
-  }
-}
-function renderLiveSync(data){
-  var account = data.account || {};
-  var positions = Array.isArray(data.positions) ? data.positions : [];
-  var orders = Array.isArray(data.orders) ? data.orders : [];
-  var closed = Array.isArray(data.closedTrades) ? data.closedTrades : [];
-  var currency = account.currency || 'USD';
-  document.getElementById('liveBalance').textContent = liveMoney(account.balance, currency);
-  document.getElementById('liveEquity').textContent = liveMoney(account.equity, currency);
-  document.getElementById('liveFreeMargin').textContent = liveMoney(account.freeMargin, currency);
-  document.getElementById('liveOpenCount').textContent = String(positions.length);
-  document.getElementById('liveSyncStats').style.display = 'grid';
-  document.getElementById('liveSyncDetails').style.display = 'block';
-  var metaBits = [];
-  if(account.broker) metaBits.push(account.broker);
-  if(account.server) metaBits.push(account.server);
-  if(account.login) metaBits.push('login ' + account.login);
-  if(account.leverage) metaBits.push('leverage 1:' + account.leverage);
-  metaBits.push(account.tradeAllowed === false ? 'read-only confirmed' : 'read-only status not confirmed');
-  if(orders.length) metaBits.push(orders.length + ' pending order' + (orders.length === 1 ? '' : 's'));
-  if(data.fetchedAt) metaBits.push('loaded ' + liveTime(data.fetchedAt));
-  document.getElementById('liveSyncMeta').textContent = metaBits.join(' • ');
-  var posWrap = document.getElementById('livePositionsList');
-  posWrap.innerHTML = '';
-  if(!positions.length){
-    posWrap.innerHTML = '<p class="note">No open positions right now.</p>';
-  } else {
-    positions.forEach(function(pos){
-      var side = String(pos.type || '').replace('POSITION_TYPE_', '');
-      var profit = Number(pos.profit);
-      posWrap.appendChild(liveRow(
-        (pos.symbol || 'Position') + (side ? ' ' + side : '') + ' ' + liveNum(pos.volume, 2),
-        'Open ' + liveNum(pos.openPrice, 2) + ' • Current ' + liveNum(pos.currentPrice, 2) + ' • Since ' + liveTime(pos.time),
-        liveMoney(profit, currency),
-        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
-      ));
-    });
-  }
-  var closedWrap = document.getElementById('liveClosedList');
-  closedWrap.innerHTML = '';
-  if(!closed.length){
-    closedWrap.innerHTML = '<p class="note">No closed trades found in the last 30 days.</p>';
-  } else {
-    closed.forEach(function(trade){
-      var profit = Number(trade.profit);
-      closedWrap.appendChild(liveRow(
-        (trade.symbol || 'Trade') + (trade.side ? ' ' + trade.side : '') + ' ' + liveNum(trade.volume, 2),
-        liveTime(trade.entryTime) + ' → ' + liveTime(trade.exitTime) + ' • ' + liveNum(trade.entryPrice, 2) + ' → ' + liveNum(trade.exitPrice, 2),
-        liveMoney(profit, currency),
-        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
-      ));
-    });
-  }
-}
-document.getElementById('liveSyncBtn').addEventListener('click', function(){
-  var btn = document.getElementById('liveSyncBtn');
-  var note = document.getElementById('liveSyncNote');
-  if(!SESSION || !SESSION.access_token || !CURRENT.user){
-    clearLiveSyncData();
-    note.textContent = 'Sign in first to load the live account test.';
-    var auth = document.getElementById('auth');
-    if(auth && auth.scrollIntoView) auth.scrollIntoView({behavior:'smooth', block:'start'});
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Loading live account…';
-  note.textContent = 'Loading read-only live account data…';
-  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify({}) })
-    .then(function(res){
-      if(res.ok && res.body && res.body.account){
-        renderLiveSync(res.body);
-        note.textContent = 'Live account loaded. This is a testing panel, not a public live feature yet.';
-        return;
-      }
-      clearLiveSyncData();
-      if(res.status === 403){
-        note.textContent = 'Live sync is in testing and not enabled for this account yet. Your account records above stay records only until sync is enabled for your account.';
-      } else if(res.status === 404){
-        note.textContent = 'Live sync testing is not deployed yet. The panel is ready, but the server function still needs to be switched on.';
-      } else if(res.status === 401){
-        note.textContent = 'Your session has expired. Sign in again, then load the live account.';
-      } else if(res.status === 502){
-        note.textContent = (res.body && res.body.error) ? res.body.error : 'Live account is not connected or deployed yet. Deploy it for the trading session, wait until it shows connected, then try again.';
-      } else {
-        note.textContent = 'Could not load the live account right now. Try again in a minute.';
-      }
-    })
-    .catch(function(){
-      clearLiveSyncData();
-      note.textContent = 'Could not reach live sync right now. Check your connection and try again.';
-    })
-    .then(function(){
-      btn.disabled = false;
-      btn.textContent = 'Load live account';
-    });
-});
-
-// ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
-document.querySelectorAll('.tab').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if(CURRENT.plan === 'free' && btn.dataset.tab !== 'mt'){
-      document.getElementById('lockNote').classList.add('show');
-      var ln = document.getElementById('lockNote');
-      if(ln.scrollIntoView) ln.scrollIntoView({behavior:'smooth', block:'nearest'});
-      return;
+// Landing page only: no plan gating or product tools here.
+// If this tab already has a GuardDesk session, label the CTA accordingly.
+// This does not grant or claim any plan; the app checks that server-side.
+(function(){
+  try{
+    if(sessionStorage.getItem('riskdesk_supabase_session')){
+      var cta=document.getElementById('openAppCta');
+      if(cta) cta.textContent='Open GuardDesk';
+      var signIn=document.getElementById('signInCta');
+      if(signIn) signIn.textContent='My access';
+      if(signIn) signIn.href='app.html#access';
     }
-    document.getElementById('lockNote').classList.remove('show');
-    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});
-    document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('active');});
-    btn.classList.add('active');
-    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
-  });
-});
-// Risk Lab v4 logic, rebuilt: user-entered demo balance, no live connection
-var SPECS={"EURUSD":{tick_size:0.00001,contract_size:100000,digits:5,min_lot:0.01,lot_step:0.01},"GBPUSD":{tick_size:0.00001,contract_size:100000,digits:5,min_lot:0.01,lot_step:0.01},"USDJPY":{tick_size:0.001,contract_size:100000,digits:3,min_lot:0.01,lot_step:0.01},"XAUUSD":{tick_size:0.01,contract_size:100,digits:3,min_lot:0.01,lot_step:0.01}};
-var toggle="equity";
-function baseValue(){
-  var v=parseFloat(document.getElementById('baseInput').value)||0;
-  return v;
-}
-function calculate(){
-  var symbol=document.getElementById('symbol').value.toUpperCase().trim();
-  var riskPct=parseFloat(document.getElementById('riskPct').value)||0;
-  var slPips=parseFloat(document.getElementById('slPips').value)||0;
-  var base=baseValue();
-  document.getElementById('liveBox').textContent='Balance: $'+base.toFixed(2)+' \u2022 Equity: $'+base.toFixed(2)+' (demo)';
-  var guard=document.getElementById('marginGuard');
-  if(base<=0){guard.style.display='block';return;}
-  guard.style.display='none';
-  var spec=SPECS[symbol];
-  if(!spec){document.getElementById('specSource').textContent='Unknown symbol — using EURUSD-style specs.';spec=SPECS['EURUSD'];}
-  else{document.getElementById('specSource').textContent='tick: '+spec.tick_size+'  contract: '+spec.contract_size+'  digits: '+spec.digits+'  min: '+spec.min_lot+'  step: '+spec.lot_step;}
-  var riskAmount=base*(riskPct/100);
-  var pipSize=(spec.digits===3||spec.digits===5)?spec.tick_size*10:spec.tick_size;
-  var pipValuePerLot=pipSize*spec.contract_size;
-  var lot=riskAmount/(slPips*pipValuePerLot);
-  if(!isFinite(lot)||lot<=0)lot=0;
-  var displayLot=lot<0.01?lot.toFixed(4):lot.toFixed(2);
-  document.getElementById('lotResult').textContent=displayLot;
-  var warnBox=document.getElementById('warnBox');
-  if(lot>0&&lot<spec.min_lot){warnBox.style.display='block';warnBox.textContent='Below min lot — will round to '+spec.lot_step+'.';}
-  else{warnBox.style.display='none';}
-  document.getElementById('riskAmt').textContent='$'+riskAmount.toFixed(2);
-  document.getElementById('pipVal').textContent='$'+pipValuePerLot.toFixed(2);
-  document.getElementById('baseUsed').textContent=toggle+' $'+base.toFixed(2);
-}
-['symbol','riskPct','slPips','baseInput'].forEach(function(id){
-  document.getElementById(id).addEventListener('input', calculate);
-});
-document.getElementById('toggle').addEventListener('click', function(e){
-  if(e.target.dataset.v){toggle=e.target.dataset.v;
-    document.querySelectorAll('#toggle button').forEach(function(b){b.classList.remove('active');});
-    e.target.classList.add('active');calculate();}
-});
-// Prop Guard
-function propCheck(){
-  var limit=parseFloat(document.getElementById('dailyLimit').value)||0;
-  var loss=parseFloat(document.getElementById('todayLoss').value)||0;
-  var el=document.getElementById('propResult');
-  if(limit>0&&loss>=limit){el.className='warn error';el.textContent='STOP — daily loss limit reached ($'+loss.toFixed(2)+' of $'+limit.toFixed(2)+'). Do not trade today.';}
-  else{el.className='warn ok';el.textContent='Within your daily limit ($'+loss.toFixed(2)+' of $'+limit.toFixed(2)+'). Trade your plan — and stop if you hit it.';}
-}
-document.getElementById('dailyLimit').addEventListener('input', propCheck);
-document.getElementById('todayLoss').addEventListener('input', propCheck);
-// Prop-firm presets: fill in the firm's daily/max loss, set the trader's
-// own cap at 80% of the firm's daily limit. Figures checked 2026-12-08;
-// firms change their rules, so the page tells traders to check.
-var FIRM_PRESETS={ftmo:{name:'FTMO — 2-Step Challenge',daily:0.05,max:0.10},fundednext:{name:'FundedNext — Stellar 2-Step',daily:0.05,max:0.10},'the5ers-hs':{name:'The5ers — High Stakes',daily:0.05,max:0.10},'the5ers-growth':{name:'The5ers — Growth, 1-Step',daily:0.03,max:0.06}};
-function applyFirmPreset(){
-  var sel=document.getElementById('firmPreset'); if(!sel) return;
-  var size=parseFloat(document.getElementById('guardAccountSize').value)||0;
-  var el=document.getElementById('firmLimits');
-  var p=FIRM_PRESETS[sel.value];
-  if(!p){ el.textContent=''; return; }
-  var firmDaily=size*p.daily, firmMax=size*p.max, ownCap=Math.round(firmDaily*0.8);
-  el.textContent=p.name+': firm daily limit $'+firmDaily.toLocaleString()+', firm max loss $'+firmMax.toLocaleString()+'. Your cap is set to 80% of the firm daily limit: $'+ownCap.toLocaleString()+'.';
-  document.getElementById('dailyLimit').value=ownCap;
-  propCheck();
-}
-document.getElementById('firmPreset').addEventListener('change', applyFirmPreset);
-document.getElementById('guardAccountSize').addEventListener('input', applyFirmPreset);
-function tiltCheck(){
-  var any=false;
-  document.querySelectorAll('.tilt').forEach(function(c){if(c.checked)any=true;});
-  var el=document.getElementById('tiltResult');
-  if(any){el.className='warn error';el.textContent='TILT — do not trade right now. Step away, come back with a clear head.';}
-  else{el.className='warn ok';el.textContent='No tilt signals ticked. If that changes, step away.';}
-}
-document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('change', tiltCheck);});
-calculate();propCheck();tiltCheck();applyFirmPreset();
-if(!SUPABASE_CONFIGURED){
-  setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', '');
-}
-applyPlan();
-if(SESSION && SESSION.user){ refreshPlan(); }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<!-- GuardDesk. Plan unlock comes only from Supabase subscriptions (active status). Only public Supabase URL/publishable key in browser code. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuardDesk app — Risk Lab, Prop Guard and My access</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0e'/%3E%3Ctext x='50' y='80' text-anchor='middle' font-size='84' font-weight='900' font-family='Arial,sans-serif' fill='url(%23g)'%3EG%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Open GuardDesk: sign in, check your plan, use Risk Lab and Prop Guard, manage account records and load the live-sync testing panel.">
+<style>
+:root{--bg:#0a0b0e;--bg2:#0f1116;--card:#15181f;--card2:#1d212b;--border:#2a2f3a;--text:#f2f4f7;--muted:#9aa3b2;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--blue:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--emerald);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,11,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+@media(max-width:820px){.wrap,header{padding-left:20px;padding-right:20px}.nav{padding:14px 0}}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo img{width:36px;height:36px;border-radius:9px;display:block}
+.logo span{color:var(--emerald)}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;text-align:center}
+.btn:hover{text-decoration:none;border-color:var(--muted)}
+.btn-primary{background:var(--emerald);border-color:var(--emerald);color:#04120c}
+.btn-purple{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-ghost{background:transparent}
+.hero{padding:64px 0 40px;text-align:center}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted);margin-bottom:20px;line-height:1.6}
+.badge b{color:var(--emerald)}
+h1{font-size:46px;line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--emerald)}
+.lede{font-size:18px;color:var(--muted);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.note{font-size:13px;color:var(--muted)}
+section{padding:44px 0}
+h2{font-size:28px;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:18px;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid,.grid2{grid-template-columns:1fr}h1{font-size:34px}}
+.feature h3{margin-bottom:6px}
+.feature p{color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
+.tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tabpanel{display:none}
+.tabpanel.active{display:block}
+.tabpanel ul{margin:10px 0 10px 20px;color:var(--muted)}
+.tabpanel li{margin-bottom:6px}
+.tabpanel p{color:var(--muted)}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:block;font-weight:700}
+.input,select{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-size:15px;outline:none}
+.input:focus,select:focus{border-color:var(--emerald)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.toggle{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+.toggle button{flex:1;padding:9px;border-radius:7px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
+.toggle button.active{background:var(--text);color:var(--bg)}
+.result{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.warn{margin-top:12px;padding:11px 13px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:14px}
+.error{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
+.ok{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
+.demo{font-size:13px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.brokers{display:flex;flex-wrap:wrap;gap:8px}
+.brokers span{padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-weight:700}
+.price{border:1px solid var(--border);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.price.featured{border-color:var(--emerald)}
+.price.elite{border:2px solid var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.price .amount{font-size:38px;font-weight:900;letter-spacing:-.03em}
+.price .amount small{font-size:15px;color:var(--muted);font-weight:600}
+.price ul{margin-left:18px;color:var(--muted);font-size:14px}
+.price li{margin-bottom:6px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted);font-size:13px}
+footer p{margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.check input{margin-top:4px}
+
+.plan-badge{display:inline-block;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--muted)}
+.plan-badge.pro{border-color:var(--emerald);color:#6ee7b7}
+.plan-badge.elite{border-color:var(--purple);color:#c4b5fd}
+.tab.locked{opacity:.55}
+.tab.locked::after{content:" \00b7 Locked";font-size:11px}
+.lock-note{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:14px}
+.lock-note.show{display:block}
+.your-plan{display:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--emerald);color:#04120c}
+.your-plan.show{display:inline-block}
+.your-plan.elite{background:var(--purple);color:#fff}
+.acct-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.setup-note{display:none;margin:18px auto 0;max-width:720px;padding:12px 16px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:14px;text-align:left}
+.setup-note.show{display:block}
+.auth-status{margin-top:12px;font-size:14px;color:var(--muted)}
+.auth-status.error{color:#fca5a5}
+.auth-status.ok{color:#6ee7b7}
+</style>
+
+<style id="premium-pass">
+:root{--bg:#07080c;--bg2:#0b0d13;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--border:rgba(255,255,255,.09);--text:#f5f7fa;--muted:#a7b0c0;--emerald:#10b981;--purple:#8b5cf6;--radius:20px}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(900px 520px at 18% -8%,rgba(16,185,129,.20),transparent 60%),
+ radial-gradient(900px 560px at 86% -12%,rgba(139,92,246,.22),transparent 60%),
+ radial-gradient(700px 500px at 50% 38%,rgba(59,130,246,.07),transparent 65%),
+ var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+::selection{background:rgba(16,185,129,.35)}
+.wrap{max-width:1140px;padding:0 28px}
+header{background:rgba(7,8,12,.72);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{padding:16px 0}
+.logo{font-size:21px}
+.logo svg{filter:drop-shadow(0 4px 14px rgba(139,92,246,.45))}
+.logo span{background:linear-gradient(92deg,#10b981,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{gap:22px;font-size:13.5px;font-weight:600}
+.navlinks a{transition:color .2s}
+.btn{border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(92deg,#10b981,#0ea5a4);border-color:transparent;color:#03130c;box-shadow:0 8px 28px rgba(16,185,129,.32)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(16,185,129,.45)}
+.btn-purple{background:linear-gradient(92deg,#8b5cf6,#6d28d9);border-color:transparent;box-shadow:0 8px 28px rgba(139,92,246,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.05)}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.hero{padding:96px 0 56px}
+.badge{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:9px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+h1{font-size:clamp(42px,6.4vw,72px);font-weight:900;letter-spacing:-.045em;line-height:1.02}
+h1 em{background:linear-gradient(92deg,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;line-height:1.65;max-width:760px}
+.cta .btn{padding:15px 28px;font-size:15px}
+.trust-strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;max-width:860px}
+.trust-strip span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:999px}
+.trust-strip b{color:#6ee7b7}
+section{padding:64px 0}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:850;letter-spacing:-.035em}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;margin-top:14px;background:linear-gradient(92deg,#10b981,#8b5cf6)}
+.hero h2::after{display:none}
+.sub{font-size:16.5px;line-height:1.65;margin-bottom:30px}
+.card,.price,.faq details{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.card{padding:26px}
+.feature{transition:transform .22s,border-color .22s,box-shadow .22s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.35);box-shadow:0 24px 52px rgba(0,0,0,.36),0 0 0 1px rgba(52,211,153,.12)}
+.feature h3{font-size:19px;letter-spacing:-.02em}
+.hero .feature h3{font-size:34px;font-weight:900;background:linear-gradient(92deg,#f5f7fa,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);padding:6px;border-radius:999px;width:fit-content;max-width:100%}
+.tab{border:0;background:transparent;border-radius:999px;padding:10px 16px;transition:all .2s}
+.tab.active{background:linear-gradient(92deg,#10b981,#8b5cf6);color:#fff;box-shadow:0 6px 20px rgba(139,92,246,.35)}
+.input,select{background:rgba(0,0,0,.32);border-color:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+.input:focus,select:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.16)}
+.toggle{border-radius:999px;padding:4px}
+.toggle button{border-radius:999px}
+.toggle button.active{background:linear-gradient(92deg,#10b981,#0ea5a4);color:#03130c}
+.result{font-size:56px;background:linear-gradient(92deg,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brokers span{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10);padding:9px 15px;transition:border-color .2s,transform .2s}
+.brokers span:hover{border-color:rgba(52,211,153,.4);transform:translateY(-1px)}
+table{font-size:14.5px}
+th{padding:14px 12px;color:#c4b5fd}
+td{padding:14px 12px;border-bottom-color:rgba(255,255,255,.07)}
+tr{transition:background .15s}
+tbody tr:hover,tr:hover{background:rgba(255,255,255,.025)}
+.price{padding:30px;gap:12px;transition:transform .22s,box-shadow .22s}
+.price:hover{transform:translateY(-5px)}
+.price.featured{border-color:rgba(52,211,153,.55);box-shadow:0 24px 60px rgba(16,185,129,.18),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.price.elite{border:1px solid rgba(167,139,250,.65);box-shadow:0 24px 60px rgba(139,92,246,.24),inset 0 1px 0 rgba(255,255,255,.08)}
+.price .amount{font-size:48px}
+.price li{margin-bottom:9px}
+.price li::marker{color:var(--emerald)}
+.faq details{padding:20px 22px;margin-bottom:12px}
+.faq summary{font-size:16px}
+footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
+.plan-badge{backdrop-filter:blur(8px)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise .7s ease both}
+.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero{padding:64px 0 40px}section{padding:48px 0}.tabs{border-radius:20px}.navlinks{display:none}}
+</style>
+<style>
+.wordmark{white-space:nowrap}
+.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app-hero{padding:44px 0 8px}
+.app-hero h1{font-size:clamp(34px,5vw,52px)}
+@media(max-width:820px){.navlinks{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.navlinks a{white-space:nowrap}.header-actions .btn{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg><span class="wordmark">Guard<span>Desk</span></span> <span class="plan-badge" id="planBadge">Free plan</span></div>
+<nav class="navlinks">
+<a href="#access">Dashboard</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#accounts">Accounts</a><a href="#platforms">Platforms</a><a href="index.html">Landing page</a>
+</nav>
+<a class="btn btn-primary" href="index.html#pricing" id="headerCta">Get GuardDesk</a>
+</div>
+</header>
+<main>
+<section class="app-hero wrap">
+<div class="badge"><b>GuardDesk app</b> — your tools, without the sales page</div>
+<h1>Guard the <em>daily limit.</em></h1>
+<p class="lede" style="margin-left:0">Sign in, check your plan, load the live-sync test, size the trade and set your guard. Free signed-out limits apply until an active Pro or Elite subscription is checked on the server.</p>
+<div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
+</section>
+<section id="auth" class="wrap">
+<h2>Sign in</h2>
+<p class="sub">Sign in to unlock the plan you paid for. Your plan is checked against your account on the server — signing in on a new device restores the same plan. Use the same email at checkout as you use here, so your payment can be matched to your account.</p>
+<div class="card">
+<div class="row">
+<div><label class="label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div><label class="label" for="authPassword">Password</label><input id="authPassword" class="input" type="password" placeholder="Your GuardDesk password" autocomplete="current-password"></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="signInBtn" type="button">Sign in</button>
+<button class="btn" id="signUpBtn" type="button">Create account</button>
+<button class="btn btn-ghost" id="googleBtn" type="button">Continue with Google</button>
+</div>
+<p class="auth-status" id="authStatus">Not signed in. Free plan applies until you sign in with an active Pro or Elite subscription.</p>
+<p class="note" style="margin-top:8px">Google sign-in is available once it is enabled for this site. If the Google button shows an error, use email and password instead.</p>
+</div>
+</section>
+
+<section id="access" class="wrap">
+<h2>My access</h2>
+<p class="sub">Your signed-in account and your plan, as checked on the server. Your plan follows your account to any device — it is not stored in this browser.</p>
+<div class="card">
+<p><b>Signed in as: <span id="accessEmail">Not signed in</span></b></p>
+<p style="margin-top:6px"><b>Current plan: <span id="accessPlan">Free</span></b> <span class="note" id="accessPlanNote">— checked from your Supabase subscription, not from a link.</span></p>
+<p class="note" id="accessSubNote" style="margin-top:6px"></p>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="manageBtn" type="button" disabled title="Sign in to manage your subscription">Manage / cancel subscription</button>
+<button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
+</div>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel opens the Stripe Customer Portal. Sign in first. If the portal does not open, the portal session function has not been deployed yet — until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
+</div>
+<div class="card" id="liveSyncCard" style="margin-top:16px">
+<h3>Live account sync — testing <span class="pill">Testing</span></h3>
+<p class="note" style="margin:8px 0 12px">Read-only live sync is being tested on the owner’s account. It is not a public live feature yet: customer account records above stay records only until sync is enabled for your account. GuardDesk never places or closes trades.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="liveSyncBtn" type="button">Load live account</button>
+</div>
+<p class="note" id="liveSyncNote" style="margin-top:12px">Sign in first to load the live account test.</p>
+<p class="note" id="liveSyncMeta" style="margin-top:6px"></p>
+<div id="liveSyncStats" style="display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
+<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Balance</div><div class="mono" id="liveBalance" style="font-size:22px;font-weight:800">—</div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Equity</div><div class="mono" id="liveEquity" style="font-size:22px;font-weight:800">—</div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Free margin</div><div class="mono" id="liveFreeMargin" style="font-size:22px;font-weight:800">—</div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Open positions</div><div class="mono" id="liveOpenCount" style="font-size:22px;font-weight:800">—</div></div>
+</div>
+<div id="liveSyncDetails" style="display:none;margin-top:18px">
+<h3 style="font-size:16px">Open positions</h3>
+<div id="livePositionsList"><p class="note">No open positions loaded.</p></div>
+<h3 style="font-size:16px;margin-top:18px">Recent closed trades</h3>
+<div id="liveClosedList"><p class="note">No closed trades loaded.</p></div>
+</div>
+</div>
+</section>
+
+<section id="accounts" class="wrap">
+<h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
+<p class="sub">Trading accounts linked to your GuardDesk account. Live sync is in testing on the owner’s account and is not enabled for customer accounts yet — accounts you add here are records only until sync is enabled for your account, with no live balance or equity shown here. They are stored on your account, not in this browser.</p>
+<div class="card">
+<div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
+<div class="row" style="margin-top:14px">
+<div><label class="label" for="acctBroker">Broker</label><input id="acctBroker" class="input" type="text" placeholder="e.g. TradeQuo"></div>
+<div><label class="label" for="acctPlatform">Platform</label><input id="acctPlatform" class="input" type="text" placeholder="e.g. MT5"></div>
+</div>
+<div class="row" style="margin-top:14px">
+<div><label class="label" for="acctLogin">Account login / nickname</label><input id="acctLogin" class="input" type="text" placeholder="e.g. Main XAUUSD"></div>
+<div><label class="label" for="acctServer">Server (optional)</label><input id="acctServer" class="input" type="text" placeholder="e.g. TradeQuo-Server"></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
+</div>
+<p class="note" id="accountsNote" style="margin-top:12px">Free includes 1 account, Pro includes up to 5 accounts, and Elite includes unlimited accounts.</p>
+</div>
+<div class="card" id="guardOverviewCard" style="margin-top:16px;display:none">
+<h3>Multi-account guard overview <span class="pill" style="border-color:var(--purple);color:#c4b5fd">Elite</span></h3>
+<p class="note" style="margin:8px 0 12px">One screen for every account you guard. Pick each account's firm and size and GuardDesk sets its daily cap at 80% of the firm's daily limit; type in today's loss and it tells you which accounts must stop. Settings are saved in this browser only — synced guard settings come with live account sync.</p>
+<div id="guardTotals" class="note" style="margin-bottom:12px"></div>
+<div id="guardRows"></div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="guardCsvBtn" type="button">Download guard report (CSV)</button>
+</div>
+</div>
+<p class="note" id="guardTeaser" style="margin-top:12px;display:none">Elite adds a multi-account guard overview — every account's daily cap and loss so far on one screen, plus a downloadable guard report. <a href="index.html#pricing">See Elite — $49/month</a></p>
+</section>
+
+<section id="risklab" class="wrap">
+<h2>Risk Lab — lot-size calculator</h2>
+<p class="sub">Free, no sign-up. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots. Set your firm's rules as a preset in Prop Guard.</p>
+<div class="card">
+<div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker or a live account. Your numbers stay in your browser.</div>
+<div class="row">
+<div>
+<label class="label" for="symbol">Symbol</label>
+<select id="symbol" class="input mono">
+<option value="XAUUSD" selected>XAUUSD — Gold</option>
+<option value="EURUSD">EURUSD</option>
+<option value="GBPUSD">GBPUSD</option>
+<option value="USDJPY">USDJPY</option>
+</select>
+<div class="note" id="specSource" style="margin-top:6px"></div>
+</div>
+<div>
+<label class="label" for="riskPct">Risk % per trade</label>
+<input id="riskPct" class="input mono" type="number" value="1" step="0.1" min="0" max="100">
+</div>
+</div>
+<div class="row" style="margin-top:16px">
+<div>
+<label class="label" for="slPips">Stop loss (pips)</label>
+<input id="slPips" class="input mono" type="number" value="80" step="1" min="1">
+</div>
+<div>
+<label class="label" for="baseInput">Balance / equity (demo — type your own)</label>
+<input id="baseInput" class="input mono" type="number" value="200" step="1" min="0">
+</div>
+</div>
+<div class="row" style="margin-top:16px">
+<div>
+<label class="label">Base to use</label>
+<div class="toggle" id="toggle">
+<button data-v="balance">Balance</button>
+<button data-v="equity" class="active">Equity</button>
+</div>
+</div>
+<div>
+<label class="label">Demo account state</label>
+<div class="card" style="padding:12px 14px"><span class="mono" id="liveBox">Balance: $200.00 • Equity: $200.00 (demo)</span></div>
+</div>
+</div>
+</div>
+<div class="card" style="border-color:#10b981;margin-top:16px">
+<div class="label" style="color:var(--emerald)">Calculated lot</div>
+<div class="result mono" id="lotResult">0.0025</div>
+<div class="note" id="lotSub">Display 4 decimals when &lt; 0.01 — never 0.00</div>
+<div id="warnBox" style="display:none" class="warn"></div>
+<div id="marginGuard" style="display:none" class="warn error">Account in margin call — cannot calculate (equity at or below zero).</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px" class="mono">
+<div><div class="label">Risk amount</div><div id="riskAmt">$2.00</div></div>
+<div><div class="label">Pip value / lot</div><div id="pipVal">$10.00</div></div>
+<div><div class="label">Base used</div><div id="baseUsed">equity $200.00</div></div>
+</div>
+</div>
+</section>
+
+<section id="propguard" class="wrap">
+<h2>Prop Guard — the daily-loss monitor</h2>
+<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Prop Guard monitors and warns; it never closes your trades or locks your terminal — your account stays fully under your control. Automatic trade logging from your connected MT4/MT5 account is on the roadmap, and the details are written out below — not hidden.</p>
+<div class="grid2">
+<div class="card">
+<h3>Daily loss check</h3>
+<p class="note" style="margin:8px 0 12px">Pick your firm and account size and GuardDesk fills in the firm's daily and maximum loss, then sets your own cap at 80% of the firm's daily limit — so you stop before the firm stops you. Firm rules change: always check your firm's current rules. Presets checked 2026-12-08.</p>
+<div class="row" style="margin-top:12px">
+<div><label class="label" for="firmPreset">Prop firm preset</label><select id="firmPreset" class="input">
+<option value="">Custom — enter your own limit</option>
+<option value="ftmo" selected>FTMO — 2-Step Challenge (5% daily / 10% max)</option>
+<option value="fundednext">FundedNext — Stellar 2-Step (5% daily / 10% max)</option>
+<option value="the5ers-hs">The5ers — High Stakes (5% daily / 10% max*)</option>
+<option value="the5ers-growth">The5ers — Growth, 1-Step (3% daily / 6% max)</option>
+</select></div>
+<div><label class="label" for="guardAccountSize">Account size ($)</label><input id="guardAccountSize" class="input mono" type="number" value="100000" step="1000" min="0"></div>
+</div>
+<div id="firmLimits" class="note" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px">
+<div><label class="label" for="dailyLimit">Your daily loss limit ($)</label><input id="dailyLimit" class="input mono" type="number" value="4000" step="1" min="0"></div>
+<div><label class="label" for="todayLoss">Loss so far today ($)</label><input id="todayLoss" class="input mono" type="number" value="0" step="1" min="0"></div>
+</div>
+<div id="propResult" class="warn ok" style="margin-top:16px">Within your daily limit. Trade your plan — and stop if you hit it.</div>
+<p class="note" style="margin-top:10px">* The5ers High Stakes is 4% daily / 8% max on $50,000 and $100,000 accounts. The preset uses the 5% / 10% figures for smaller accounts — check your account size.</p>
+</div>
+<div class="card" id="tiltCard">
+<h3>Tilt check — answer honestly</h3>
+<div class="lock-note" id="tiltLockNote" style="margin:0 0 12px">The tilt check is part of full Prop Guard, included with <b>Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="index.html#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
+<p class="note" style="margin-bottom:12px">Tick any that are true right now. One tick is enough to pause.</p>
+<label class="check"><input type="checkbox" class="tilt"> I am trading to win back a loss.</label>
+<label class="check"><input type="checkbox" class="tilt"> I just broke my plan / moved a stop loss.</label>
+<label class="check"><input type="checkbox" class="tilt"> I feel angry, rushed or tired.</label>
+<label class="check"><input type="checkbox" class="tilt"> I have already hit my daily loss limit.</label>
+<div id="tiltResult" class="warn ok">No tilt signals ticked. If that changes, step away.</div>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Prop Guard roadmap — what it does today, and what is next</h3>
+<ul style="margin:10px 0 10px 20px;color:var(--muted)">
+<li><b>Live today:</b> daily-loss monitor and warning in this app; tilt checklist; Risk Lab sizing to your firm's rules; and for Elite, a multi-account guard overview — every linked account's daily cap and loss so far on one screen (in Accounts).</li>
+<li><b>In development:</b> automatic trade logging — connect your MT4/MT5 account (read-only investor password) and every trade appears in GuardDesk automatically: floating or closed, profit/loss, pips and stats, with your daily cap tracked from live equity instead of typed-in numbers. GuardDesk never places or closes trades. No date is promised until it is tested on a live account.</li>
+<li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
+</ul>
+<p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
+</div>
+</section>
+
+<section id="platforms" class="wrap">
+<h2>7 platform tabs — one GuardDesk</h2>
+<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. Live account sync per platform is on the roadmap; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="mt">MT4 / MT5</button>
+<button class="tab" data-tab="ctrader">cTrader</button>
+<button class="tab" data-tab="dxtrade">DXtrade</button>
+<button class="tab" data-tab="match">Match-Trader</button>
+<button class="tab" data-tab="tv">TradingView</button>
+<button class="tab" data-tab="futures">Futures</button>
+<button class="tab" data-tab="ibkr">IBKR / Stocks</button>
+</div>
+<div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="index.html#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
+<div class="card">
+<div class="tabpanel active" id="tab-mt">
+<h3>MT4 / MT5</h3>
+<p>Your existing flow: broker search (for example TradeQuo), server (for example TradeQuo-Server), MT5/MT4 toggle, login plus investor password — read-only.</p>
+<ul><li>Investor password is enough — MetaApi only reads equity.</li><li>Same approach works for MT4 and MT5 accounts.</li><li>Risk Lab: XAUUSD, equity base, risk % and stop loss — same calculator, all platforms.</li></ul>
+</div>
+<div class="tabpanel" id="tab-ctrader">
+<h3>cTrader</h3>
+<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader are among the firms traders use with cTrader.</p>
+<ul><li>Connect via cTrader Open API.</li><li>Same Risk Lab and Prop Guard as MT4/MT5.</li></ul>
+</div>
+<div class="tabpanel" id="tab-dxtrade">
+<h3>DXtrade</h3>
+<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. The fields are email, password and platform URL (for example ftmo.dxtrade).</p>
+<ul><li>Built for the prop firms that moved off MT.</li><li>Daily-loss guard applies here too.</li></ul>
+</div>
+<div class="tabpanel" id="tab-match">
+<h3>Match-Trader / Match-Trade</h3>
+<p>Used by MyForexFunds and many prop firms. Login plus server URL.</p>
+<ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard monitor and tilt check apply on every platform.</li></ul>
+</div>
+<div class="tabpanel" id="tab-tv">
+<h3>TradingView</h3>
+<p>For TradingView brokers, plus webhook equity sync (planned).</p>
+<ul><li>Use the Risk Lab alongside your TradingView charts.</li><li>Equity sync via webhook — planned, not live yet.</li></ul>
+</div>
+<div class="tabpanel" id="tab-futures">
+<h3>Futures — Tradovate / NinjaTrader / Rithmic</h3>
+<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader.</p>
+<ul><li>Tradovate, NinjaTrader and Rithmic in one tab.</li><li>Same lot-size logic, adapted to futures symbols.</li></ul>
+</div>
+<div class="tabpanel" id="tab-ibkr">
+<h3>IBKR / Stocks</h3>
+<p>Interactive Brokers gateway — for stock traders who want the same risk sizing and daily-loss guard.</p>
+<ul><li>IBKR gateway connection — planned, not live yet.</li><li>Risk % and stop-loss sizing applies to stocks too.</li></ul>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
+<p>GuardDesk never places or closes trades. Customer live sync is in testing and not enabled for customer accounts yet.</p>
+<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. <a href="index.html#pricing">Pricing</a></p>
+</div>
+</footer>
+
+<script>
+// ============================================================
+// GuardDesk — SECURE v2, LIVE
+// Plan unlock comes ONLY from Supabase, over the API:
+//   signed-in user -> subscriptions table -> tier + status.
+// A plan is applied ONLY when status === 'active'.
+// There is NO unlock from a URL, and NO plan stored in this
+// browser. The only thing stored locally is the Supabase auth
+// SESSION (access/refresh token) in sessionStorage, which is
+// standard Supabase Auth behaviour and is cleared on sign-out.
+// ============================================================
+
+// ---- 1. YOUR SUPABASE SETTINGS — PASTE YOUR OWN VALUES ----
+// Supabase dashboard > Project Settings > API.
+//   SUPABASE_URL: e.g. https://YOUR_PROJECT_REF.supabase.co
+//   SUPABASE_ANON_KEY: the "anon public" key ONLY.
+// NEVER paste a service_role key, a Stripe secret, a webhook
+// secret, a MetaApi token or any password into this file.
+var SUPABASE_URL = 'https://zvtjrjnadvajmambsgre.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_6iE3HQL_L5BgAnV9tXVSKg_aC1j1eIG';
+var SUPABASE_CONFIGURED = SUPABASE_URL.indexOf('YOUR_') !== 0
+  && SUPABASE_ANON_KEY.indexOf('YOUR_') !== 0
+  && SUPABASE_URL.indexOf('supabase.co') !== -1;
+
+// ---- 2. Auth session (sessionStorage only, plan is NOT stored) ----
+var SESSION_KEY = 'riskdesk_supabase_session';
+function loadSession(){
+  try{ return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
+}
+function saveSession(s){
+  try{ if(s){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } else { sessionStorage.removeItem(SESSION_KEY); } }catch(e){}
+}
+var SESSION = loadSession(); // {access_token, refresh_token, user:{id, email}}
+var CURRENT = { plan:'free', user:null, subscription:null };
+
+function supaHeaders(token){
+  var h = { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+  if(token){ h['Authorization'] = 'Bearer ' + token; }
+  return h;
+}
+function supa(path, options){
+  options = options || {};
+  options.headers = supaHeaders(options.token || (SESSION && SESSION.access_token));
+  return fetch(SUPABASE_URL + path, options).then(function(r){
+    return r.text().then(function(txt){ var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){} return { ok:r.ok, status:r.status, body:j }; });
+  });
+}
+function authErrorText(res){
+  if(res && res.body && res.body.error_description) return res.body.error_description;
+  if(res && res.body && res.body.msg) return res.body.msg;
+  if(res && res.body && res.body.message) return res.body.message;
+  return 'Request failed (HTTP ' + (res ? res.status : '?') + ').';
+}
+
+// ---- 3. Sign in / sign up / Google / sign out ----
+function setAuthStatus(text, kind){
+  var el = document.getElementById('authStatus');
+  el.textContent = text;
+  el.className = 'auth-status' + (kind ? ' ' + kind : '');
+}
+document.getElementById('signInBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  var email = document.getElementById('authEmail').value.trim();
+  var password = document.getElementById('authPassword').value;
+  if(!email || !password){ setAuthStatus('Enter your email and password.', 'error'); return; }
+  setAuthStatus('Signing in…');
+  supa('/auth/v1/token?grant_type=password', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
+    .then(function(res){
+      if(!res.ok){ setAuthStatus('Sign-in failed: ' + authErrorText(res), 'error'); return; }
+      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+      saveSession(SESSION);
+      setAuthStatus('Signed in as ' + (SESSION.user && SESSION.user.email ? SESSION.user.email : email) + '. Checking your subscription…', 'ok');
+      refreshPlan();
+    })
+    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
+});
+document.getElementById('signUpBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  var email = document.getElementById('authEmail').value.trim();
+  var password = document.getElementById('authPassword').value;
+  if(!email || !password){ setAuthStatus('Enter an email and a password to create an account.', 'error'); return; }
+  if(password.length < 6){ setAuthStatus('Choose a password of at least 6 characters.', 'error'); return; }
+  setAuthStatus('Creating your account…');
+  supa('/auth/v1/signup', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
+    .then(function(res){
+      if(!res.ok){ setAuthStatus('Sign-up failed: ' + authErrorText(res), 'error'); return; }
+      if(res.body.access_token){
+        SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+        saveSession(SESSION);
+        setAuthStatus('Account created and signed in as ' + email + '. Checking your subscription…', 'ok');
+        refreshPlan();
+      } else {
+        setAuthStatus('Account created. Check your email to confirm it, then sign in.', 'ok');
+      }
+    })
+    .catch(function(){ setAuthStatus('Could not reach Supabase. Check the project URL and that the project is not paused.', 'error'); });
+});
+document.getElementById('googleBtn').addEventListener('click', function(){
+  if(!SUPABASE_CONFIGURED){ setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', 'error'); return; }
+  // Supabase Google OAuth. This only works after the Google provider is
+  // enabled in Supabase (Authentication > Providers > Google) with a
+  // redirect URL back to this site. If it is not enabled, Supabase
+  // returns an error page — that is the setup step, not a page bug.
+  var redirect = window.location.origin + window.location.pathname;
+  window.location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+});
+document.getElementById('signOutBtn').addEventListener('click', function(){
+  if(SESSION && SESSION.access_token && SUPABASE_CONFIGURED){
+    supa('/auth/v1/logout', { method:'POST', body:JSON.stringify({}) }).catch(function(){});
+  }
+  SESSION = null; saveSession(null);
+  CURRENT = { plan:'free', user:null, subscription:null };
+  setAuthStatus('Signed out. Free plan applies.', '');
+  applyPlan();
+});
+
+// ---- 4. Plan: ONLY from the subscriptions table, ONLY if active ----
+function normaliseTier(t){
+  t = String(t || '').toLowerCase().trim();
+  return (t === 'pro' || t === 'elite') ? t : 'free';
+}
+function fetchPlan(){
+  if(!SESSION || !SESSION.user || !SESSION.user.id) return Promise.resolve('free');
+  var uid = encodeURIComponent(SESSION.user.id);
+  return supa('/rest/v1/subscriptions?user_id=eq.' + uid + '&select=tier,status,stripe_customer_id&order=created_at.desc&limit=1', { method:'GET' })
+    .then(function(res){
+      if(!res.ok) return 'free';
+      var row = res.body && res.body[0];
+      if(!row) return 'free';
+      if(String(row.status || '').toLowerCase() !== 'active') return 'free';
+      CURRENT.subscription = row;
+      return normaliseTier(row.tier);
+    })
+    .catch(function(){ return 'free'; });
+}
+function refreshPlan(){
+  if(!SESSION || !SESSION.user){
+    CURRENT = { plan:'free', user:null, subscription:null };
+    applyPlan();
+    return;
+  }
+  CURRENT.user = SESSION.user;
+  fetchPlan().then(function(plan){
+    CURRENT.plan = plan;
+    setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + plan.charAt(0).toUpperCase() + plan.slice(1) + ' (checked from your subscription).', 'ok');
+    applyPlan();
+    fetchAccounts();
+  });
+}
+
+// ---- 5. Gating: Free = Risk Lab + MT4/MT5 only ----
+var PLAN_LABEL = { free:'Free', pro:'Pro', elite:'Elite' };
+function applyPlan(){
+  var badge = document.getElementById('planBadge');
+  badge.textContent = CURRENT.plan === 'free' ? 'Free plan' : PLAN_LABEL[CURRENT.plan] + ' unlocked';
+  badge.className = 'plan-badge' + (CURRENT.plan === 'free' ? '' : ' ' + CURRENT.plan);
+  var cta = document.getElementById('headerCta');
+  if(CURRENT.plan === 'free'){ cta.textContent = 'Get GuardDesk'; cta.href = 'index.html#pricing'; }
+  else { cta.textContent = 'Your plan: ' + PLAN_LABEL[CURRENT.plan]; cta.href = '#access'; }
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.classList.toggle('locked', CURRENT.plan === 'free' && b.dataset.tab !== 'mt');
+  });
+  document.getElementById('lockNote').classList.remove('show');
+  var tiltLocked = CURRENT.plan === 'free';
+  document.getElementById('tiltLockNote').classList.toggle('show', tiltLocked);
+  document.querySelectorAll('#tiltCard .tilt').forEach(function(c){ c.disabled = tiltLocked; });
+  if(tiltLocked){
+    document.getElementById('tiltResult').textContent = 'Tilt check is a Pro feature — upgrade to use it.';
+    document.getElementById('tiltResult').className = 'warn';
+  } else { tiltCheck(); }
+  ['free','pro','elite'].forEach(function(p){
+    var el = document.getElementById('your' + p.charAt(0).toUpperCase() + p.slice(1));
+    if(el) el.classList.toggle('show', CURRENT.plan === p);
+  });
+  document.getElementById('accessEmail').textContent = CURRENT.user && CURRENT.user.email ? CURRENT.user.email : 'Not signed in';
+  document.getElementById('accessPlan').textContent = PLAN_LABEL[CURRENT.plan] + (CURRENT.plan === 'free' ? ' (free)' : '');
+  var sub = CURRENT.subscription;
+  document.getElementById('accessSubNote').textContent = sub
+    ? ('Subscription status: ' + sub.status + (sub.stripe_customer_id ? ' — Stripe customer on file.' : ''))
+    : (CURRENT.user ? 'No active subscription found for this account — Free applies.' : 'Sign in to check your subscription.');
+  document.getElementById('setupBanner').classList.toggle('show', !SUPABASE_CONFIGURED);
+  document.getElementById('manageBtn').disabled = !CURRENT.user;
+  renderLiveSyncAuthState();
+  renderAccounts();
+}
+
+// ---- 6. Accounts: from mt_accounts in Supabase, never invented ----
+var ACCOUNTS = [];
+function fetchAccounts(){
+  if(!SESSION || !SESSION.user){ ACCOUNTS = []; renderAccounts(); return; }
+  var uid = encodeURIComponent(SESSION.user.id);
+  supa('/rest/v1/mt_accounts?user_id=eq.' + uid + '&select=id,broker,platform,login,server,created_at&order=created_at.asc', { method:'GET' })
+    .then(function(res){ ACCOUNTS = (res.ok && Array.isArray(res.body)) ? res.body : []; renderAccounts(); })
+    .catch(function(){ ACCOUNTS = []; renderAccounts(); });
+}
+// ---- Elite multi-account guard overview ----
+// Per-account guard settings (firm preset, account size, daily cap,
+// loss so far today) are saved in THIS browser only, keyed by the
+// Supabase account id. They are user-entered numbers, not a plan —
+// the plan itself is never stored locally. Synced guard settings
+// come with live account sync (see the roadmap).
+var GUARD_KEY = 'guarddesk_guard_overview_v1';
+function loadGuardSettings(){
+  try{ return JSON.parse(localStorage.getItem(GUARD_KEY) || '{}'); }catch(e){ return {}; }
+}
+function saveGuardSettings(s){
+  try{ localStorage.setItem(GUARD_KEY, JSON.stringify(s)); }catch(e){}
+}
+function guardFor(a){
+  var all = loadGuardSettings();
+  var g = all[a.id] || {};
+  if(!g.firm) g.firm = '';
+  if(!g.size) g.size = 100000;
+  if(g.cap === undefined || g.cap === null) g.cap = Math.round(g.size * 0.04);
+  if(g.loss === undefined || g.loss === null) g.loss = 0;
+  return g;
+}
+function setGuard(a, patch){
+  var all = loadGuardSettings();
+  var g = guardFor(a);
+  Object.keys(patch).forEach(function(k){ g[k] = patch[k]; });
+  all[a.id] = g;
+  saveGuardSettings(all);
+}
+function guardStatus(g){
+  if(g.cap > 0 && g.loss >= g.cap) return 'STOP';
+  if(g.cap > 0 && g.loss >= g.cap * 0.8) return 'Close to limit';
+  return 'OK';
+}
+function renderGuardOverview(){
+  var card = document.getElementById('guardOverviewCard');
+  var teaser = document.getElementById('guardTeaser');
+  if(!card) return;
+  if(CURRENT.plan !== 'elite'){
+    card.style.display = 'none';
+    if(teaser) teaser.style.display = (CURRENT.user && ACCOUNTS.length > 0) ? 'block' : 'none';
+    return;
+  }
+  if(teaser) teaser.style.display = 'none';
+  card.style.display = ACCOUNTS.length ? 'block' : 'none';
+  if(!ACCOUNTS.length) return;
+  var rows = document.getElementById('guardRows');
+  rows.innerHTML = '';
+  var totalCap = 0, totalLoss = 0, stopped = 0;
+  ACCOUNTS.forEach(function(a, i){
+    var g = guardFor(a);
+    totalCap += g.cap; totalLoss += g.loss;
+    var st = guardStatus(g);
+    if(st === 'STOP') stopped++;
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+    row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px';
+    var label = document.createElement('div');
+    label.style.cssText = 'flex:1;min-width:220px';
+    var stColor = st === 'STOP' ? '#fca5a5' : (st === 'Close to limit' ? '#fbbf24' : '#6ee7b7');
+    label.innerHTML = '<b>' + (i+1) + '. ' + (a.broker || '') + ' \u2014 ' + (a.login || '') + '</b><br>' +
+      '<span class="note">Cap $' + g.cap.toLocaleString() + ' \u2022 Loss so far $' + Number(g.loss).toLocaleString() +
+      ' \u2022 </span><b style="color:' + stColor + '">' + st + '</b>';
+    row.appendChild(label);
+    var firmSel = document.createElement('select');
+    firmSel.className = 'input'; firmSel.style.cssText = 'max-width:230px';
+    firmSel.innerHTML = '<option value="">Custom limit</option>' +
+      Object.keys(FIRM_PRESETS).map(function(k){ return '<option value="' + k + '"' + (g.firm === k ? ' selected' : '') + '>' + FIRM_PRESETS[k].name + '</option>'; }).join('');
+    firmSel.addEventListener('change', function(){
+      var patch = { firm: firmSel.value };
+      var pr = FIRM_PRESETS[firmSel.value];
+      if(pr){ patch.cap = Math.round(guardFor(a).size * pr.daily * 0.8); }
+      setGuard(a, patch); renderGuardOverview();
+    });
+    row.appendChild(firmSel);
+    var sizeIn = document.createElement('input');
+    sizeIn.className = 'input mono'; sizeIn.type = 'number'; sizeIn.min = '0'; sizeIn.step = '1000';
+    sizeIn.style.cssText = 'max-width:130px'; sizeIn.value = g.size; sizeIn.title = 'Account size ($)';
+    sizeIn.addEventListener('change', function(){
+      var size = parseFloat(sizeIn.value) || 0;
+      var patch = { size: size };
+      var pr = FIRM_PRESETS[guardFor(a).firm];
+      if(pr){ patch.cap = Math.round(size * pr.daily * 0.8); }
+      setGuard(a, patch); renderGuardOverview();
+    });
+    row.appendChild(sizeIn);
+    var capIn = document.createElement('input');
+    capIn.className = 'input mono'; capIn.type = 'number'; capIn.min = '0'; capIn.step = '1';
+    capIn.style.cssText = 'max-width:120px'; capIn.value = g.cap; capIn.title = 'Your daily loss cap ($)';
+    capIn.addEventListener('change', function(){ setGuard(a, { cap: parseFloat(capIn.value) || 0 }); renderGuardOverview(); });
+    row.appendChild(capIn);
+    var lossIn = document.createElement('input');
+    lossIn.className = 'input mono'; lossIn.type = 'number'; lossIn.min = '0'; lossIn.step = '1';
+    lossIn.style.cssText = 'max-width:120px'; lossIn.value = g.loss; lossIn.title = 'Loss so far today ($)';
+    lossIn.addEventListener('change', function(){ setGuard(a, { loss: parseFloat(lossIn.value) || 0 }); renderGuardOverview(); });
+    row.appendChild(lossIn);
+    rows.appendChild(row);
+  });
+  var totals = document.getElementById('guardTotals');
+  totals.innerHTML = '<b>' + ACCOUNTS.length + ' account' + (ACCOUNTS.length === 1 ? '' : 's') + ' guarded.</b> ' +
+    'Total daily caps: $' + totalCap.toLocaleString() + ' \u2022 Total loss so far: $' + totalLoss.toLocaleString() +
+    (stopped ? ' \u2022 <b style="color:#fca5a5">' + stopped + ' account' + (stopped === 1 ? '' : 's') + ' at STOP \u2014 do not trade ' + (stopped === 1 ? 'it' : 'them') + ' today.</b>' : ' \u2022 No account at its limit.');
+}
+document.getElementById('guardCsvBtn').addEventListener('click', function(){
+  if(CURRENT.plan !== 'elite') return;
+  var lines = ['Account,Broker,Platform,Firm preset,Account size ($),Daily cap ($),Loss so far today ($),Status'];
+  ACCOUNTS.forEach(function(a, i){
+    var g = guardFor(a);
+    var pr = FIRM_PRESETS[g.firm];
+    function q(v){ return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; }
+    lines.push([(i+1) + ' ' + (a.login || ''), a.broker || '', a.platform || '', pr ? pr.name : 'Custom', g.size, g.cap, g.loss, guardStatus(g)].map(q).join(','));
+  });
+  var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url; link.download = 'guarddesk-guard-report.csv';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+
+function renderAccounts(){
+  var wrap = document.getElementById('accountsList');
+  var pill = document.getElementById('accountsPill');
+  if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; renderGuardOverview(); return; }
+  pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
+  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — live sync is in testing and not enabled for customer accounts yet, so this is the account record only.</p>'; renderGuardOverview(); return; }
+  wrap.innerHTML = '';
+  ACCOUNTS.forEach(function(a, i){
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+    var span = document.createElement('span');
+    span.className = 'mono';
+    span.textContent = (i+1) + '. ' + (a.broker || '') + ' — ' + (a.platform || '') + ' — ' + (a.login || '');
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-ghost'; btn.type = 'button'; btn.textContent = 'Remove';
+    btn.addEventListener('click', function(){
+      if(!a.id) return;
+      supa('/rest/v1/mt_accounts?id=eq.' + encodeURIComponent(a.id), { method:'DELETE' })
+        .then(function(){ fetchAccounts(); });
+    });
+    row.appendChild(span); row.appendChild(btn);
+    wrap.appendChild(row);
+  });
+  renderGuardOverview();
+}
+document.getElementById('addAccountBtn').addEventListener('click', function(){
+  var note = document.getElementById('accountsNote');
+  if(!CURRENT.user){ note.textContent = 'Sign in first to add an account.'; return; }
+  if(!SUPABASE_CONFIGURED){ note.textContent = 'Sign-in is not set up yet.'; return; }
+  var broker = document.getElementById('acctBroker').value.trim();
+  var platform = document.getElementById('acctPlatform').value.trim();
+  var login = document.getElementById('acctLogin').value.trim();
+  var server = document.getElementById('acctServer').value.trim();
+  if(!broker || !login){ note.textContent = 'Enter both a broker and an account login / nickname.'; return; }
+  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Upgrade to Pro to add more.'; return; }
+  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Upgrade to Elite for unlimited accounts.'; return; }
+  // Pro cap above is browser-only (owner-confirmed limit: 5, 2026-12-08).
+  // Enforce it server-side too before launch — a signed-in user could
+  // otherwise add accounts straight to the mt_accounts table.
+  supa('/rest/v1/mt_accounts', { method:'POST', body:JSON.stringify({ user_id:CURRENT.user.id, broker:broker, platform:platform || null, login:login, server:server || null }) })
+    .then(function(res){
+      if(!res.ok){ note.textContent = 'Could not save the account: ' + authErrorText(res); return; }
+      document.getElementById('acctBroker').value = '';
+      document.getElementById('acctPlatform').value = '';
+      document.getElementById('acctLogin').value = '';
+      document.getElementById('acctServer').value = '';
+      note.textContent = 'Account saved. Live sync is in testing and not enabled for customer accounts yet — this is the account record only.';
+      fetchAccounts();
+    })
+    .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
+});
+document.getElementById('manageBtn').addEventListener('click', function(){
+  var noteEl = document.getElementById('manageNote');
+  if(!SESSION || !SESSION.access_token){ noteEl.textContent = 'Sign in first to manage your subscription.'; return; }
+  noteEl.textContent = 'Opening the Stripe Customer Portal\u2026';
+  // Calls the create-portal-session edge function (deployed separately).
+  // It verifies the signed-in user server-side and returns a portal URL.
+  // If the function is not deployed yet, this fails gracefully below.
+  supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
+    .then(function(res){
+      if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
+      noteEl.textContent = 'The portal could not be opened \u2014 the portal session function is not deployed yet. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    })
+    .catch(function(){
+      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    });
+});
+
+
+// ---- Live account sync proof (testing, allowlisted server-side) ----
+// The browser only calls the Supabase edge function with the signed-in
+// user's token. No MetaApi token, password or account id is in this page.
+function liveMoney(value, currency){
+  var n = Number(value);
+  if(!isFinite(n)) return '—';
+  var prefix = (!currency || currency === 'USD') ? '$' : (currency + ' ');
+  return (n < 0 ? '-' : '') + prefix + Math.abs(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function liveNum(value, digits){
+  var n = Number(value);
+  return isFinite(n) ? n.toLocaleString(undefined, {minimumFractionDigits:digits, maximumFractionDigits:digits}) : '—';
+}
+function liveTime(value){
+  if(!value) return '—';
+  var d = new Date(value);
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleString();
+}
+function liveRow(title, detail, right, rightColor){
+  var row = document.createElement('div');
+  row.className = 'acct-row';
+  row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;justify-content:space-between';
+  var left = document.createElement('div');
+  left.style.cssText = 'flex:1;min-width:220px';
+  var b = document.createElement('b');
+  b.textContent = title;
+  var span = document.createElement('span');
+  span.className = 'note';
+  span.textContent = detail;
+  left.appendChild(b);
+  left.appendChild(document.createElement('br'));
+  left.appendChild(span);
+  row.appendChild(left);
+  if(right !== undefined && right !== null){
+    var r = document.createElement('b');
+    r.className = 'mono';
+    r.textContent = right;
+    if(rightColor) r.style.color = rightColor;
+    row.appendChild(r);
+  }
+  return row;
+}
+function clearLiveSyncData(){
+  var stats = document.getElementById('liveSyncStats');
+  var details = document.getElementById('liveSyncDetails');
+  if(stats) stats.style.display = 'none';
+  if(details) details.style.display = 'none';
+  var meta = document.getElementById('liveSyncMeta');
+  if(meta) meta.textContent = '';
+}
+function renderLiveSyncAuthState(){
+  var note = document.getElementById('liveSyncNote');
+  if(!note) return;
+  if(!CURRENT.user){
+    clearLiveSyncData();
+    note.textContent = 'Sign in first to load the live account test.';
+  } else if(note.textContent.indexOf('Sign in first') === 0){
+    note.textContent = 'Signed in. Load the live account test when the account is deployed and connected.';
+  }
+}
+function renderLiveSync(data){
+  var account = data.account || {};
+  var positions = Array.isArray(data.positions) ? data.positions : [];
+  var orders = Array.isArray(data.orders) ? data.orders : [];
+  var closed = Array.isArray(data.closedTrades) ? data.closedTrades : [];
+  var currency = account.currency || 'USD';
+  document.getElementById('liveBalance').textContent = liveMoney(account.balance, currency);
+  document.getElementById('liveEquity').textContent = liveMoney(account.equity, currency);
+  document.getElementById('liveFreeMargin').textContent = liveMoney(account.freeMargin, currency);
+  document.getElementById('liveOpenCount').textContent = String(positions.length);
+  document.getElementById('liveSyncStats').style.display = 'grid';
+  document.getElementById('liveSyncDetails').style.display = 'block';
+  var metaBits = [];
+  if(account.broker) metaBits.push(account.broker);
+  if(account.server) metaBits.push(account.server);
+  if(account.login) metaBits.push('login ' + account.login);
+  if(account.leverage) metaBits.push('leverage 1:' + account.leverage);
+  metaBits.push(account.tradeAllowed === false ? 'read-only confirmed' : 'read-only status not confirmed');
+  if(orders.length) metaBits.push(orders.length + ' pending order' + (orders.length === 1 ? '' : 's'));
+  if(data.fetchedAt) metaBits.push('loaded ' + liveTime(data.fetchedAt));
+  document.getElementById('liveSyncMeta').textContent = metaBits.join(' • ');
+  var posWrap = document.getElementById('livePositionsList');
+  posWrap.innerHTML = '';
+  if(!positions.length){
+    posWrap.innerHTML = '<p class="note">No open positions right now.</p>';
+  } else {
+    positions.forEach(function(pos){
+      var side = String(pos.type || '').replace('POSITION_TYPE_', '');
+      var profit = Number(pos.profit);
+      posWrap.appendChild(liveRow(
+        (pos.symbol || 'Position') + (side ? ' ' + side : '') + ' ' + liveNum(pos.volume, 2),
+        'Open ' + liveNum(pos.openPrice, 2) + ' • Current ' + liveNum(pos.currentPrice, 2) + ' • Since ' + liveTime(pos.time),
+        liveMoney(profit, currency),
+        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
+      ));
+    });
+  }
+  var closedWrap = document.getElementById('liveClosedList');
+  closedWrap.innerHTML = '';
+  if(!closed.length){
+    closedWrap.innerHTML = '<p class="note">No closed trades found in the last 30 days.</p>';
+  } else {
+    closed.forEach(function(trade){
+      var profit = Number(trade.profit);
+      closedWrap.appendChild(liveRow(
+        (trade.symbol || 'Trade') + (trade.side ? ' ' + trade.side : '') + ' ' + liveNum(trade.volume, 2),
+        liveTime(trade.entryTime) + ' → ' + liveTime(trade.exitTime) + ' • ' + liveNum(trade.entryPrice, 2) + ' → ' + liveNum(trade.exitPrice, 2),
+        liveMoney(profit, currency),
+        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
+      ));
+    });
+  }
+}
+document.getElementById('liveSyncBtn').addEventListener('click', function(){
+  var btn = document.getElementById('liveSyncBtn');
+  var note = document.getElementById('liveSyncNote');
+  if(!SESSION || !SESSION.access_token || !CURRENT.user){
+    clearLiveSyncData();
+    note.textContent = 'Sign in first to load the live account test.';
+    var auth = document.getElementById('auth');
+    if(auth && auth.scrollIntoView) auth.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Loading live account…';
+  note.textContent = 'Loading read-only live account data…';
+  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify({}) })
+    .then(function(res){
+      if(res.ok && res.body && res.body.account){
+        renderLiveSync(res.body);
+        note.textContent = 'Live account loaded. This is a testing panel, not a public live feature yet.';
+        return;
+      }
+      clearLiveSyncData();
+      if(res.status === 403){
+        note.textContent = 'Live sync is in testing and not enabled for this account yet. Your account records above stay records only until sync is enabled for your account.';
+      } else if(res.status === 404){
+        note.textContent = 'Live sync testing is not deployed yet. The panel is ready, but the server function still needs to be switched on.';
+      } else if(res.status === 401){
+        note.textContent = 'Your session has expired. Sign in again, then load the live account.';
+      } else if(res.status === 502){
+        note.textContent = (res.body && res.body.error) ? res.body.error : 'Live account is not connected or deployed yet. Deploy it for the trading session, wait until it shows connected, then try again.';
+      } else {
+        note.textContent = 'Could not load the live account right now. Try again in a minute.';
+      }
+    })
+    .catch(function(){
+      clearLiveSyncData();
+      note.textContent = 'Could not reach live sync right now. Check your connection and try again.';
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = 'Load live account';
+    });
+});
+
+// ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if(CURRENT.plan === 'free' && btn.dataset.tab !== 'mt'){
+      document.getElementById('lockNote').classList.add('show');
+      var ln = document.getElementById('lockNote');
+      if(ln.scrollIntoView) ln.scrollIntoView({behavior:'smooth', block:'nearest'});
+      return;
+    }
+    document.getElementById('lockNote').classList.remove('show');
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+// Risk Lab v4 logic, rebuilt: user-entered demo balance, no live connection
+var SPECS={"EURUSD":{tick_size:0.00001,contract_size:100000,digits:5,min_lot:0.01,lot_step:0.01},"GBPUSD":{tick_size:0.00001,contract_size:100000,digits:5,min_lot:0.01,lot_step:0.01},"USDJPY":{tick_size:0.001,contract_size:100000,digits:3,min_lot:0.01,lot_step:0.01},"XAUUSD":{tick_size:0.01,contract_size:100,digits:3,min_lot:0.01,lot_step:0.01}};
+var toggle="equity";
+function baseValue(){
+  var v=parseFloat(document.getElementById('baseInput').value)||0;
+  return v;
+}
+function calculate(){
+  var symbol=document.getElementById('symbol').value.toUpperCase().trim();
+  var riskPct=parseFloat(document.getElementById('riskPct').value)||0;
+  var slPips=parseFloat(document.getElementById('slPips').value)||0;
+  var base=baseValue();
+  document.getElementById('liveBox').textContent='Balance: $'+base.toFixed(2)+' \u2022 Equity: $'+base.toFixed(2)+' (demo)';
+  var guard=document.getElementById('marginGuard');
+  if(base<=0){guard.style.display='block';return;}
+  guard.style.display='none';
+  var spec=SPECS[symbol];
+  if(!spec){document.getElementById('specSource').textContent='Unknown symbol — using EURUSD-style specs.';spec=SPECS['EURUSD'];}
+  else{document.getElementById('specSource').textContent='tick: '+spec.tick_size+'  contract: '+spec.contract_size+'  digits: '+spec.digits+'  min: '+spec.min_lot+'  step: '+spec.lot_step;}
+  var riskAmount=base*(riskPct/100);
+  var pipSize=(spec.digits===3||spec.digits===5)?spec.tick_size*10:spec.tick_size;
+  var pipValuePerLot=pipSize*spec.contract_size;
+  var lot=riskAmount/(slPips*pipValuePerLot);
+  if(!isFinite(lot)||lot<=0)lot=0;
+  var displayLot=lot<0.01?lot.toFixed(4):lot.toFixed(2);
+  document.getElementById('lotResult').textContent=displayLot;
+  var warnBox=document.getElementById('warnBox');
+  if(lot>0&&lot<spec.min_lot){warnBox.style.display='block';warnBox.textContent='Below min lot — will round to '+spec.lot_step+'.';}
+  else{warnBox.style.display='none';}
+  document.getElementById('riskAmt').textContent='$'+riskAmount.toFixed(2);
+  document.getElementById('pipVal').textContent='$'+pipValuePerLot.toFixed(2);
+  document.getElementById('baseUsed').textContent=toggle+' $'+base.toFixed(2);
+}
+['symbol','riskPct','slPips','baseInput'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', calculate);
+});
+document.getElementById('toggle').addEventListener('click', function(e){
+  if(e.target.dataset.v){toggle=e.target.dataset.v;
+    document.querySelectorAll('#toggle button').forEach(function(b){b.classList.remove('active');});
+    e.target.classList.add('active');calculate();}
+});
+// Prop Guard
+function propCheck(){
+  var limit=parseFloat(document.getElementById('dailyLimit').value)||0;
+  var loss=parseFloat(document.getElementById('todayLoss').value)||0;
+  var el=document.getElementById('propResult');
+  if(limit>0&&loss>=limit){el.className='warn error';el.textContent='STOP — daily loss limit reached ($'+loss.toFixed(2)+' of $'+limit.toFixed(2)+'). Do not trade today.';}
+  else{el.className='warn ok';el.textContent='Within your daily limit ($'+loss.toFixed(2)+' of $'+limit.toFixed(2)+'). Trade your plan — and stop if you hit it.';}
+}
+document.getElementById('dailyLimit').addEventListener('input', propCheck);
+document.getElementById('todayLoss').addEventListener('input', propCheck);
+// Prop-firm presets: fill in the firm's daily/max loss, set the trader's
+// own cap at 80% of the firm's daily limit. Figures checked 2026-12-08;
+// firms change their rules, so the page tells traders to check.
+var FIRM_PRESETS={ftmo:{name:'FTMO — 2-Step Challenge',daily:0.05,max:0.10},fundednext:{name:'FundedNext — Stellar 2-Step',daily:0.05,max:0.10},'the5ers-hs':{name:'The5ers — High Stakes',daily:0.05,max:0.10},'the5ers-growth':{name:'The5ers — Growth, 1-Step',daily:0.03,max:0.06}};
+function applyFirmPreset(){
+  var sel=document.getElementById('firmPreset'); if(!sel) return;
+  var size=parseFloat(document.getElementById('guardAccountSize').value)||0;
+  var el=document.getElementById('firmLimits');
+  var p=FIRM_PRESETS[sel.value];
+  if(!p){ el.textContent=''; return; }
+  var firmDaily=size*p.daily, firmMax=size*p.max, ownCap=Math.round(firmDaily*0.8);
+  el.textContent=p.name+': firm daily limit $'+firmDaily.toLocaleString()+', firm max loss $'+firmMax.toLocaleString()+'. Your cap is set to 80% of the firm daily limit: $'+ownCap.toLocaleString()+'.';
+  document.getElementById('dailyLimit').value=ownCap;
+  propCheck();
+}
+document.getElementById('firmPreset').addEventListener('change', applyFirmPreset);
+document.getElementById('guardAccountSize').addEventListener('input', applyFirmPreset);
+function tiltCheck(){
+  var any=false;
+  document.querySelectorAll('.tilt').forEach(function(c){if(c.checked)any=true;});
+  var el=document.getElementById('tiltResult');
+  if(any){el.className='warn error';el.textContent='TILT — do not trade right now. Step away, come back with a clear head.';}
+  else{el.className='warn ok';el.textContent='No tilt signals ticked. If that changes, step away.';}
+}
+document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('change', tiltCheck);});
+calculate();propCheck();tiltCheck();applyFirmPreset();
+if(!SUPABASE_CONFIGURED){
+  setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', '');
+}
+applyPlan();
+if(SESSION && SESSION.user){ refreshPlan(); }
+</script>
+</body>
+</html>
