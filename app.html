@@ -200,7 +200,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <nav class="navlinks">
 <a href="#access">Dashboard</a><a href="#risklab">Risk Lab</a><a href="#propguard">Prop Guard</a><a href="#accounts">Accounts</a><a href="#platforms">Platforms</a><a href="index.html">Landing page</a>
 </nav>
-<a class="btn btn-primary" href="index.html#pricing" id="headerCta">Get GuardDesk</a>
+<a class="btn btn-primary" href="#access" id="headerCta">Get Pro — $19/month</a>
 </div>
 </header>
 <main>
@@ -235,11 +235,12 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <p><b>Signed in as: <span id="accessEmail">Not signed in</span></b></p>
 <p style="margin-top:6px"><b>Current plan: <span id="accessPlan">Free</span></b> <span class="note" id="accessPlanNote">— checked from your Supabase subscription, not from a link.</span></p>
 <p class="note" id="accessSubNote" style="margin-top:6px"></p>
+<div id="upgradeBox" style="margin-top:16px"></div>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn" id="manageBtn" type="button" disabled title="Sign in to manage your subscription">Manage / cancel subscription</button>
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
-<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel opens the Stripe Customer Portal. Sign in first. If the portal does not open, the portal session function has not been deployed yet — until then, to cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support.</p>
+<p class="note" id="manageNote" style="margin-top:12px">Manage / cancel and plan changes open the Stripe Customer Portal. Changing plan there updates your existing subscription — Stripe charges only the prorated difference for the rest of the current period. Sign in first.</p>
 </div>
 <div class="card" id="liveSyncCard" style="margin-top:16px">
 <h3>Live account sync — testing <span class="pill">Testing</span></h3>
@@ -291,7 +292,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <button class="btn" id="guardCsvBtn" type="button">Download guard report (CSV)</button>
 </div>
 </div>
-<p class="note" id="guardTeaser" style="margin-top:12px;display:none">Elite adds a multi-account guard overview — every account's daily cap and loss so far on one screen, plus a downloadable guard report. <a href="index.html#pricing">See Elite — $49/month</a></p>
+<p class="note" id="guardTeaser" style="margin-top:12px;display:none">Elite adds a multi-account guard overview — every account's daily cap and loss so far on one screen, plus a downloadable guard report. <a href="#access">Upgrade in My access — Elite is $49/month total</a></p>
 </section>
 
 <section id="risklab" class="wrap">
@@ -380,7 +381,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 </div>
 <div class="card" id="tiltCard">
 <h3>Tilt check — answer honestly</h3>
-<div class="lock-note" id="tiltLockNote" style="margin:0 0 12px">The tilt check is part of full Prop Guard, included with <b>Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="index.html#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
+<div class="lock-note" id="tiltLockNote" style="margin:0 0 12px">The tilt check is part of full Prop Guard, included with <b>Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#access">Upgrade in My access</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <p class="note" style="margin-bottom:12px">Tick any that are true right now. One tick is enough to pause.</p>
 <label class="check"><input type="checkbox" class="tilt"> I am trading to win back a loss.</label>
 <label class="check"><input type="checkbox" class="tilt"> I just broke my plan / moved a stop loss.</label>
@@ -412,7 +413,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <button class="tab" data-tab="futures">Futures</button>
 <button class="tab" data-tab="ibkr">IBKR / Stocks</button>
 </div>
-<div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="index.html#pricing">See pricing</a> or <a href="#auth">sign in</a> to unlock it.</div>
+<div class="lock-note" id="lockNote">This platform is included with <b>GuardDesk Pro ($19/month)</b> and <b>Elite ($49/month)</b>. <a href="#access">Upgrade in My access</a> or <a href="#auth">sign in</a> to unlock it.</div>
 <div class="card">
 <div class="tabpanel active" id="tab-mt">
 <h3>MT4 / MT5</h3>
@@ -612,13 +613,73 @@ function refreshPlan(){
 
 // ---- 5. Gating: Free = Risk Lab + MT4/MT5 only ----
 var PLAN_LABEL = { free:'Free', pro:'Pro', elite:'Elite' };
+// Plan-aware upgrade area in My access. Free users get the Stripe
+// payment links; Pro users NEVER see the Elite payment link (that
+// would start a second subscription) — they upgrade through the
+// Stripe Customer Portal, which updates the existing subscription
+// and charges only the prorated difference, then $49/month total.
+function renderUpgradeBox(){
+  var box = document.getElementById('upgradeBox');
+  if(!box) return;
+  box.innerHTML = '';
+  if(CURRENT.plan === 'free'){
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';
+    var pro = document.createElement('a');
+    pro.className = 'btn btn-primary';
+    pro.href = 'https://buy.stripe.com/dRm14n7Y556X8QabHM9k403';
+    pro.textContent = 'Get Pro \u2014 $19/month';
+    var elite = document.createElement('a');
+    elite.className = 'btn btn-purple';
+    elite.href = 'https://buy.stripe.com/8x28wP4LTdDt8QafY29k402';
+    elite.textContent = 'Get Elite \u2014 $49/month';
+    wrap.appendChild(pro); wrap.appendChild(elite);
+    box.appendChild(wrap);
+    var note = document.createElement('p');
+    note.className = 'note'; note.style.marginTop = '10px';
+    note.textContent = 'Pro unlocks all 7 platform tabs, full Prop Guard with the tilt check, and up to 5 accounts. Elite adds unlimited accounts, the multi-account guard overview and the CSV report. Create your GuardDesk account first, then check out with the same email so your payment can be matched to your account.';
+    box.appendChild(note);
+  } else if(CURRENT.plan === 'pro'){
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-purple'; btn.type = 'button'; btn.id = 'upgradeEliteBtn';
+    btn.textContent = 'Upgrade to Elite \u2014 $49/month total';
+    btn.addEventListener('click', function(){ openPortal('upgrade'); });
+    box.appendChild(btn);
+    var pnote = document.createElement('p');
+    pnote.className = 'note'; pnote.style.marginTop = '10px';
+    pnote.textContent = 'Opens the Stripe Customer Portal \u2014 choose Update plan, then Elite. Stripe charges only the prorated difference between Pro and Elite for the rest of your current period, then $49/month total. Never $19 + $49, and no second subscription.';
+    box.appendChild(pnote);
+  } else {
+    var enote = document.createElement('p');
+    enote.className = 'note';
+    enote.textContent = 'Elite is active \u2014 unlimited accounts, multi-account guard overview and CSV report are unlocked. Use Manage / cancel below for billing changes.';
+    box.appendChild(enote);
+  }
+}
+function openPortal(mode){
+  var noteEl = document.getElementById('manageNote');
+  if(!SESSION || !SESSION.access_token){ noteEl.textContent = 'Sign in first to manage your subscription.'; return; }
+  noteEl.textContent = mode === 'upgrade'
+    ? 'Opening the Stripe Customer Portal \u2014 choose Update plan, then Elite. You pay only the prorated difference now, then $49/month total.'
+    : 'Opening the Stripe Customer Portal\u2026';
+  supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
+    .then(function(res){
+      if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
+      noteEl.textContent = 'The portal could not be opened. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    })
+    .catch(function(){
+      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+    });
+}
 function applyPlan(){
   var badge = document.getElementById('planBadge');
   badge.textContent = CURRENT.plan === 'free' ? 'Free plan' : PLAN_LABEL[CURRENT.plan] + ' unlocked';
   badge.className = 'plan-badge' + (CURRENT.plan === 'free' ? '' : ' ' + CURRENT.plan);
   var cta = document.getElementById('headerCta');
-  if(CURRENT.plan === 'free'){ cta.textContent = 'Get GuardDesk'; cta.href = 'index.html#pricing'; }
-  else { cta.textContent = 'Your plan: ' + PLAN_LABEL[CURRENT.plan]; cta.href = '#access'; }
+  if(CURRENT.plan === 'free'){ cta.textContent = 'Get Pro \u2014 $19/month'; cta.href = '#access'; }
+  else if(CURRENT.plan === 'pro'){ cta.textContent = 'Upgrade to Elite'; cta.href = '#access'; }
+  else { cta.textContent = 'Your plan: Elite'; cta.href = '#access'; }
+  renderUpgradeBox();
   document.querySelectorAll('.tab').forEach(function(b){
     b.classList.toggle('locked', CURRENT.plan === 'free' && b.dataset.tab !== 'mt');
   });
@@ -809,8 +870,8 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
   var login = document.getElementById('acctLogin').value.trim();
   var server = document.getElementById('acctServer').value.trim();
   if(!broker || !login){ note.textContent = 'Enter both a broker and an account login / nickname.'; return; }
-  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Upgrade to Pro to add more.'; return; }
-  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Upgrade to Elite for unlimited accounts.'; return; }
+  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Get Pro in My access above to add more.'; return; }
+  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Use Upgrade to Elite in My access above for unlimited accounts \u2014 $49/month total, prorated difference only.'; return; }
   // Pro cap above is browser-only (owner-confirmed limit: 5, 2026-12-08).
   // Enforce it server-side too before launch — a signed-in user could
   // otherwise add accounts straight to the mt_accounts table.
@@ -826,22 +887,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
     })
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
 });
-document.getElementById('manageBtn').addEventListener('click', function(){
-  var noteEl = document.getElementById('manageNote');
-  if(!SESSION || !SESSION.access_token){ noteEl.textContent = 'Sign in first to manage your subscription.'; return; }
-  noteEl.textContent = 'Opening the Stripe Customer Portal\u2026';
-  // Calls the create-portal-session edge function (deployed separately).
-  // It verifies the signed-in user server-side and returns a portal URL.
-  // If the function is not deployed yet, this fails gracefully below.
-  supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
-    .then(function(res){
-      if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
-      noteEl.textContent = 'The portal could not be opened \u2014 the portal session function is not deployed yet. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
-    })
-    .catch(function(){
-      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
-    });
-});
+document.getElementById('manageBtn').addEventListener('click', function(){ openPortal('manage'); });
 
 
 // ---- Live account sync proof (testing, allowlisted server-side) ----
