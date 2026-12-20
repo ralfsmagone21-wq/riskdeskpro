@@ -961,6 +961,59 @@ function clearLiveSyncData(){
   var meta = document.getElementById('liveSyncMeta');
   if(meta) meta.textContent = '';
 }
+function renderLiveSync(data){
+  var account = data.account || {};
+  var positions = Array.isArray(data.positions) ? data.positions : [];
+  var orders = Array.isArray(data.orders) ? data.orders : [];
+  var closed = Array.isArray(data.closedTrades) ? data.closedTrades : [];
+  var currency = account.currency || 'USD';
+  document.getElementById('liveBalance').textContent = liveMoney(account.balance, currency);
+  document.getElementById('liveEquity').textContent = liveMoney(account.equity, currency);
+  document.getElementById('liveFreeMargin').textContent = liveMoney(account.freeMargin, currency);
+  document.getElementById('liveOpenCount').textContent = String(positions.length);
+  document.getElementById('liveSyncStats').style.display = 'grid';
+  document.getElementById('liveSyncDetails').style.display = 'block';
+  var metaBits = [];
+  if(account.broker) metaBits.push(account.broker);
+  if(account.server) metaBits.push(account.server);
+  if(account.login) metaBits.push('login ' + account.login);
+  if(account.leverage) metaBits.push('leverage 1:' + account.leverage);
+  metaBits.push(account.tradeAllowed === false ? 'read-only confirmed' : 'read-only status not confirmed');
+  if(orders.length) metaBits.push(orders.length + ' pending order' + (orders.length === 1 ? '' : 's'));
+  if(data.fetchedAt) metaBits.push('loaded ' + liveTime(data.fetchedAt));
+  document.getElementById('liveSyncMeta').textContent = metaBits.join(' • ');
+  var posWrap = document.getElementById('livePositionsList');
+  posWrap.innerHTML = '';
+  if(!positions.length){
+    posWrap.innerHTML = '<p class="note">No open positions right now.</p>';
+  } else {
+    positions.forEach(function(pos){
+      var side = String(pos.type || '').replace('POSITION_TYPE_', '');
+      var profit = Number(pos.profit);
+      posWrap.appendChild(liveRow(
+        (pos.symbol || 'Position') + (side ? ' ' + side : '') + ' ' + liveNum(pos.volume, 2),
+        'Open ' + liveNum(pos.openPrice, 2) + ' • Current ' + liveNum(pos.currentPrice, 2) + ' • Since ' + liveTime(pos.time),
+        liveMoney(profit, currency),
+        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
+      ));
+    });
+  }
+  var closedWrap = document.getElementById('liveClosedList');
+  closedWrap.innerHTML = '';
+  if(!closed.length){
+    closedWrap.innerHTML = '<p class="note">No closed trades found in the last 30 days.</p>';
+  } else {
+    closed.forEach(function(trade){
+      var profit = Number(trade.profit);
+      closedWrap.appendChild(liveRow(
+        (trade.symbol || 'Trade') + (trade.side ? ' ' + trade.side : '') + ' ' + liveNum(trade.volume, 2),
+        liveTime(trade.entryTime) + ' → ' + liveTime(trade.exitTime) + ' • ' + liveNum(trade.entryPrice, 2) + ' → ' + liveNum(trade.exitPrice, 2),
+        liveMoney(profit, currency),
+        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
+      ));
+    });
+  }
+}
 var CONNECTED = [];
 var CONNECT_POLL = { timer:null, password:'', payload:null, attempts:0 };
 function connectedCap(){
