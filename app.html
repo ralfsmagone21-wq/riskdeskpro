@@ -208,7 +208,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div class="badge"><b>GuardDesk app</b> — your tools, without the sales page</div>
 <h1>Guard the <em>daily limit.</em></h1>
 <p class="lede" style="margin-left:0">Sign in, check your plan, connect an MT4/MT5 account in the live-sync beta, size the trade and set your guard. Free signed-out limits apply until an active Pro or Elite subscription is checked on the server.</p>
-<div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
+<div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later.</div>
 </section>
 <section id="auth" class="wrap">
 <h2>Sign in</h2>
@@ -414,7 +414,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <li><b>Beta:</b> automatic trade logging — connect MT4/MT5 read-only in My access and load balance, equity, positions and recent closed trades. It stays beta until the customer connect test passes end to end. GuardDesk never places or closes trades.</li>
 <li><b>Planned:</b> guard reading live equity automatically instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR connections, which depend on what each platform allows a retail tool to do.</li>
 </ul>
-<p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
+<p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any third-party tool. GuardDesk monitors and warns; by design it never places or closes trades and never locks your terminal.</p>
 </div>
 </section>
 
@@ -685,10 +685,10 @@ function openPortal(mode){
   supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
     .then(function(res){
       if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
-      noteEl.textContent = 'The portal could not be opened. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+      noteEl.textContent = 'The portal could not be opened. To cancel or change a plan, reply to your Stripe receipt email from the email you used at checkout.';
     })
     .catch(function(){
-      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email or contact GuardDesk support with the email you used at checkout.';
+      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email from the email you used at checkout.';
     });
 }
 function applyPlan(){
