@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GUARDDESK — SECURE v2, LIVE.
+<!-- GUARDDESK — PREMIUM DESIGN DRAFT (not live). Based on secure v2.
      Plan unlock comes ONLY from Supabase: the signed-in user's row in the
      subscriptions table (tier + status = 'active'), checked over the API.
      There is NO URL-parameter unlock and NO locally stored plan in this file.
@@ -112,6 +112,84 @@ footer p{margin-bottom:8px}
 .auth-status.error{color:#fca5a5}
 .auth-status.ok{color:#6ee7b7}
 </style>
+
+<style id="premium-pass">
+:root{--bg:#07080c;--bg2:#0b0d13;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--border:rgba(255,255,255,.09);--text:#f5f7fa;--muted:#a7b0c0;--emerald:#10b981;--purple:#8b5cf6;--radius:20px}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(900px 520px at 18% -8%,rgba(16,185,129,.20),transparent 60%),
+ radial-gradient(900px 560px at 86% -12%,rgba(139,92,246,.22),transparent 60%),
+ radial-gradient(700px 500px at 50% 38%,rgba(59,130,246,.07),transparent 65%),
+ var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+::selection{background:rgba(16,185,129,.35)}
+.wrap{max-width:1140px;padding:0 28px}
+header{background:rgba(7,8,12,.72);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{padding:16px 0}
+.logo{font-size:21px}
+.logo svg{filter:drop-shadow(0 4px 14px rgba(139,92,246,.45))}
+.logo span{background:linear-gradient(92deg,#10b981,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{gap:22px;font-size:13.5px;font-weight:600}
+.navlinks a{transition:color .2s}
+.btn{border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(92deg,#10b981,#0ea5a4);border-color:transparent;color:#03130c;box-shadow:0 8px 28px rgba(16,185,129,.32)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(16,185,129,.45)}
+.btn-purple{background:linear-gradient(92deg,#8b5cf6,#6d28d9);border-color:transparent;box-shadow:0 8px 28px rgba(139,92,246,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.05)}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:6px}
+.hero{padding:96px 0 56px}
+.badge{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:9px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+h1{font-size:clamp(42px,6.4vw,72px);font-weight:900;letter-spacing:-.045em;line-height:1.02}
+h1 em{background:linear-gradient(92deg,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;line-height:1.65;max-width:760px}
+.cta .btn{padding:15px 28px;font-size:15px}
+.trust-strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;max-width:860px}
+.trust-strip span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:999px}
+.trust-strip b{color:#6ee7b7}
+section{padding:64px 0}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:850;letter-spacing:-.035em}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;margin-top:14px;background:linear-gradient(92deg,#10b981,#8b5cf6)}
+.hero h2::after{display:none}
+.sub{font-size:16.5px;line-height:1.65;margin-bottom:30px}
+.card,.price,.faq details{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.card{padding:26px}
+.feature{transition:transform .22s,border-color .22s,box-shadow .22s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.35);box-shadow:0 24px 52px rgba(0,0,0,.36),0 0 0 1px rgba(52,211,153,.12)}
+.feature h3{font-size:19px;letter-spacing:-.02em}
+.hero .feature h3{font-size:34px;font-weight:900;background:linear-gradient(92deg,#f5f7fa,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);padding:6px;border-radius:999px;width:fit-content;max-width:100%}
+.tab{border:0;background:transparent;border-radius:999px;padding:10px 16px;transition:all .2s}
+.tab.active{background:linear-gradient(92deg,#10b981,#8b5cf6);color:#fff;box-shadow:0 6px 20px rgba(139,92,246,.35)}
+.input,select{background:rgba(0,0,0,.32);border-color:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+.input:focus,select:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.16)}
+.toggle{border-radius:999px;padding:4px}
+.toggle button{border-radius:999px}
+.toggle button.active{background:linear-gradient(92deg,#10b981,#0ea5a4);color:#03130c}
+.result{font-size:56px;background:linear-gradient(92deg,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brokers span{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10);padding:9px 15px;transition:border-color .2s,transform .2s}
+.brokers span:hover{border-color:rgba(52,211,153,.4);transform:translateY(-1px)}
+table{font-size:14.5px}
+th{padding:14px 12px;color:#c4b5fd}
+td{padding:14px 12px;border-bottom-color:rgba(255,255,255,.07)}
+tr{transition:background .15s}
+tbody tr:hover,tr:hover{background:rgba(255,255,255,.025)}
+.price{padding:30px;gap:12px;transition:transform .22s,box-shadow .22s}
+.price:hover{transform:translateY(-5px)}
+.price.featured{border-color:rgba(52,211,153,.55);box-shadow:0 24px 60px rgba(16,185,129,.18),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.price.elite{border:1px solid rgba(167,139,250,.65);box-shadow:0 24px 60px rgba(139,92,246,.24),inset 0 1px 0 rgba(255,255,255,.08)}
+.price .amount{font-size:48px}
+.price li{margin-bottom:9px}
+.price li::marker{color:var(--emerald)}
+.faq details{padding:20px 22px;margin-bottom:12px}
+.faq summary{font-size:16px}
+footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
+.plan-badge{backdrop-filter:blur(8px)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise .7s ease both}
+.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero{padding:64px 0 40px}section{padding:48px 0}.tabs{border-radius:20px}.navlinks{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -133,6 +211,7 @@ footer p{margin-bottom:8px}
 <a class="btn btn-primary" href="#risklab">Try the free Risk Lab calculator</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
 </div>
+<div class="trust-strip"><span><b>Read-only</b> by design</span><span><b>Never</b> closes your trades</span><span>Payments via <b>Stripe</b></span><span>Free calculator — <b>no sign-up</b></span></div>
 <p class="note" style="margin-top:6px">Running 3 or more accounts? <b>Elite is $49/month flat</b> — $9.80 per account with 5 accounts, $4.90 with 10. One subscription, every account guarded.</p>
 <div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
 <div class="grid" style="max-width:780px;margin:28px auto 0;text-align:left">
