@@ -616,7 +616,7 @@ function supa(path, options){
   options = options || {};
   options.headers = supaHeaders(options.token || (SESSION && SESSION.access_token));
   return fetch(SUPABASE_URL + path, options).then(function(r){
-    return r.json().then(function(j){ return { ok:r.ok, status:r.status, body:j }; });
+    return r.text().then(function(txt){ var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){} return { ok:r.ok, status:r.status, body:j }; });
   });
 }
 function authErrorText(res){
