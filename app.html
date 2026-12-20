@@ -207,7 +207,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <section class="app-hero wrap">
 <div class="badge"><b>GuardDesk app</b> — your tools, without the sales page</div>
 <h1>Guard the <em>daily limit.</em></h1>
-<p class="lede" style="margin-left:0">Sign in, check your plan, load the live-sync test, size the trade and set your guard. Free signed-out limits apply until an active Pro or Elite subscription is checked on the server.</p>
+<p class="lede" style="margin-left:0">Sign in, check your plan, connect an MT4/MT5 account in the live-sync beta, size the trade and set your guard. Free signed-out limits apply until an active Pro or Elite subscription is checked on the server.</p>
 <div class="setup-note" id="setupBanner"><b>Sign-in is not available right now.</b> Please try again later, or contact support.</div>
 </section>
 <section id="auth" class="wrap">
@@ -243,12 +243,29 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <p class="note" id="manageNote" style="margin-top:12px">Manage / cancel and plan changes open the Stripe Customer Portal. Changing plan there updates your existing subscription — Stripe charges only the prorated difference for the rest of the current period. Sign in first.</p>
 </div>
 <div class="card" id="liveSyncCard" style="margin-top:16px">
-<h3>Live account sync — testing <span class="pill">Testing</span></h3>
-<p class="note" style="margin:8px 0 12px">Read-only live sync is being tested on the owner’s account. It is not a public live feature yet: customer account records above stay records only until sync is enabled for your account. GuardDesk never places or closes trades.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn btn-primary" id="liveSyncBtn" type="button">Load live account</button>
+<h3>Connected MT accounts <span class="pill">Beta</span></h3>
+<p class="note" style="margin:8px 0 12px">Connect MT4/MT5 read-only with your <b>investor password</b> — never your master password. GuardDesk reads balance, equity, open positions and recent closed trades; it never places or closes trades. Live sync is in beta and switches on per account after setup, so it is not fully live for everyone yet.</p>
+<p class="note" style="margin:8px 0 12px"><b>Connected live accounts</b> are different from account records below. Working beta caps: Free 0 connected, Pro 1 connected, Elite up to 5 connected. Account records stay Free 1 / Pro 5 / Elite unlimited. Deploy only for your trading session, then undeploy to stop the hourly meter.</p>
+<div id="connectedAccountsList"><p class="note">Sign in to see connected MT accounts.</p></div>
+<p class="note" id="connectedNote" style="margin-top:12px">Sign in with Pro or Elite to connect an MT account.</p>
+<div id="connectForm" style="margin-top:16px">
+<h3 style="font-size:16px">Connect MT4/MT5 (beta)</h3>
+<div class="row" style="margin-top:12px">
+<div><label class="label" for="connectPlatform">Platform</label><select id="connectPlatform" class="input"><option value="mt5" selected>MT5</option><option value="mt4">MT4</option></select></div>
+<div><label class="label" for="connectBroker">Broker label (optional)</label><input id="connectBroker" class="input" type="text" placeholder="e.g. QuoMarkets" autocomplete="off"></div>
 </div>
-<p class="note" id="liveSyncNote" style="margin-top:12px">Sign in first to load the live account test.</p>
+<div class="row" style="margin-top:14px">
+<div><label class="label" for="connectServer">Broker server (exact name)</label><input id="connectServer" class="input" type="text" placeholder="e.g. TradeQuo-Server" autocomplete="off"></div>
+<div><label class="label" for="connectLogin">MT login (digits)</label><input id="connectLogin" class="input mono" type="text" inputmode="numeric" placeholder="e.g. 12345678" autocomplete="off"></div>
+</div>
+<div style="margin-top:14px"><label class="label" for="connectInvestorPassword">Investor (read-only) password — never your master password</label><input id="connectInvestorPassword" class="input" type="password" placeholder="Investor password only" autocomplete="off"></div>
+<p class="note" style="margin-top:10px">Your investor password is sent over HTTPS to GuardDesk's server function and then to MetaApi to create the read-only connection. GuardDesk does not store it in this browser or its database. While broker settings are detected, keep this tab open; the password is held only in this tab's memory until connecting finishes, then cleared.</p>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" id="connectAccountBtn" type="button">Connect read-only account</button>
+</div>
+<p class="note" id="connectNote" style="margin-top:12px"></p>
+</div>
+<p class="note" id="liveSyncNote" style="margin-top:12px">Load live data from a connected account above.</p>
 <p class="note" id="liveSyncMeta" style="margin-top:6px"></p>
 <div id="liveSyncStats" style="display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
 <div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="label">Balance</div><div class="mono" id="liveBalance" style="font-size:22px;font-weight:800">—</div></div>
@@ -267,7 +284,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 
 <section id="accounts" class="wrap">
 <h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
-<p class="sub">Trading accounts linked to your GuardDesk account. Live sync is in testing on the owner’s account and is not enabled for customer accounts yet — accounts you add here are records only until sync is enabled for your account, with no live balance or equity shown here. They are stored on your account, not in this browser.</p>
+<p class="sub">Account records linked to your GuardDesk account. Records are labels for your guard overview; they do not load live balance or equity. Connected live MT accounts are separate, in My access above (beta caps: Pro 1 connected, Elite up to 5 connected).</p>
 <div class="card">
 <div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
 <div class="row" style="margin-top:14px">
@@ -281,7 +298,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
 </div>
-<p class="note" id="accountsNote" style="margin-top:12px">Free includes 1 account, Pro includes up to 5 accounts, and Elite includes unlimited accounts.</p>
+<p class="note" id="accountsNote" style="margin-top:12px">Account records: Free 1, Pro up to 5, Elite unlimited. Connected live MT accounts (beta): Free 0, Pro 1, Elite up to 5.</p>
 </div>
 <div class="card" id="guardOverviewCard" style="margin-top:16px;display:none">
 <h3>Multi-account guard overview <span class="pill" style="border-color:var(--purple);color:#c4b5fd">Elite</span></h3>
@@ -356,7 +373,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 
 <section id="propguard" class="wrap">
 <h2>Prop Guard — the daily-loss monitor</h2>
-<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Prop Guard monitors and warns; it never closes your trades or locks your terminal — your account stays fully under your control. Automatic trade logging from your connected MT4/MT5 account is on the roadmap, and the details are written out below — not hidden.</p>
+<p class="sub">Set a daily loss limit before you trade. If today's loss reaches it, Prop Guard tells you to stop — that is the point. Prop Guard monitors and warns; it never closes your trades or locks your terminal — your account stays fully under your control. Automatic trade logging from a connected MT4/MT5 account is in beta in My access above; until the customer connect test passes, treat it as testing, not a finished live feature.</p>
 <div class="grid2">
 <div class="card">
 <h3>Daily loss check</h3>
@@ -394,8 +411,8 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <h3>Prop Guard roadmap — what it does today, and what is next</h3>
 <ul style="margin:10px 0 10px 20px;color:var(--muted)">
 <li><b>Live today:</b> daily-loss monitor and warning in this app; tilt checklist; Risk Lab sizing to your firm's rules; and for Elite, a multi-account guard overview — every linked account's daily cap and loss so far on one screen (in Accounts).</li>
-<li><b>In development:</b> automatic trade logging — connect your MT4/MT5 account (read-only investor password) and every trade appears in GuardDesk automatically: floating or closed, profit/loss, pips and stats, with your daily cap tracked from live equity instead of typed-in numbers. GuardDesk never places or closes trades. No date is promised until it is tested on a live account.</li>
-<li><b>Planned:</b> live account sync (read-only, investor password) so the guard reads your real equity instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR enforcement, which depend on what each platform allows a retail tool to do.</li>
+<li><b>Beta:</b> automatic trade logging — connect MT4/MT5 read-only in My access and load balance, equity, positions and recent closed trades. It stays beta until the customer connect test passes end to end. GuardDesk never places or closes trades.</li>
+<li><b>Planned:</b> guard reading live equity automatically instead of numbers you type in; firm-rule presets for more firms; DXtrade, Match-Trader and IBKR connections, which depend on what each platform allows a retail tool to do.</li>
 </ul>
 <p class="note">A warning before you act: some prop firms restrict third-party EAs. FTMO allows them; FundedNext allows them only on accounts under $50,000 and not on cTrader or Match-Trader; The5ers requires you to own the EA's source code. Check your firm's current terms before using any enforcement tool — including ours, when it ships.</p>
 </div>
@@ -403,7 +420,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 
 <section id="platforms" class="wrap">
 <h2>7 platform tabs — one GuardDesk</h2>
-<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. Live account sync per platform is on the roadmap; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
+<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. MT4/MT5 live sync is in beta in My access; other platform connections are planned; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
 <div class="tabs" role="tablist">
 <button class="tab active" data-tab="mt">MT4 / MT5</button>
 <button class="tab" data-tab="ctrader">cTrader</button>
@@ -456,7 +473,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <footer>
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
-<p>GuardDesk never places or closes trades. Customer live sync is in testing and not enabled for customer accounts yet.</p>
+<p>GuardDesk never places or closes trades. Customer MT live sync is in beta and not fully live for everyone yet.</p>
 <p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. <a href="index.html#pricing">Pricing</a></p>
 </div>
 </footer>
@@ -572,6 +589,8 @@ document.getElementById('signOutBtn').addEventListener('click', function(){
     supa('/auth/v1/logout', { method:'POST', body:JSON.stringify({}) }).catch(function(){});
   }
   SESSION = null; saveSession(null);
+  CONNECTED = []; clearConnectPoll(); clearLiveSyncData();
+  var cpw = document.getElementById('connectInvestorPassword'); if(cpw) cpw.value='';
   CURRENT = { plan:'free', user:null, subscription:null };
   setAuthStatus('Signed out. Free plan applies.', '');
   applyPlan();
@@ -608,6 +627,7 @@ function refreshPlan(){
     setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + plan.charAt(0).toUpperCase() + plan.slice(1) + ' (checked from your subscription).', 'ok');
     applyPlan();
     fetchAccounts();
+    fetchConnectedAccounts();
   });
 }
 
@@ -704,6 +724,7 @@ function applyPlan(){
   document.getElementById('setupBanner').classList.toggle('show', !SUPABASE_CONFIGURED);
   document.getElementById('manageBtn').disabled = !CURRENT.user;
   renderLiveSyncAuthState();
+  renderConnectedAccounts();
   renderAccounts();
 }
 
@@ -841,7 +862,7 @@ function renderAccounts(){
   var pill = document.getElementById('accountsPill');
   if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; renderGuardOverview(); return; }
   pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
-  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No accounts linked yet. Add your first account below — live sync is in testing and not enabled for customer accounts yet, so this is the account record only.</p>'; renderGuardOverview(); return; }
+  if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No account records yet. Add a record below, or connect a live MT account in My access above (beta).</p>'; renderGuardOverview(); return; }
   wrap.innerHTML = '';
   ACCOUNTS.forEach(function(a, i){
     var row = document.createElement('div');
@@ -882,7 +903,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
       document.getElementById('acctPlatform').value = '';
       document.getElementById('acctLogin').value = '';
       document.getElementById('acctServer').value = '';
-      note.textContent = 'Account saved. Live sync is in testing and not enabled for customer accounts yet — this is the account record only.';
+      note.textContent = 'Account record saved. Records do not load live data; connected live MT accounts are in My access above (beta).';
       fetchAccounts();
     })
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
@@ -940,111 +961,241 @@ function clearLiveSyncData(){
   var meta = document.getElementById('liveSyncMeta');
   if(meta) meta.textContent = '';
 }
+var CONNECTED = [];
+var CONNECT_POLL = { timer:null, password:'', payload:null, attempts:0 };
+function connectedCap(){
+  return CURRENT.plan === 'elite' ? 5 : CURRENT.plan === 'pro' ? 1 : 0;
+}
+function clearConnectPoll(){
+  if(CONNECT_POLL.timer) clearTimeout(CONNECT_POLL.timer);
+  CONNECT_POLL = { timer:null, password:'', payload:null, attempts:0 };
+  var pw = document.getElementById('connectInvestorPassword');
+  if(pw) pw.value = '';
+  var btn = document.getElementById('connectAccountBtn');
+  if(btn){ btn.disabled = false; btn.textContent = 'Connect read-only account'; }
+}
+function connectedStatusText(a){
+  if(a.capLocked) return 'Over connected cap for your plan';
+  if(a.status === 'connecting') return 'Connecting — broker settings detection';
+  if(a.status === 'error') return 'Connection failed' + (a.lastError ? ' (' + a.lastError + ')' : '');
+  if(a.status === 'undeployed') return 'Undeployed — meter stopped';
+  if(a.status === 'deployed'){
+    return a.connectionStatus === 'CONNECTED'
+      ? 'Deployed and connected — undeploy after your session'
+      : 'Deployed, waiting to connect to broker';
+  }
+  return a.status || 'Unknown';
+}
+function renderConnectedAccounts(){
+  var wrap = document.getElementById('connectedAccountsList');
+  var note = document.getElementById('connectedNote');
+  var form = document.getElementById('connectForm');
+  if(!wrap) return;
+  if(!CURRENT.user){
+    wrap.innerHTML = '<p class="note">Sign in to see connected MT accounts.</p>';
+    if(note) note.textContent = 'Sign in with Pro or Elite to connect an MT account.';
+    if(form) form.style.display = 'none';
+    return;
+  }
+  if(form) form.style.display = CURRENT.plan === 'free' ? 'none' : 'block';
+  if(note){
+    note.textContent = CURRENT.plan === 'free'
+      ? 'Connected live MT accounts are Pro and Elite (beta): Pro 1 connected, Elite up to 5 connected. Upgrade in My access above.'
+      : 'Beta connected cap: ' + CONNECTED.length + ' of ' + connectedCap() + ' connected live MT account' + (connectedCap() === 1 ? '' : 's') + ' used. Deploy only for your session, then undeploy.';
+  }
+  if(!CONNECTED.length){
+    wrap.innerHTML = '<p class="note">No connected live MT accounts yet.</p>';
+    return;
+  }
+  wrap.innerHTML = '';
+  CONNECTED.forEach(function(a){
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+    row.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;align-items:flex-start';
+    var left = document.createElement('div');
+    left.style.cssText = 'flex:1;min-width:220px';
+    var title = document.createElement('b');
+    title.textContent = String(a.platform || '').toUpperCase() + ' ' + (a.login || '') + (a.broker ? ' — ' + a.broker : '');
+    var detail = document.createElement('span');
+    detail.className = 'note';
+    detail.textContent = (a.server || '') + ' • ' + connectedStatusText(a);
+    left.appendChild(title);
+    left.appendChild(document.createElement('br'));
+    left.appendChild(detail);
+    row.appendChild(left);
+    var actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+    function addBtn(label, action, primary){
+      var b = document.createElement('button');
+      b.className = 'btn' + (primary ? ' btn-primary' : ' btn-ghost');
+      b.type = 'button';
+      b.textContent = label;
+      b.disabled = !!a.capLocked && action !== 'disconnect';
+      b.addEventListener('click', function(){ connectedAction(a, action, b); });
+      actions.appendChild(b);
+    }
+    if(a.status === 'deployed') addBtn('Load live data', 'load', true);
+    if(a.status === 'undeployed') addBtn('Deploy for session', 'deploy', true);
+    if(a.status === 'deployed') addBtn('Undeploy', 'undeploy', false);
+    addBtn(a.status === 'error' || a.status === 'connecting' ? 'Remove' : 'Disconnect', 'disconnect', false);
+    row.appendChild(actions);
+    wrap.appendChild(row);
+  });
+}
+function fetchConnectedAccounts(){
+  if(!SESSION || !SESSION.user){ CONNECTED = []; renderConnectedAccounts(); return; }
+  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify({ action:'list' }) })
+    .then(function(res){
+      if(res.ok && res.body && Array.isArray(res.body.connectedAccounts)){
+        CONNECTED = res.body.connectedAccounts;
+      } else {
+        CONNECTED = [];
+        renderConnectedAccounts();
+        var note = document.getElementById('connectedNote');
+        if(note && CURRENT.user){
+          note.textContent = (res.body && res.body.error)
+            ? res.body.error
+            : 'Connected live accounts are in beta setup. Account records below still work.';
+        }
+        return;
+      }
+      renderConnectedAccounts();
+    })
+    .catch(function(){
+      CONNECTED = [];
+      renderConnectedAccounts();
+    });
+}
+function connectedAction(account, action, btn){
+  var note = document.getElementById('liveSyncNote');
+  if(action === 'disconnect' && account.status !== 'error' && account.status !== 'connecting'){
+    if(!window.confirm('Disconnect this MT account? GuardDesk will undeploy and delete it in MetaApi. You can reconnect later with the investor password.')) return;
+  }
+  if(btn) btn.disabled = true;
+  if(note) note.textContent = action === 'load' ? 'Loading read-only live account data…'
+    : action === 'deploy' ? 'Deploying for this session…'
+    : action === 'undeploy' ? 'Undeploying…'
+    : 'Disconnecting…';
+  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify({ action:action, connectedAccountId:account.id }) })
+    .then(function(res){
+      if(res.ok && res.body){
+        if(action === 'load' && res.body.account){
+          renderLiveSync(res.body);
+          note.textContent = 'Live account loaded (beta). Undeploy after your session to stop the hourly meter.';
+        } else {
+          if(action === 'disconnect') clearLiveSyncData();
+          note.textContent = res.body.message || 'Done.';
+        }
+        fetchConnectedAccounts();
+        return;
+      }
+      if(action === 'load') clearLiveSyncData();
+      note.textContent = (res.body && res.body.error)
+        ? res.body.error
+        : 'That did not work right now. Try again in a minute.';
+      fetchConnectedAccounts();
+    })
+    .catch(function(){
+      note.textContent = 'Could not reach live sync right now. Check your connection and try again.';
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
+}
+function randomTransactionId(){
+  var bytes = new Uint8Array(16);
+  if(window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+  return Array.prototype.map.call(bytes, function(b){
+    return ('0' + b.toString(16)).slice(-2);
+  }).join('');
+}
+function submitConnect(payload, isPoll){
+  var note = document.getElementById('connectNote');
+  var btn = document.getElementById('connectAccountBtn');
+  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify(payload) })
+    .then(function(res){
+      if(res.status === 202 && res.body && res.body.connectedAccount){
+        CONNECT_POLL.attempts += 1;
+        if(CONNECT_POLL.attempts > 20){
+          clearConnectPoll();
+          note.textContent = 'Broker detection is taking too long. The connection may still finish in MetaApi; refresh the connected list in a few minutes before trying again, so you are not charged twice.';
+          fetchConnectedAccounts();
+          return;
+        }
+        payload.connectedAccountId = res.body.connectedAccount.id;
+        CONNECT_POLL.payload = payload;
+        note.textContent = res.body.message || 'Broker settings detection is in progress. Keep this tab open.';
+        fetchConnectedAccounts();
+        var wait = Math.min(60, Math.max(10, Number(res.body.retryAfterSeconds) || 30));
+        CONNECT_POLL.timer = setTimeout(function(){
+          submitConnect(CONNECT_POLL.payload, true);
+        }, wait * 1000);
+        return;
+      }
+      clearConnectPoll();
+      if((res.status === 201 || res.ok) && res.body && res.body.connectedAccount){
+        note.textContent = res.body.message || 'Connected. Wait until it shows connected, then load live data.';
+        fetchConnectedAccounts();
+        return;
+      }
+      note.textContent = (res.body && res.body.error)
+        ? res.body.error
+        : 'Could not connect that MT account. Check the platform, login, exact server name and investor password.';
+      fetchConnectedAccounts();
+    })
+    .catch(function(){
+      clearConnectPoll();
+      note.textContent = 'Could not reach live sync right now. If connecting was already in progress, refresh the connected list before trying again, so you are not charged twice.';
+      fetchConnectedAccounts();
+    });
+}
+document.getElementById('connectAccountBtn').addEventListener('click', function(){
+  var note = document.getElementById('connectNote');
+  var btn = document.getElementById('connectAccountBtn');
+  if(!SESSION || !SESSION.access_token || !CURRENT.user){
+    note.textContent = 'Sign in first, then connect your MT account.';
+    var auth = document.getElementById('auth');
+    if(auth && auth.scrollIntoView) auth.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  if(CURRENT.plan === 'free'){
+    note.textContent = 'Connected live MT accounts are Pro and Elite (beta). Upgrade in My access above.';
+    return;
+  }
+  var platform = document.getElementById('connectPlatform').value;
+  var broker = document.getElementById('connectBroker').value.trim();
+  var server = document.getElementById('connectServer').value.trim();
+  var login = document.getElementById('connectLogin').value.trim();
+  var passwordInput = document.getElementById('connectInvestorPassword');
+  var password = passwordInput.value;
+  if(!/^\d{1,20}$/.test(login)){ note.textContent = 'MT login must be digits only.'; return; }
+  if(!server){ note.textContent = 'Enter the exact broker server name from MT4/MT5.'; return; }
+  if(!password){ note.textContent = 'Enter the investor (read-only) password — never your master password.'; return; }
+  var payload = {
+    action:'connect',
+    platform:platform,
+    broker:broker,
+    server:server,
+    login:login,
+    investorPassword:password,
+    transactionId:randomTransactionId()
+  };
+  // Clear the field immediately. The password lives only in this
+  // tab's memory while broker detection polls, then is cleared.
+  passwordInput.value = '';
+  CONNECT_POLL = { timer:null, password:password, payload:payload, attempts:0 };
+  btn.disabled = true;
+  btn.textContent = 'Connecting read-only account…';
+  note.textContent = 'Connecting read-only account. Broker settings detection can take a few minutes; keep this tab open.';
+  submitConnect(payload, false);
+});
 function renderLiveSyncAuthState(){
   var note = document.getElementById('liveSyncNote');
   if(!note) return;
   if(!CURRENT.user){
     clearLiveSyncData();
-    note.textContent = 'Sign in first to load the live account test.';
-  } else if(note.textContent.indexOf('Sign in first') === 0){
-    note.textContent = 'Signed in. Load the live account test when the account is deployed and connected.';
+    note.textContent = 'Sign in, then load live data from a connected account above.';
   }
 }
-function renderLiveSync(data){
-  var account = data.account || {};
-  var positions = Array.isArray(data.positions) ? data.positions : [];
-  var orders = Array.isArray(data.orders) ? data.orders : [];
-  var closed = Array.isArray(data.closedTrades) ? data.closedTrades : [];
-  var currency = account.currency || 'USD';
-  document.getElementById('liveBalance').textContent = liveMoney(account.balance, currency);
-  document.getElementById('liveEquity').textContent = liveMoney(account.equity, currency);
-  document.getElementById('liveFreeMargin').textContent = liveMoney(account.freeMargin, currency);
-  document.getElementById('liveOpenCount').textContent = String(positions.length);
-  document.getElementById('liveSyncStats').style.display = 'grid';
-  document.getElementById('liveSyncDetails').style.display = 'block';
-  var metaBits = [];
-  if(account.broker) metaBits.push(account.broker);
-  if(account.server) metaBits.push(account.server);
-  if(account.login) metaBits.push('login ' + account.login);
-  if(account.leverage) metaBits.push('leverage 1:' + account.leverage);
-  metaBits.push(account.tradeAllowed === false ? 'read-only confirmed' : 'read-only status not confirmed');
-  if(orders.length) metaBits.push(orders.length + ' pending order' + (orders.length === 1 ? '' : 's'));
-  if(data.fetchedAt) metaBits.push('loaded ' + liveTime(data.fetchedAt));
-  document.getElementById('liveSyncMeta').textContent = metaBits.join(' • ');
-  var posWrap = document.getElementById('livePositionsList');
-  posWrap.innerHTML = '';
-  if(!positions.length){
-    posWrap.innerHTML = '<p class="note">No open positions right now.</p>';
-  } else {
-    positions.forEach(function(pos){
-      var side = String(pos.type || '').replace('POSITION_TYPE_', '');
-      var profit = Number(pos.profit);
-      posWrap.appendChild(liveRow(
-        (pos.symbol || 'Position') + (side ? ' ' + side : '') + ' ' + liveNum(pos.volume, 2),
-        'Open ' + liveNum(pos.openPrice, 2) + ' • Current ' + liveNum(pos.currentPrice, 2) + ' • Since ' + liveTime(pos.time),
-        liveMoney(profit, currency),
-        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
-      ));
-    });
-  }
-  var closedWrap = document.getElementById('liveClosedList');
-  closedWrap.innerHTML = '';
-  if(!closed.length){
-    closedWrap.innerHTML = '<p class="note">No closed trades found in the last 30 days.</p>';
-  } else {
-    closed.forEach(function(trade){
-      var profit = Number(trade.profit);
-      closedWrap.appendChild(liveRow(
-        (trade.symbol || 'Trade') + (trade.side ? ' ' + trade.side : '') + ' ' + liveNum(trade.volume, 2),
-        liveTime(trade.entryTime) + ' → ' + liveTime(trade.exitTime) + ' • ' + liveNum(trade.entryPrice, 2) + ' → ' + liveNum(trade.exitPrice, 2),
-        liveMoney(profit, currency),
-        isFinite(profit) ? (profit < 0 ? '#fca5a5' : '#6ee7b7') : ''
-      ));
-    });
-  }
-}
-document.getElementById('liveSyncBtn').addEventListener('click', function(){
-  var btn = document.getElementById('liveSyncBtn');
-  var note = document.getElementById('liveSyncNote');
-  if(!SESSION || !SESSION.access_token || !CURRENT.user){
-    clearLiveSyncData();
-    note.textContent = 'Sign in first to load the live account test.';
-    var auth = document.getElementById('auth');
-    if(auth && auth.scrollIntoView) auth.scrollIntoView({behavior:'smooth', block:'start'});
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Loading live account…';
-  note.textContent = 'Loading read-only live account data…';
-  supa('/functions/v1/metaapi-account', { method:'POST', body:JSON.stringify({}) })
-    .then(function(res){
-      if(res.ok && res.body && res.body.account){
-        renderLiveSync(res.body);
-        note.textContent = 'Live account loaded. This is a testing panel, not a public live feature yet.';
-        return;
-      }
-      clearLiveSyncData();
-      if(res.status === 403){
-        note.textContent = 'Live sync is in testing and not enabled for this account yet. Your account records above stay records only until sync is enabled for your account.';
-      } else if(res.status === 404){
-        note.textContent = 'Live sync testing is not deployed yet. The panel is ready, but the server function still needs to be switched on.';
-      } else if(res.status === 401){
-        note.textContent = 'Your session has expired. Sign in again, then load the live account.';
-      } else if(res.status === 502){
-        note.textContent = (res.body && res.body.error) ? res.body.error : 'Live account is not connected or deployed yet. Deploy it for the trading session, wait until it shows connected, then try again.';
-      } else {
-        note.textContent = 'Could not load the live account right now. Try again in a minute.';
-      }
-    })
-    .catch(function(){
-      clearLiveSyncData();
-      note.textContent = 'Could not reach live sync right now. Check your connection and try again.';
-    })
-    .then(function(){
-      btn.disabled = false;
-      btn.textContent = 'Load live account';
-    });
-});
 
 // ---- 7. Platform tabs (plan-aware: Free sees MT4/MT5 only) ----
 document.querySelectorAll('.tab').forEach(function(btn){
