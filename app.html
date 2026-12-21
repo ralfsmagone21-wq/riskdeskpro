@@ -225,6 +225,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 </div>
 <p class="auth-status" id="authStatus">Not signed in. Free plan applies until you sign in with an active Pro or Elite subscription.</p>
 <p class="note" style="margin-top:8px">Google sign-in is available once it is enabled for this site. If the Google button shows an error, use email and password instead.</p>
+<p class="note" style="margin-top:8px">Paid but still on Free? You probably checked out with a different email than you sign in with. Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email and we'll match it up — don't pay again.</p>
 </div>
 </section>
 
@@ -241,6 +242,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
 <p class="note" id="manageNote" style="margin-top:12px">Manage / cancel and plan changes open the Stripe Customer Portal. Changing plan there updates your existing subscription — Stripe charges only the prorated difference for the rest of the current period. Sign in first.</p>
+<p class="note" style="margin-top:12px">Need help with billing, a refund or your plan? Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email — first reply within 2 business days. 14-day money-back on your first payment. Never send passwords by email.</p>
 </div>
 <div class="card" id="liveSyncCard" style="margin-top:16px">
 <h3>Connected MT accounts <span class="pill">Beta</span></h3>
@@ -474,7 +476,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
 <p>GuardDesk never places or closes trades. Customer MT live sync is in beta and not fully live for everyone yet.</p>
-<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. <a href="index.html#pricing">Pricing</a></p>
+<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. Support: <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> · <a href="index.html#pricing">Pricing</a></p>
 </div>
 </footer>
 
@@ -685,10 +687,10 @@ function openPortal(mode){
   supa('/functions/v1/create-portal-session', { method:'POST', body:JSON.stringify({}) })
     .then(function(res){
       if(res.ok && res.body && res.body.url){ window.location.href = res.body.url; return; }
-      noteEl.textContent = 'The portal could not be opened. To cancel or change a plan, reply to your Stripe receipt email from the email you used at checkout.';
+      noteEl.textContent = 'The portal could not be opened. To cancel or change a plan, email guarddesk.support@gmail.com from the email you used at checkout.';
     })
     .catch(function(){
-      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, reply to your Stripe receipt email from the email you used at checkout.';
+      noteEl.textContent = 'Could not reach the portal. To cancel or change a plan, email guarddesk.support@gmail.com from the email you used at checkout.';
     });
 }
 function applyPlan(){
