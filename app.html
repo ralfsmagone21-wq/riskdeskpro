@@ -768,6 +768,11 @@ function setGuard(a, patch){
   all[a.id] = g;
   saveGuardSettings(all);
 }
+function escapeHtml(v){
+  return String(v === undefined || v === null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 function guardStatus(g){
   if(g.cap > 0 && g.loss >= g.cap) return 'STOP';
   if(g.cap > 0 && g.loss >= g.cap * 0.8) return 'Close to limit';
@@ -799,7 +804,7 @@ function renderGuardOverview(){
     var label = document.createElement('div');
     label.style.cssText = 'flex:1;min-width:220px';
     var stColor = st === 'STOP' ? '#fca5a5' : (st === 'Close to limit' ? '#fbbf24' : '#6ee7b7');
-    label.innerHTML = '<b>' + (i+1) + '. ' + (a.broker || '') + ' \u2014 ' + (a.login || '') + '</b><br>' +
+    label.innerHTML = '<b>' + (i+1) + '. ' + escapeHtml(a.broker || '') + ' \u2014 ' + escapeHtml(a.login || '') + '</b><br>' +
       '<span class="note">Cap $' + g.cap.toLocaleString() + ' \u2022 Loss so far $' + Number(g.loss).toLocaleString() +
       ' \u2022 </span><b style="color:' + stColor + '">' + st + '</b>';
     row.appendChild(label);
