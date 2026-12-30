@@ -242,22 +242,22 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <button class="btn btn-ghost" id="signOutBtn" type="button">Sign out</button>
 </div>
 <p class="note" id="manageNote" style="margin-top:12px">Manage / cancel and plan changes open the Stripe Customer Portal. Changing plan there updates your existing subscription — Stripe charges only the prorated difference for the rest of the current period. Sign in first.</p>
-<p class="note" style="margin-top:12px">Need help with billing, a refund or your plan? Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email — first reply within 2 business days. 14-day money-back on your first payment. Never send passwords by email.</p>
+<p class="note" style="margin-top:12px">Need help with billing, a refund or your plan? Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email — first reply within 2 business days. 14-day money-back on your first payment, including any tax charged; each request is reviewed manually, and paid access ends on refund (<a href="refunds.html">Refunds</a>). Never send passwords by email.</p>
 </div>
 <div class="card" id="liveSyncCard" style="margin-top:16px">
 <h3>Connected MT accounts <span class="pill">Beta</span></h3>
 <p class="note" style="margin:8px 0 12px">Connect MT4/MT5 read-only with your <b>investor password</b> — never your master password. GuardDesk reads balance, equity, open positions and recent closed trades; it never places or closes trades. Live sync is in beta and switches on per account after setup, so it is not fully live for everyone yet.</p>
-<p class="note" style="margin:8px 0 12px"><b>Connected live accounts</b> are different from account records below. Working beta caps: Free 0 connected, Pro 1 connected, Elite up to 5 connected. Account records stay Free 1 / Pro 5 / Elite unlimited. Deploy only for your trading session, then undeploy to stop the hourly meter. Fair use: over 12 hours deployed, overnight or at weekends, accounts may be auto-undeployed — redeploy next session. Extra connected accounts planned at $12/month, not purchasable yet.</p>
+<p class="note" style="margin:8px 0 12px"><b>Connected live accounts</b> are different from account records below. Connected MT accounts (beta): Free 0, Pro 1, Elite up to 5. Account records stay Free 1 / Pro 5 / Elite unlimited. Deploy only for your trading session, then undeploy to stop the hourly meter. Fair use: over 12 hours deployed, overnight or at weekends, accounts may be auto-undeployed — redeploy next session. Extra connected accounts planned at $12/month, not purchasable yet.</p>
 <div id="connectedAccountsList"><p class="note">Sign in to see connected MT accounts.</p></div>
 <p class="note" id="connectedNote" style="margin-top:12px">Sign in with Pro or Elite to connect an MT account.</p>
 <div id="connectForm" style="margin-top:16px">
 <h3 style="font-size:16px">Connect MT4/MT5 (beta)</h3>
 <div class="row" style="margin-top:12px">
 <div><label class="label" for="connectPlatform">Platform</label><select id="connectPlatform" class="input"><option value="mt5" selected>MT5</option><option value="mt4">MT4</option></select></div>
-<div><label class="label" for="connectBroker">Broker label (optional)</label><input id="connectBroker" class="input" type="text" placeholder="e.g. QuoMarkets" autocomplete="off"></div>
+<div><label class="label" for="connectBroker">Broker label (optional)</label><input id="connectBroker" class="input" type="text" placeholder="e.g. your broker's name" autocomplete="off"></div>
 </div>
 <div class="row" style="margin-top:14px">
-<div><label class="label" for="connectServer">Broker server (exact name)</label><input id="connectServer" class="input" type="text" placeholder="e.g. TradeQuo-Server" autocomplete="off"></div>
+<div><label class="label" for="connectServer">Broker server (exact name)</label><input id="connectServer" class="input" type="text" placeholder="e.g. your broker's MT server" autocomplete="off"></div>
 <div><label class="label" for="connectLogin">MT login (digits)</label><input id="connectLogin" class="input mono" type="text" inputmode="numeric" placeholder="e.g. 12345678" autocomplete="off"></div>
 </div>
 <div style="margin-top:14px"><label class="label" for="connectInvestorPassword">Investor (read-only) password — never your master password</label><input id="connectInvestorPassword" class="input" type="password" placeholder="Investor password only" autocomplete="off"></div>
@@ -286,21 +286,21 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 
 <section id="accounts" class="wrap">
 <h2>My accounts <span class="pill" id="accountsPill">Sign in to see your accounts</span></h2>
-<p class="sub">Account records linked to your GuardDesk account. Records are labels for your guard overview; they do not load live balance or equity. Connected live MT accounts are separate, in My access above (beta caps: Pro 1 connected, Elite up to 5 connected).</p>
+<p class="sub">Account records linked to your GuardDesk account. Records are labels for your guard overview; they do not load live balance or equity. Connected MT accounts are separate, in My access above (beta caps: Free 0, Pro 1, Elite up to 5).</p>
 <div class="card">
 <div id="accountsList"><p class="note">Sign in to see your accounts.</p></div>
 <div class="row" style="margin-top:14px">
-<div><label class="label" for="acctBroker">Broker</label><input id="acctBroker" class="input" type="text" placeholder="e.g. TradeQuo"></div>
+<div><label class="label" for="acctBroker">Broker</label><input id="acctBroker" class="input" type="text" placeholder="e.g. your broker's name"></div>
 <div><label class="label" for="acctPlatform">Platform</label><input id="acctPlatform" class="input" type="text" placeholder="e.g. MT5"></div>
 </div>
 <div class="row" style="margin-top:14px">
 <div><label class="label" for="acctLogin">Account login / nickname</label><input id="acctLogin" class="input" type="text" placeholder="e.g. Main XAUUSD"></div>
-<div><label class="label" for="acctServer">Server (optional)</label><input id="acctServer" class="input" type="text" placeholder="e.g. TradeQuo-Server"></div>
+<div><label class="label" for="acctServer">Server (optional)</label><input id="acctServer" class="input" type="text" placeholder="e.g. your broker's MT server"></div>
 </div>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
 </div>
-<p class="note" id="accountsNote" style="margin-top:12px">Account records: Free 1, Pro up to 5, Elite unlimited. Connected live MT accounts (beta): Free 0, Pro 1, Elite up to 5.</p>
+<p class="note" id="accountsNote" style="margin-top:12px">Account records: Free 1, Pro up to 5, Elite unlimited. Connected MT accounts (beta): Free 0, Pro 1, Elite up to 5.</p>
 </div>
 <div class="card" id="guardOverviewCard" style="margin-top:16px;display:none">
 <h3>Multi-account guard overview <span class="pill" style="border-color:var(--purple);color:#c4b5fd">Elite</span></h3>
@@ -316,7 +316,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 
 <section id="risklab" class="wrap">
 <h2>Risk Lab — lot-size calculator</h2>
-<p class="sub">Free, no sign-up. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots. Set your firm's rules as a preset in Prop Guard.</p>
+<p class="sub">Free, no sign-up. Try it: XAUUSD, 1% risk, 80-pip stop loss on a $200 demo balance gives 0.0025 lots. Set your own daily limit, or a firm preset, in Prop Guard.</p>
 <div class="card">
 <div class="demo"><b>Demo calculator.</b> Enter your own balance/equity below — the $200 shown is a demo starting value, not a live account. Nothing here connects to a broker or a live account. Your numbers stay in your browser.</div>
 <div class="row">
@@ -379,7 +379,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div class="grid2">
 <div class="card">
 <h3>Daily loss check</h3>
-<p class="note" style="margin:8px 0 12px">Pick your firm and account size and GuardDesk fills in the firm's daily and maximum loss, then sets your own cap at 80% of the firm's daily limit — so you stop before the firm stops you. Firm rules change: always check your firm's current rules. Presets checked 2026-12-08.</p>
+<p class="note" style="margin:8px 0 12px">Pick your firm and account size and GuardDesk fills in the firm's daily and maximum loss, then sets your own cap at 80% of the firm's daily limit — so you stop before the firm stops you. Firm rules change: always check your firm's current rules. Presets checked 2026-12-08. GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p>
 <div class="row" style="margin-top:12px">
 <div><label class="label" for="firmPreset">Prop firm preset</label><select id="firmPreset" class="input">
 <option value="">Custom — enter your own limit</option>
@@ -421,8 +421,8 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 </section>
 
 <section id="platforms" class="wrap">
-<h2>7 platform tabs — one GuardDesk</h2>
-<p class="sub">One GuardDesk subscription covers all seven — not just MT5. Choose a platform to see how it connects. MT4/MT5 live sync is in beta in My access; other platform connections are planned; the Risk Lab calculator and the Prop Guard monitor work the same on every tab today.</p>
+<h2>Platform tabs — one GuardDesk</h2>
+<p class="sub">Live sync connects to MT4/MT5 only (beta). The other tabs are calculator and monitor views: enter your numbers manually, because their connections are planned, not live. Choose a tab to see the details.</p>
 <div class="tabs" role="tablist">
 <button class="tab active" data-tab="mt">MT4 / MT5</button>
 <button class="tab" data-tab="ctrader">cTrader</button>
@@ -436,23 +436,23 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div class="card">
 <div class="tabpanel active" id="tab-mt">
 <h3>MT4 / MT5</h3>
-<p>Your existing flow: broker search (for example TradeQuo), server (for example TradeQuo-Server), MT5/MT4 toggle, login plus investor password — read-only.</p>
+<p>Your existing flow: broker search, server name, MT5/MT4 toggle, login plus investor password — read-only.</p>
 <ul><li>Investor password is enough — MetaApi only reads equity.</li><li>Same approach works for MT4 and MT5 accounts.</li><li>Risk Lab: XAUUSD, equity base, risk % and stop loss — same calculator, all platforms.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ctrader">
 <h3>cTrader</h3>
-<p>Spotware Open API. Prop firms like FTMO cTrader, IC Markets and Pepperstone cTrader are among the firms traders use with cTrader.</p>
-<ul><li>Connect via cTrader Open API.</li><li>Same Risk Lab and Prop Guard as MT4/MT5.</li></ul>
+<p>Spotware Open API. Connection planned, not live — use manual entry for now.</p>
+<ul><li>Connection via cTrader Open API — planned, not live.</li><li>Same Risk Lab and Prop Guard as MT4/MT5, with manual entry.</li></ul>
 </div>
 <div class="tabpanel" id="tab-dxtrade">
 <h3>DXtrade</h3>
-<p>Used by FTMO, The Funded Trader, SurgeTrader and FundedNext. The fields are email, password and platform URL (for example ftmo.dxtrade).</p>
-<ul><li>Built for the prop firms that moved off MT.</li><li>Daily-loss guard applies here too.</li></ul>
+<p>The fields are email, password and platform URL. Connection planned, not live — use manual entry for now.</p>
+<ul><li>Daily-loss guard applies here too, with manual entry.</li></ul>
 </div>
 <div class="tabpanel" id="tab-match">
 <h3>Match-Trader / Match-Trade</h3>
-<p>Used by MyForexFunds and many prop firms. Login plus server URL.</p>
-<ul><li>Prop-firm friendly, same risk rules.</li><li>Prop Guard monitor and tilt check apply on every platform.</li></ul>
+<p>Login plus server URL. Connection planned, not live — use manual entry for now.</p>
+<ul><li>Same risk rules.</li><li>Prop Guard monitor and tilt check work with manual entry.</li></ul>
 </div>
 <div class="tabpanel" id="tab-tv">
 <h3>TradingView</h3>
@@ -461,7 +461,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 </div>
 <div class="tabpanel" id="tab-futures">
 <h3>Futures — Tradovate / NinjaTrader / Rithmic</h3>
-<p>Futures prop firms such as Apex and Topstep, plus Take Profit Trader.</p>
+<p>Tradovate, NinjaTrader and Rithmic. Connection planned, not live — use manual entry for now.</p>
 <ul><li>Tradovate, NinjaTrader and Rithmic in one tab.</li><li>Same lot-size logic, adapted to futures symbols.</li></ul>
 </div>
 <div class="tabpanel" id="tab-ibkr">
@@ -476,7 +476,9 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
 <p>GuardDesk never places or closes trades. Customer MT live sync is in beta and not fully live for everyone yet.</p>
-<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. Support: <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> · <a href="index.html#pricing">Pricing</a></p>
+<p>© 2026 GuardDesk. Payments via Stripe. Support: <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> · <a href="index.html#pricing">Pricing</a></p>
+<p class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></p>
+<p>GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p>
 </div>
 </footer>
 
@@ -488,8 +490,10 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 // A plan is applied ONLY when status === 'active'.
 // There is NO unlock from a URL, and NO plan stored in this
 // browser. The only thing stored locally is the Supabase auth
-// SESSION (access/refresh token) in sessionStorage, which is
-// standard Supabase Auth behaviour and is cleared on sign-out.
+// SESSION (access/refresh token) in localStorage so a paid
+// user stays signed in across tab/browser restarts; the access
+// token is refreshed with the refresh_token before expiry and
+// on any 401. Cleared on sign-out / unrefreshable session.
 // ============================================================
 
 // ---- 1. YOUR SUPABASE SETTINGS — PASTE YOUR OWN VALUES ----
@@ -504,15 +508,15 @@ var SUPABASE_CONFIGURED = SUPABASE_URL.indexOf('YOUR_') !== 0
   && SUPABASE_ANON_KEY.indexOf('YOUR_') !== 0
   && SUPABASE_URL.indexOf('supabase.co') !== -1;
 
-// ---- 2. Auth session (sessionStorage only, plan is NOT stored) ----
+// ---- 2. Auth session (localStorage, plan is NOT stored) ----
 var SESSION_KEY = 'riskdesk_supabase_session';
 function loadSession(){
-  try{ return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
+  try{ return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
 }
 function saveSession(s){
-  try{ if(s){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } else { sessionStorage.removeItem(SESSION_KEY); } }catch(e){}
+  try{ if(s){ localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } else { localStorage.removeItem(SESSION_KEY); } }catch(e){}
 }
-var SESSION = loadSession(); // {access_token, refresh_token, user:{id, email}}
+var SESSION = loadSession(); // {access_token, refresh_token, expires_at, user:{id, email}}
 var CURRENT = { plan:'free', user:null, subscription:null };
 
 function supaHeaders(token){
@@ -520,12 +524,73 @@ function supaHeaders(token){
   if(token){ h['Authorization'] = 'Bearer ' + token; }
   return h;
 }
-function supa(path, options){
+function supa(path, options, _retried){
   options = options || {};
   options.headers = supaHeaders(options.token || (SESSION && SESSION.access_token));
   return fetch(SUPABASE_URL + path, options).then(function(r){
     return r.text().then(function(txt){ var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){} return { ok:r.ok, status:r.status, body:j }; });
+  }).then(function(res){
+    if(res.status === 401 && !_retried && path.indexOf('/auth/v1/') !== 0 && SESSION && SESSION.refresh_token){
+      return refreshSession().then(function(ok){
+        if(ok) return supa(path, options, true);
+        return res;
+      });
+    }
+    return res;
   });
+}
+// Exchange the stored refresh_token for a fresh access token.
+// Returns true on success. On failure the dead session is cleared
+// so the UI can say "session expired" instead of silently
+// showing Free to a paying user.
+var _refreshInFlight = null;
+function refreshSession(){
+  if(_refreshInFlight) return _refreshInFlight;
+  if(!SESSION || !SESSION.refresh_token) return Promise.resolve(false);
+  var rt = SESSION.refresh_token;
+  _refreshInFlight = fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+    method:'POST', headers:supaHeaders(null), body:JSON.stringify({ refresh_token:rt })
+  }).then(function(r){
+    return r.text().then(function(txt){ var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){} return { ok:r.ok, status:r.status, body:j }; });
+  }).then(function(res){
+    _refreshInFlight = null;
+    if(res.ok && res.body && res.body.access_token){
+      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token || rt,
+                  expires_at:res.body.expires_at || null, user:res.body.user || SESSION.user };
+      saveSession(SESSION);
+      return true;
+    }
+    SESSION = null; saveSession(null);
+    return false;
+  }).catch(function(){ _refreshInFlight = null; return false; });
+  return _refreshInFlight;
+}
+// Ensure the access token is valid (refresh if expired / expiring
+// within 60s / expiry unknown but token present -> try refresh
+// only when a later 401 proves it dead; unknown expiry = proceed).
+function ensureFreshSession(){
+  if(!SESSION || !SESSION.access_token) return Promise.resolve(false);
+  var exp = SESSION.expires_at ? Number(SESSION.expires_at) * 1000 : null;
+  if(exp && exp < Date.now() + 60000) return refreshSession();
+  return Promise.resolve(true);
+}
+// Google OAuth returns tokens in the URL hash; parse + store them
+// (previously ignored, so Google sign-in silently stayed Free).
+function parseOAuthHash(){
+  if(!window.location.hash || window.location.hash.indexOf('access_token=') === -1) return false;
+  var q = {};
+  window.location.hash.slice(1).split('&').forEach(function(pair){
+    var i = pair.indexOf('='); if(i > 0) q[decodeURIComponent(pair.slice(0,i))] = decodeURIComponent(pair.slice(i+1));
+  });
+  if(!q.access_token) return false;
+  SESSION = { access_token:q.access_token, refresh_token:q.refresh_token || null,
+              expires_at:q.expires_at ? Number(q.expires_at) : null, user:null };
+  saveSession(SESSION);
+  try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+  return supa('/auth/v1/user', { method:'GET' }).then(function(res){
+    if(res.ok && res.body && res.body.id){ SESSION.user = res.body; saveSession(SESSION); return true; }
+    SESSION = null; saveSession(null); return false;
+  }).catch(function(){ return false; });
 }
 function authErrorText(res){
   if(res && res.body && res.body.error_description) return res.body.error_description;
@@ -549,7 +614,7 @@ document.getElementById('signInBtn').addEventListener('click', function(){
   supa('/auth/v1/token?grant_type=password', { method:'POST', body:JSON.stringify({ email:email, password:password }) })
     .then(function(res){
       if(!res.ok){ setAuthStatus('Sign-in failed: ' + authErrorText(res), 'error'); return; }
-      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+      SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, expires_at:res.body.expires_at || null, user:res.body.user };
       saveSession(SESSION);
       setAuthStatus('Signed in as ' + (SESSION.user && SESSION.user.email ? SESSION.user.email : email) + '. Checking your subscription…', 'ok');
       refreshPlan();
@@ -567,7 +632,7 @@ document.getElementById('signUpBtn').addEventListener('click', function(){
     .then(function(res){
       if(!res.ok){ setAuthStatus('Sign-up failed: ' + authErrorText(res), 'error'); return; }
       if(res.body.access_token){
-        SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, user:res.body.user };
+        SESSION = { access_token:res.body.access_token, refresh_token:res.body.refresh_token, expires_at:res.body.expires_at || null, user:res.body.user };
         saveSession(SESSION);
         setAuthStatus('Account created and signed in as ' + email + '. Checking your subscription…', 'ok');
         refreshPlan();
@@ -603,33 +668,57 @@ function normaliseTier(t){
   t = String(t || '').toLowerCase().trim();
   return (t === 'pro' || t === 'elite') ? t : 'free';
 }
+// Returns {plan, state}: state = active|grace|ended|none|error.
+// 'error' is NOT free: the caller shows a retry message instead of
+// silently downgrading a paying user on a network/401 failure.
 function fetchPlan(){
-  if(!SESSION || !SESSION.user || !SESSION.user.id) return Promise.resolve('free');
+  if(!SESSION || !SESSION.user || !SESSION.user.id) return Promise.resolve({ plan:'free', state:'none' });
   var uid = encodeURIComponent(SESSION.user.id);
-  return supa('/rest/v1/subscriptions?user_id=eq.' + uid + '&select=tier,status,stripe_customer_id&order=created_at.desc&limit=1', { method:'GET' })
+  return supa('/rest/v1/subscriptions?user_id=eq.' + uid + '&select=tier,status,stripe_customer_id,current_period_end&order=created_at.desc&limit=1', { method:'GET' })
     .then(function(res){
-      if(!res.ok) return 'free';
+      if(!res.ok) return { plan:CURRENT.plan, state:'error', status:res.status };
       var row = res.body && res.body[0];
-      if(!row) return 'free';
-      if(String(row.status || '').toLowerCase() !== 'active') return 'free';
+      if(!row) return { plan:'free', state:'none' };
       CURRENT.subscription = row;
-      return normaliseTier(row.tier);
+      var st = String(row.status || '').toLowerCase();
+      if(st === 'active' || st === 'trialing') return { plan:normaliseTier(row.tier), state:'active' };
+      var periodEnd = row.current_period_end ? Date.parse(row.current_period_end) : null;
+      if((st === 'past_due' || st === 'unpaid') && periodEnd && periodEnd > Date.now())
+        return { plan:normaliseTier(row.tier), state:'grace' };
+      return { plan:'free', state:'ended', subStatus:st };
     })
-    .catch(function(){ return 'free'; });
+    .catch(function(){ return { plan:CURRENT.plan, state:'error' }; });
 }
 function refreshPlan(){
-  if(!SESSION || !SESSION.user){
+  if(!SESSION){
     CURRENT = { plan:'free', user:null, subscription:null };
     applyPlan();
     return;
   }
-  CURRENT.user = SESSION.user;
-  fetchPlan().then(function(plan){
-    CURRENT.plan = plan;
-    setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + plan.charAt(0).toUpperCase() + plan.slice(1) + ' (checked from your subscription).', 'ok');
-    applyPlan();
-    fetchAccounts();
-    fetchConnectedAccounts();
+  ensureFreshSession().then(function(ok){
+    if(!ok || !SESSION || !SESSION.user){
+      CURRENT = { plan:'free', user:null, subscription:null };
+      setAuthStatus('Your session expired — sign in again to restore your plan. If you paid, do not pay again.', 'error');
+      applyPlan();
+      return;
+    }
+    CURRENT.user = SESSION.user;
+    fetchPlan().then(function(r){
+      if(r.state === 'error'){
+        // Keep the last known plan on screen; never silently Free.
+        setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — could not check your subscription just now. Refresh the page; if you paid and still see Free, email guarddesk.support@gmail.com — do not pay again.', 'error');
+        applyPlan();
+        return;
+      }
+      CURRENT.plan = r.plan;
+      var label = r.plan.charAt(0).toUpperCase() + r.plan.slice(1);
+      if(r.state === 'grace') setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + label + ' (payment past due, grace until period end). Update your card in Manage subscription.', 'error');
+      else if(r.state === 'ended') setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — subscription ' + (r.subStatus || 'ended') + ', Free plan applies.', '');
+      else setAuthStatus('Signed in as ' + (SESSION.user.email || '') + ' — plan: ' + label + ' (checked from your subscription).', 'ok');
+      applyPlan();
+      fetchAccounts();
+      fetchConnectedAccounts();
+    });
   });
 }
 
@@ -659,7 +748,7 @@ function renderUpgradeBox(){
     box.appendChild(wrap);
     var note = document.createElement('p');
     note.className = 'note'; note.style.marginTop = '10px';
-    note.textContent = 'Pro unlocks all 7 platform tabs, full Prop Guard with the tilt check, and up to 5 accounts. Elite adds unlimited accounts, the multi-account guard overview and the CSV report. Create your GuardDesk account first, then check out with the same email so your payment can be matched to your account.';
+    note.textContent = 'Pro unlocks full Prop Guard with the tilt check, up to 5 account records and 1 connected MT account (beta). Elite adds unlimited account records, up to 5 connected MT accounts (beta), the multi-account guard overview and the CSV report. Create your GuardDesk account first, then check out with the same email so your payment can be matched to your account.';
     box.appendChild(note);
   } else if(CURRENT.plan === 'pro'){
     var btn = document.createElement('button');
@@ -674,7 +763,7 @@ function renderUpgradeBox(){
   } else {
     var enote = document.createElement('p');
     enote.className = 'note';
-    enote.textContent = 'Elite is active \u2014 unlimited accounts, multi-account guard overview and CSV report are unlocked. Use Manage / cancel below for billing changes.';
+    enote.textContent = 'Elite is active \u2014 unlimited account records, up to 5 connected MT accounts (beta), multi-account guard overview and CSV report are unlocked. Use Manage / cancel below for billing changes.';
     box.appendChild(enote);
   }
 }
@@ -868,7 +957,7 @@ function renderAccounts(){
   var wrap = document.getElementById('accountsList');
   var pill = document.getElementById('accountsPill');
   if(!CURRENT.user){ pill.textContent = 'Sign in to see your accounts'; wrap.innerHTML = '<p class="note">Sign in to see your accounts.</p>'; renderGuardOverview(); return; }
-  pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited accounts' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 accounts' : 'Free: 1 account');
+  pill.textContent = CURRENT.plan === 'elite' ? 'Elite: unlimited account records' : (CURRENT.plan === 'pro' ? 'Pro: up to 5 account records' : 'Free: 1 account record');
   if(ACCOUNTS.length === 0){ wrap.innerHTML = '<p class="note">No account records yet. Add a record below, or connect a live MT account in My access above (beta).</p>'; renderGuardOverview(); return; }
   wrap.innerHTML = '';
   ACCOUNTS.forEach(function(a, i){
@@ -898,8 +987,8 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
   var login = document.getElementById('acctLogin').value.trim();
   var server = document.getElementById('acctServer').value.trim();
   if(!broker || !login){ note.textContent = 'Enter both a broker and an account login / nickname.'; return; }
-  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account. Get Pro in My access above to add more.'; return; }
-  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 accounts. Use Upgrade to Elite in My access above for unlimited accounts \u2014 $49/month total, prorated difference only.'; return; }
+  if(CURRENT.plan === 'free' && ACCOUNTS.length >= 1){ note.textContent = 'Free includes 1 account record and 0 connected MT accounts. Get Pro in My access above to add more.'; return; }
+  if(CURRENT.plan === 'pro' && ACCOUNTS.length >= 5){ note.textContent = 'Pro includes up to 5 account records. Use Upgrade to Elite in My access above for unlimited account records \u2014 $49/month total, prorated difference only.'; return; }
   // Pro cap above is browser-only (owner-confirmed limit: 5, 2026-12-08).
   // Enforce it server-side too before launch — a signed-in user could
   // otherwise add accounts straight to the mt_accounts table.
@@ -910,7 +999,7 @@ document.getElementById('addAccountBtn').addEventListener('click', function(){
       document.getElementById('acctPlatform').value = '';
       document.getElementById('acctLogin').value = '';
       document.getElementById('acctServer').value = '';
-      note.textContent = 'Account record saved. Records do not load live data; connected live MT accounts are in My access above (beta).';
+      note.textContent = 'Account record saved. Records do not load live data; connected MT accounts are in My access above (beta).';
       fetchAccounts();
     })
     .catch(function(){ note.textContent = 'Could not reach Supabase.'; });
@@ -1060,11 +1149,11 @@ function renderConnectedAccounts(){
   if(form) form.style.display = CURRENT.plan === 'free' ? 'none' : 'block';
   if(note){
     note.textContent = CURRENT.plan === 'free'
-      ? 'Connected live MT accounts are Pro and Elite (beta): Pro 1 connected, Elite up to 5 connected. Upgrade in My access above.'
-      : 'Beta connected cap: ' + CONNECTED.length + ' of ' + connectedCap() + ' connected live MT account' + (connectedCap() === 1 ? '' : 's') + ' used. Deploy only for your session, then undeploy.';
+      ? 'Connected MT accounts are Pro and Elite (beta): Pro 1 connected, Elite up to 5 connected. Upgrade in My access above.'
+      : 'Beta connected cap: ' + CONNECTED.length + ' of ' + connectedCap() + ' connected MT account' + (connectedCap() === 1 ? '' : 's') + ' used. Deploy only for your session, then undeploy.';
   }
   if(!CONNECTED.length){
-    wrap.innerHTML = '<p class="note">No connected live MT accounts yet.</p>';
+    wrap.innerHTML = '<p class="note">No connected MT accounts yet.</p>';
     return;
   }
   wrap.innerHTML = '';
@@ -1218,7 +1307,7 @@ document.getElementById('connectAccountBtn').addEventListener('click', function(
     return;
   }
   if(CURRENT.plan === 'free'){
-    note.textContent = 'Connected live MT accounts are Pro and Elite (beta). Upgrade in My access above.';
+    note.textContent = 'Connected MT accounts are Pro and Elite (beta). Upgrade in My access above.';
     return;
   }
   var platform = document.getElementById('connectPlatform').value;
@@ -1354,7 +1443,12 @@ if(!SUPABASE_CONFIGURED){
   setAuthStatus('Sign-in is not set up yet — paste your Supabase URL and anon key in the page code first.', '');
 }
 applyPlan();
-if(SESSION && SESSION.user){ refreshPlan(); }
+var _oauth = parseOAuthHash();
+if(_oauth && _oauth.then){ _oauth.then(function(){ if(SESSION) refreshPlan(); }); }
+else if(SESSION){ refreshPlan(); }
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden && SESSION) refreshPlan();
+});
 </script>
 </body>
 </html>

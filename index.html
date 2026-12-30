@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuardDesk — Don't blow the daily limit | Prop-firm risk guard for MT4, MT5 and more</title>
+<title>GuardDesk — Daily-loss guard and position sizing for MT4/MT5 traders</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0e'/%3E%3Ctext x='50' y='80' text-anchor='middle' font-size='84' font-weight='900' font-family='Arial,sans-serif' fill='url(%23g)'%3EG%3C/text%3E%3C/svg%3E">
-<meta name="description" content="GuardDesk is the daily-loss guard for prop-firm traders. Size every trade to your firm's rules with the free Risk Lab calculator, and get warned before one bad day ends your challenge. Free, Pro $19/month, Elite $49/month.">
+<meta name="description" content="GuardDesk is a daily-loss guard for traders who set a limit. Size every trade with the free Risk Lab calculator, enter today's loss and get warned before you break your daily limit. MT4/MT5 live sync is in beta. Free, Pro $19/month, Elite $49/month.">
 <style>
 :root{--bg:#0a0b0e;--bg2:#0f1116;--card:#15181f;--card2:#1d212b;--border:#2a2f3a;--text:#f2f4f7;--muted:#9aa3b2;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--blue:#3b82f6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -192,138 +192,147 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 .app-hero h1{font-size:clamp(34px,5vw,52px)}
 @media(max-width:820px){.navlinks{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.navlinks a{white-space:nowrap}.header-actions .btn{padding:10px 16px}}
 </style>
+<style id="mobile-tables">
+.footer-links a{margin:0 2px}
+@media(max-width:640px){
+.table-scroll{overflow-x:visible!important}
+table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr:first-child{display:none}
+table.stack tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 12px;background:rgba(255,255,255,.02)}
+table.stack td{border-bottom:0;padding:4px 0;font-weight:400}
+table.stack td:first-child{font-weight:800;font-size:16px;margin-bottom:4px}
+table.stack td::before{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#c4b5fd}
+table.stack td:first-child::before{display:none}
+table.stack.cmp td:nth-child(2)::before{content:"Price"}
+table.stack.cmp td:nth-child(3)::before{content:"What it does"}
+table.stack.cmp td:nth-child(4)::before{content:"GuardDesk"}
+table.stack.plans td:nth-child(2)::before{content:"Free — $0"}
+table.stack.plans td:nth-child(3)::before{content:"Pro — $19/mo"}
+table.stack.plans td:nth-child(4)::before{content:"Elite — $49/mo"}
+}
+</style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
 <div class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-label="GuardDesk logo" role="img"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><text x="50" y="80" text-anchor="middle" font-size="84" font-weight="900" font-family="ui-sans-serif,system-ui,Arial,sans-serif" fill="url(#rdg)">G</text></svg><span class="wordmark">Guard<span>Desk</span></span></div>
 <nav class="navlinks">
-<a href="#what">Features</a><a href="#platforms">Platforms</a><a href="#brokers">Brokers</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a href="#what">Features</a><a href="#platforms">Platforms</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
 </nav>
 <div class="header-actions"><a class="btn btn-ghost" href="app.html#auth" id="signInCta">Sign in</a><a class="btn btn-primary" href="app.html" id="openAppCta">Open GuardDesk</a></div>
 </div>
 </header>
 <main>
 <section class="hero wrap">
-<div class="badge"><b>Don't blow the daily limit.</b> — the daily-loss guard for prop-firm traders · MT4/MT5 · cTrader · DXtrade · Match-Trader · TradingView · Futures · IBKR</div>
+<div class="badge"><b>Don't blow the daily limit.</b> — the daily-loss guard for traders who set a limit · MT4/MT5 live sync (beta)</div>
 <h1>Don't blow the <em>daily limit.</em></h1>
-<p class="lede">About 71% of failed first-phase prop challenges die on the daily drawdown — not on strategy (ChartWhisperer, Sep 2026). GuardDesk sizes every trade to your firm's rules and warns you before one bad day ends your challenge. Try the calculator free in the app, no sign-up needed.</p>
+<p class="lede">GuardDesk sizes every trade to the daily loss limit you set and warns you before you break it. You enter today's loss yourself; MT4/MT5 live sync is in beta. Try the calculator free in the app, no sign-up needed.</p>
 <div class="cta">
 <a class="btn btn-primary" href="app.html#risklab">Try the free Risk Lab calculator</a>
 <a class="btn" href="#pricing">See pricing — Free / $19 / $49</a>
 </div>
 <div class="trust-strip"><span><b>Read-only</b> by design</span><span><b>Never</b> closes your trades</span><span>Payments via <b>Stripe</b></span><span>Free calculator — <b>no sign-up</b></span></div>
-<p class="note" style="margin-top:6px">Running 3 or more accounts? <b>Elite is $49/month flat</b> — $9.80 per account with 5 accounts, $4.90 with 10. One subscription, every account guarded.</p>
+<p class="note" style="margin-top:6px">Running several accounts? <b>Elite is $49/month flat</b> — unlimited account records and up to 5 connected MT accounts (beta).</p>
 <div class="grid" style="max-width:780px;margin:28px auto 0;text-align:left">
-<div class="card feature"><h3>71%</h3><p>of failed first-phase challenges die on the daily drawdown.*</p></div>
-<div class="card feature"><h3>$19/mo</h3><p>Pro — one failed challenge fee is $100–$550. GuardDesk costs less than a fifth of one.</p></div>
-<div class="card feature"><h3>7 platforms</h3><p>One subscription: MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR.</p></div>
+<div class="card feature"><h3>Warns, never closes</h3><p>GuardDesk tells you when today's loss reaches your limit. It never closes your trades or locks your terminal.</p></div>
+<div class="card feature"><h3>$19/mo</h3><p>Pro — position sizing, the daily-loss guard and the tilt check for $19 a month.</p></div>
+<div class="card feature"><h3>MT4/MT5</h3><p>Read-only live sync for MT4/MT5 is in beta. On any platform, you can enter today's loss manually.</p></div>
 </div>
-<p class="note" style="margin-top:14px">* ChartWhisperer, Sep 2026. Firm rules change — always check your firm's current rules.</p>
 </section>
 
 <section id="what" class="wrap">
 <h2>What GuardDesk does</h2>
-<p class="sub">Built for prop-firm traders and anyone who trades MetaTrader — risk is a number you decide in advance, not a surprise after the trade.</p>
+<p class="sub">Built for any trader who wants daily-loss discipline — risk is a number you decide in advance, not a surprise after the trade.</p>
+<p class="sub" id="story"><b>Why I built it:</b> I blew my own account ignoring my daily limit, so I built the guard I needed.</p>
 <div class="grid">
 <div class="card feature"><h3>Risk-first position sizing</h3><p>Enter your symbol, risk % and stop loss. GuardDesk works out the lot size so a stopped-out trade costs what you planned — no guessing, no oversizing.</p></div>
-<div class="card feature"><h3>Works across platforms</h3><p>MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures (Tradovate / NinjaTrader / Rithmic) and IBKR/Stocks — switch platform in the app.</p></div>
+<div class="card feature"><h3>MT4/MT5 sync (beta) + manual entry</h3><p>Connect an MT4/MT5 account read-only in the live-sync beta, or enter your numbers and today's loss manually on any platform.</p></div>
 <div class="card feature"><h3>Read-only account access</h3><p>The original GuardDesk design connects with your investor password — read-only. It reads equity; it does not trade for you and does not need your master password.</p></div>
-<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. When today's loss reaches it, Prop Guard warns you to stop for the day — built for prop-firm rules, where one bad day can end a challenge. It monitors and warns; it does not close trades automatically (see the FAQ below).</p></div>
-<div class="card feature"><h3>Tilt protection</h3><p>After losses, revenge trading is the real risk. GuardDesk says “don’t trade when tilted” — and means it.</p></div>
+<div class="card feature"><h3>Prop Guard</h3><p>Set a daily loss limit. When today's loss reaches it, Prop Guard warns you to stop for the day — so one bad day doesn't undo your discipline. It monitors and warns; it does not close trades automatically (see the FAQ below).</p></div>
+<div class="card feature"><h3>Tilt check</h3><p>After losses, revenge trading is the real risk. The tilt check is a short honest checklist that warns you to step away when you tick a tilt signal.</p></div>
 <div class="card feature"><h3>Read-only by design</h3><p>GuardDesk connects with your investor password — read-only. It can read your equity; it cannot place trades for you and never asks for your master password.</p></div>
 </div>
 </section>
 
 <section id="platforms" class="wrap">
-<h2>7 platforms — one GuardDesk</h2>
-<p class="sub">One GuardDesk subscription covers all seven — not just MT5. MT4/MT5 live sync is in beta in the app; other platform connections are planned. The Risk Lab calculator and the Prop Guard monitor work the same across platforms today.</p>
+<h2>MT4/MT5 sync (beta) and manual entry</h2>
+<p class="sub">GuardDesk connects to MT4/MT5 only: read-only live sync, in beta in the app. On any other platform, use the Risk Lab calculator and the Prop Guard monitor with numbers you enter manually. Other platform connections are planned, not live.</p>
 <div class="grid">
 <div class="card feature"><h3>MT4 / MT5</h3><p>Read-only investor-password design. Risk Lab sizing with XAUUSD, equity base, risk % and stop loss.</p></div>
-<div class="card feature"><h3>cTrader</h3><p>Spotware Open API route, with the same Risk Lab and Prop Guard.</p></div>
-<div class="card feature"><h3>DXtrade</h3><p>For firms on DXtrade, with the daily-loss guard applying the same way.</p></div>
-<div class="card feature"><h3>Match-Trader</h3><p>Prop Guard monitor and tilt check apply on Match-Trader too.</p></div>
-<div class="card feature"><h3>TradingView</h3><p>Use Risk Lab alongside your charts. Webhook equity sync is planned, not live yet.</p></div>
-<div class="card feature"><h3>Futures &amp; IBKR</h3><p>Tradovate, NinjaTrader, Rithmic and IBKR/Stocks sizing and daily-loss guard. Gateway connections are planned, not live yet.</p></div>
+<div class="card feature"><h3>Manual entry</h3><p>Trade somewhere else? Type your balance, risk and today's loss into the Risk Lab and Prop Guard yourself.</p></div>
+<div class="card feature"><h3>Other connections</h3><p>Connections to other platforms are planned, not live. Until then, manual entry works the same way.</p></div>
 </div>
 <div class="cta" style="justify-content:flex-start;margin-top:24px"><a class="btn btn-primary" href="app.html#platforms">Open the platform tabs in GuardDesk</a></div>
 </section>
 
 <section id="brokers" class="wrap">
-<h2>Brokers and prop firms</h2>
-<p class="sub">GuardDesk works across MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR. The brokers and prop firms below are the ones traders use with GuardDesk today. If your broker is not listed, check with us before buying.</p>
-<div class="card">
-<h3>Brokers and firms traders use with GuardDesk</h3>
-<div class="brokers" style="margin-top:12px">
-<span>TradeQuo</span><span>QuoMarkets</span><span>Exness</span><span>FTMO</span><span>The5ers</span><span>FundedNext</span><span>IC Markets</span><span>Pepperstone</span><span>XM</span><span>Vantage</span><span>Axi</span><span>The Funded Trader</span><span>SurgeTrader</span><span>MyForexFunds</span><span>Apex</span><span>Topstep</span><span>Take Profit Trader</span><span>Interactive Brokers (IBKR)</span><span>Binance</span>
-</div>
-<p class="note" style="margin-top:14px">Platforms covered: MT4, MT5, cTrader, DXtrade, Match-Trader, TradingView, Tradovate, NinjaTrader, Rithmic and IBKR.</p>
-</div>
+<h2>Brokers</h2>
+<p class="sub">Live sync (beta) uses a read-only MT4/MT5 connection through MetaApi. Check with us before buying if you need to know whether your broker works with it. On other platforms, enter your numbers manually. GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p>
 </section>
 
 <section id="compare" class="wrap">
 <h2>Why traders switch</h2>
-<p class="sub">GuardDesk against the tools traders actually compare it with. Prices are as found on 2026-12-08 and change often — check before you rely on them.</p>
-<div class="card" style="overflow-x:auto">
-<table>
+<p class="sub">GuardDesk against the tools traders actually compare it with. Prices are as found on 2026-12-08 and change often — check before you rely on them. Other product names are used only for comparison and belong to their owners.</p>
+<div class="card table-scroll" style="overflow-x:auto">
+<table class="stack cmp">
 <tr><th>Tool</th><th>Price (checked 2026-12-08)</th><th>What it does</th><th>GuardDesk</th></tr>
-<tr><td>SizeOps</td><td>$24/mo, first seat</td><td>Sizing + daily-loss limit in-chart; MT4/MT5/NinjaTrader 8</td><td>$19/mo, 7 platforms — cheaper and broader</td></tr>
-<tr><td>PropCockpit</td><td>Free / $29 / $59 / $99 per mo</td><td>cTrader only; auto-flatten on Pro and above</td><td>$19/mo across 7 platforms; monitors and warns, never closes trades</td></tr>
-<tr><td>TradeZella</td><td>$35 / $59 / $99 per mo</td><td>Journal with AI, replay and backtesting; 500+ brokers</td><td>Deeper journal — but it reviews trades after the fact; GuardDesk monitors live</td></tr>
-<tr><td>Edgewonk</td><td>$35/mo or $197/yr</td><td>Journal with Tiltmeter and rule-break analytics</td><td>Post-trade tilt analysis; GuardDesk warns before and during the trade</td></tr>
+<tr><td>SizeOps</td><td>$24/mo, first seat</td><td>Sizing + daily-loss limit in-chart; MT4/MT5/NinjaTrader 8</td><td>$19/mo — MT4/MT5 sync (beta) plus manual entry</td></tr>
+<tr><td>PropCockpit</td><td>Free / $29 / $59 / $99 per mo</td><td>cTrader only; auto-flatten on Pro and above</td><td>$19/mo; monitors and warns, never closes trades</td></tr>
+<tr><td>TradeZella</td><td>$35 / $59 / $99 per mo</td><td>Journal with AI, replay and backtesting; 500+ brokers</td><td>Deeper journal — but it reviews trades after the fact; GuardDesk checks the daily loss you enter and warns you before you hit your limit</td></tr>
+<tr><td>Edgewonk</td><td>$35/mo or $197/yr</td><td>Journal with Tiltmeter and rule-break analytics</td><td>Post-trade tilt analysis; GuardDesk warns you when the loss you enter approaches your daily limit</td></tr>
 <tr><td>TraderSync</td><td>Free Basic; Pro $29.95/mo</td><td>Journal, replay and AI coach; 700+ integrations</td><td>Journal only — no position sizing or daily-loss guard; GuardDesk sizes trades and warns before the daily limit (automatic MT trade logging in beta)</td></tr>
-<tr><td>TradinSolutions</td><td>From €35/mo*</td><td>Guard + copier for MT5, cTrader, TradingView</td><td>2–5× the price; no DXtrade or Match-Trader</td></tr>
-<tr><td>Tradesyncer</td><td>$49/mo</td><td>Cloud daily-loss enforcement, futures only</td><td>Futures only; GuardDesk covers MT5, cTrader and more for $19</td></tr>
-<tr><td>SizerX</td><td>$79 once, or $30/mo</td><td>MT5 only; closes and locks at 90% of the daily loss</td><td>Different approach: GuardDesk monitors and warns across 7 platforms; it never closes trades or locks your terminal</td></tr>
+<tr><td>TradinSolutions</td><td>From €35/mo*</td><td>Guard + copier for MT5, cTrader, TradingView</td><td>2–5× the price</td></tr>
+<tr><td>Tradesyncer</td><td>$49/mo</td><td>Cloud daily-loss enforcement, futures only</td><td>Futures only; GuardDesk is $19 with MT4/MT5 sync (beta) plus manual entry</td></tr>
+<tr><td>SizerX</td><td>$79 once, or $30/mo</td><td>MT5 only; closes and locks at 90% of the daily loss</td><td>Different approach: GuardDesk monitors and warns; it never closes trades or locks your terminal</td></tr>
 <tr><td>Free / one-time MT5 guards</td><td>$0–$49 once</td><td>MT5 only; the terminal must stay open</td><td>Single platform, no journal, no cloud view</td></tr>
 </table>
 </div>
-<p class="note" style="margin-top:14px">* TradinSolutions lists €35/€65/€99 on its pricing page but €69/€129/€199 in its own Oct 2026 guides, so treat its price as unconfirmed. The honest difference: journals tell you after you blew it; one-time guards that close/lock trades work on one platform only; GuardDesk monitors and warns across seven platforms and never closes trades for $19 a month, with automatic MT4/MT5 trade logging in beta.</p>
+<p class="note" style="margin-top:14px">* TradinSolutions lists €35/€65/€99 on its pricing page but €69/€129/€199 in its own Oct 2026 guides, so treat its price as unconfirmed. The honest difference: journals tell you after you blew it; one-time guards that close/lock trades work on one platform only; GuardDesk monitors and warns and never closes trades, for $19 a month, with automatic MT4/MT5 trade logging in beta.</p>
 </section>
 
 <section id="pricing" class="wrap">
 <h2>Pricing</h2>
-<p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. <b>14-day money-back:</b> email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> within 14 days of your first payment for a full refund. A 7-day free Pro trial (no card) is coming in a future release — today's checkout is monthly via Stripe.</p>
+<p class="sub">Free, Pro $19 a month, Elite $49 a month. Payments are handled by Stripe. <b>14-day money-back:</b> email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> within 14 days of your first payment for a full refund, including any tax charged. We review each refund request manually. Paid access ends on refund. A 7-day free Pro trial (no card) is coming in a future release — today's checkout is monthly via Stripe.</p>
 <div class="grid">
 <div class="price">
 <h3>GuardDesk Free</h3>
 <div class="amount">$0<small> / forever</small></div>
-<ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li><li>1 account</li></ul>
+<ul><li>Risk Lab calculator</li><li>Prop Guard daily-loss check</li><li>MT4 / MT5</li><li>1 account record</li><li>0 connected MT accounts</li></ul>
 <a class="btn btn-ghost" href="app.html#risklab">Start free — try the Risk Lab</a>
 </div>
 <div class="price featured">
 <h3>GuardDesk Pro — $19</h3>
 <div class="amount">$19<small> / month</small></div>
 <div class="note">or $182/year — $15.17/month, billed annually. Annual checkout is not live yet.</div>
-<div class="note">Best for most traders — 1 to 5 accounts.</div>
-<ul><li>Everything in Free</li><li>All 7 platform tabs</li><li>Up to 5 account records</li><li>1 connected live MT account (beta)</li><li>Prop Guard + tilt protection</li></ul>
+<div class="note">Best for most traders — up to 5 account records and 1 connected MT account (beta).</div>
+<ul><li>Everything in Free</li><li>MT4/MT5 sync (beta) + manual entry</li><li>Up to 5 account records</li><li>1 connected MT account (beta)</li><li>Prop Guard + tilt check</li></ul>
 <a class="btn btn-primary" href="https://buy.stripe.com/dRm14n7Y556X8QabHM9k403">Get Pro — $19/month</a>
 </div>
 <div class="price elite">
 <h3>GuardDesk Elite — $49</h3>
 <div class="amount">$49<small> / month</small></div>
 <div class="note">Annual Elite pricing is being reworked — monthly Elite is live today. Annual checkout is not live yet.</div>
-<div class="note">Best for multi-account prop traders — 3+ accounts. At 5 accounts that is $9.80 per account; at 10, $4.90.</div>
-<ul><li>Everything in Pro</li><li><b>Unlimited account records</b> — every challenge, funded and personal account in one place</li><li>Up to 5 connected live MT accounts (beta)</li><li><b>Multi-account guard overview</b> — every account's daily cap and loss so far on one screen</li><li>Guard report download (CSV) for your records</li></ul>
+<div class="note">Best for traders running several accounts — unlimited account records and up to 5 connected MT accounts (beta).</div>
+<ul><li>Everything in Pro</li><li><b>Unlimited account records</b> — every challenge, funded and personal account in one place</li><li>Up to 5 connected MT accounts (beta)</li><li><b>Multi-account guard overview</b> — every account's daily cap and loss so far on one screen</li><li>Guard report download (CSV) for your records</li></ul>
 <a class="btn btn-purple" href="https://buy.stripe.com/8x28wP4LTdDt8QafY29k402">Get Elite — $49/month</a>
 </div>
 </div>
-<div class="card" style="margin-top:16px;overflow-x:auto">
+<div class="card table-scroll" style="margin-top:16px;overflow-x:auto">
 <h3>Free vs Pro vs Elite — decide in one look</h3>
-<table style="margin-top:12px">
+<table class="stack plans" style="margin-top:12px">
 <tr><th>Feature</th><th>Free — $0</th><th>Pro — $19/mo</th><th>Elite — $49/mo</th></tr>
 <tr><td>Risk Lab calculator</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Prop Guard daily-loss monitor</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Tilt check</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Platform tabs</td><td>MT4 / MT5 only</td><td>All 7 platforms</td><td>All 7 platforms</td></tr>
+<tr><td>Live sync (beta)</td><td>No</td><td>MT4/MT5</td><td>MT4/MT5</td></tr>
+<tr><td>Manual entry</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Account records</td><td>1</td><td>Up to 5</td><td>Unlimited</td></tr>
-<tr><td>Connected live MT accounts (beta)</td><td>0</td><td>1</td><td>Up to 5</td></tr>
+<tr><td>Connected MT accounts (beta)</td><td>0</td><td>1</td><td>Up to 5</td></tr>
 <tr><td>Multi-account guard overview</td><td>No</td><td>No</td><td>Yes — Elite only</td></tr>
 <tr><td>Guard report download (CSV)</td><td>No</td><td>No</td><td>Yes — Elite only</td></tr>
-<tr><td>Cost per account (5 accounts)</td><td>—</td><td>$3.80</td><td>$9.80</td></tr>
-<tr><td>Cost per account (10 accounts)</td><td>—</td><td>Not possible (5 max)</td><td>$4.90</td></tr>
+<tr><td>Cost per account record (5 records)</td><td>—</td><td>$3.80</td><td>$9.80</td></tr>
 </table>
-<p class="note" style="margin-top:12px">Elite pays for itself against the per-seat rivals once you run 3 accounts: SizeOps charges $24 for the first seat plus $12 per extra seat (3 accounts = $48, 5 = $72, 10 = not possible, 5 max), TraderSync Premium is $49.95 for a journal with no live guard, and TradeZella Pro is $59. Elite is $49 flat, unlimited account records and up to 5 connected live MT accounts in beta, with a daily-loss guard on all 7 platforms. Prices checked 2026-12-08.</p>
+<p class="note" style="margin-top:12px">Elite pays for itself against the per-seat rivals once you run 3 accounts: SizeOps charges $24 for the first seat plus $12 per extra seat (3 accounts = $48, 5 = $72), TraderSync Premium is $49.95 for a journal with no live guard, and TradeZella Pro is $59. Elite is $49 flat, unlimited account records and up to 5 connected MT accounts (beta), with a daily-loss guard. Prices checked 2026-12-08.</p>
 </div>
 <p class="note" style="margin-top:14px">Checkout links go to Stripe. The free plan has no payment link — start in the Risk Lab in the app. Annual Pro ($182) is 20% off the monthly rate; annual Elite pricing is being reworked. Annual checkout is not live yet, so nothing will charge you annually today. Connected live accounts are session-only: deploy for your trading session, undeploy after. Fair use: accounts deployed over 12 hours, overnight or at weekends may be auto-undeployed to keep beta pricing sustainable — redeploy next session in one click. Extra connected accounts beyond your plan cap are planned at $12/month each; that add-on is not purchasable yet. Questions before you pay? Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> — first reply within 2 business days.</p>
 </section>
@@ -331,7 +340,7 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <section id="how" class="wrap">
 <h2>How it works</h2>
 <div class="grid">
-<div class="card feature"><h3>1. Pick your platform</h3><p>Open GuardDesk and choose MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, Futures or IBKR.</p></div>
+<div class="card feature"><h3>1. Connect or enter manually</h3><p>Connect an MT4/MT5 account read-only in the live-sync beta, or type your numbers in yourself.</p></div>
 <div class="card feature"><h3>2. Size the trade</h3><p>Use the Risk Lab: symbol, risk %, stop loss. It gives you the lot size for that risk.</p></div>
 <div class="card feature"><h3>3. Set your guard</h3><p>Set a daily loss limit in Prop Guard before you trade, and check yourself for tilt.</p></div>
 </div>
@@ -342,25 +351,27 @@ footer{background:rgba(255,255,255,.02);padding:44px 0 56px}
 <h2>FAQ</h2>
 <details><summary>Is GuardDesk a trading bot? Will it trade for me?</summary><p>No. GuardDesk is a risk-management tool. It helps you size trades and guard your daily loss. It does not place trades for you.</p></details>
 <details><summary>Does it need my master password?</summary><p>No — the GuardDesk design uses your investor password, which is read-only. That is enough to read equity. Never share a master password.</p></details>
-<details><summary>Which brokers does it support?</summary><p>GuardDesk covers MT4/MT5, cTrader, DXtrade, Match-Trader, TradingView, futures and IBKR. The brokers and firms traders use with it are listed in the Brokers section above.</p></details>
+<details><summary>Which brokers does it support?</summary><p>Live sync (beta) works with MT4/MT5 accounts through a read-only connection. On other platforms you can use the calculator and daily-loss check with manual entry. GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p></details>
 <details><summary>How do I pay?</summary><p>Pro ($19/month) and Elite ($49/month) are paid through Stripe, using the checkout links in Pricing. The free plan costs nothing.</p></details>
-<details><summary>How does my plan unlock after I pay?</summary><p>Create your GuardDesk account first and use the same email at Stripe checkout as you use to sign in, so your payment can be matched to your account. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and the app reads your plan from there — Pro or Elite, only while your subscription is active. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
+<details><summary>How does my plan unlock after I pay?</summary><p>Create your GuardDesk account first and use the same email at Stripe checkout as you use to sign in, so your payment can be matched to your account. After Stripe confirms your payment, a webhook updates your subscription in Supabase, and the app reads your plan from there — Pro or Elite, according to the subscription status recorded in Supabase. Your plan works on any device you sign in on. There is no unlock code and no link you need to keep.</p></details>
 <details><summary>How do I sign in?</summary><p>Open GuardDesk and use the Sign in section at the top of the app with your email and password, or Continue with Google once Google sign-in is enabled in Supabase. If you have not created an account yet, use Create account with the email you will use at checkout.</p></details>
 <details><summary>Is the calculator live?</summary><p>No — the Risk Lab is a demo. Enter your own balance and it calculates locally in your browser. Customer MT live sync is in beta in the app and not fully live for everyone yet.</p></details>
 <details><summary>Does Prop Guard close my trades automatically?</summary><p>No — by design. Prop Guard monitors your daily loss and warns you to stop; it never places or closes trades and never locks your terminal. Automatic trade logging is in beta: connect MT4/MT5 read-only in the app and load balance, equity, positions and recent closed trades. It stays beta until the customer connect test passes end to end.</p></details>
-<details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited account records instead of 5, up to 5 connected live MT accounts in beta instead of 1, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report. Everything else — all 7 platforms, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running 3 or more accounts: at 5 accounts it costs $9.80 per account, at 10 it costs $4.90. Automatic trade logging is in beta for both Pro and Elite, with connected-account caps for cost control.</p></details>
-<details><summary>Is there a money-back guarantee?</summary><p>Yes — 14 days from your first payment. Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email within 14 days and we refund that payment in full via Stripe and cancel your subscription. One money-back refund per customer. After 14 days you can cancel anytime and keep access until the period ends.</p></details>
+<details><summary>What do I get with Elite that Pro does not have?</summary><p>Unlimited account records instead of 5, up to 5 connected MT accounts (beta) instead of 1, the multi-account guard overview (every account's daily cap and loss so far on one screen), a downloadable guard report. Everything else — MT4/MT5 sync (beta), manual entry, full Prop Guard and the tilt check — is the same as Pro. Elite is built for traders running several accounts: it includes unlimited account records and up to 5 connected MT accounts (beta). Automatic trade logging is in beta for both Pro and Elite, with connected-account caps for cost control.</p></details>
+<details><summary>Is there a money-back guarantee?</summary><p>Yes — 14 days from your first payment. Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> from your checkout email within 14 days. We review each request manually and, once approved, refund that payment in full through Stripe, including any tax charged, and cancel your subscription. Paid access ends on refund. One money-back refund per customer. After 14 days you can cancel anytime and keep access until the period ends. See the <a href="refunds.html">Refund Policy</a>.</p></details>
 <details><summary>Is there a free trial or an annual price?</summary><p>Annual Pro is $182 a year (20% off monthly); annual Elite pricing is being reworked. Annual checkout is not live yet — monthly checkout via Stripe is live today. A 7-day free Pro trial with no card is coming in a future release.</p></details>
 <details><summary>Why session-only connected accounts?</summary><p>Live sync runs on paid infrastructure by the hour. Session-only deployment (deploy for London/New York, undeploy after) is what keeps Pro at $19 and Elite at $49. Fair use: over 12 hours deployed, overnight or weekend deployment may be auto-undeployed; your account and history stay connected, just redeploy next session. Extra connected accounts are planned at $12/month each and are not purchasable yet.</p></details>
 <details><summary>How do I get support?</summary><p>Email <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a>. First reply within 2 business days, usually faster; billing and refund requests are handled first. For billing, write from the email you used at checkout. Never send passwords — support never needs your GuardDesk, MT4/MT5 master or investor password.</p></details>
-<details><summary>Which prop firms' rules does it use?</summary><p>The Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade.</p></details>
+<details><summary>Which prop firms' rules does it use?</summary><p>Prop firms are one use case. If you trade one, the Prop Guard presets cover FTMO 2-Step (5% daily / 10% max), FundedNext Stellar 2-Step (5% / 10%) and The5ers High Stakes and Growth, checked on 2026-12-08. Firms change their rules — always check your firm's current rules before you trade. Any trader can also enter a custom daily limit. GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p></details>
 </section>
 </main>
 <footer>
 <div class="wrap">
 <p>Trading involves risk. GuardDesk does not guarantee profits or prevent losses. The calculator and Prop Guard are tools, not financial advice.</p>
 <p>Prices for other tools in the comparison were checked on 2026-12-08 and change often.</p>
-<p>© 2026 GuardDesk — RiskDesk Consulting. Payments via Stripe. Support: <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> · 14-day money-back on your first payment.</p>
+<p>© 2026 GuardDesk. Payments via Stripe. Support: <a href="mailto:guarddesk.support@gmail.com">guarddesk.support@gmail.com</a> · 14-day money-back on your first payment.</p>
+<p class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></p>
+<p>GuardDesk is independent and not affiliated with, endorsed by, or partnered with any broker or prop firm.</p>
 </div>
 </footer>
 <script>
